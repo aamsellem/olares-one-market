@@ -9,10 +9,10 @@ workloadReplicas:
 metadata:
   name: basaltqwen38one
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen38one.png
-  description: "Qwen3.8-Flash-Next (~180B MoE) on Olares One with anaelith, our fork of the Basalt engine — 177 t/s, two conversations of 200K tokens, tool calling, vision, listed in Olares Router"
+  description: "Qwen3.8-Flash-Next (~180B MoE) on Olares One with anaelith, our fork of the Basalt engine — 177 t/s, two conversations of 262K tokens, tool calling, vision, listed in Olares Router"
   appid: basaltqwen38one
   title: Anaelith Qwen38 Flash Next One
-  version: '1.3.0'
+  version: '1.3.1'
   categories:
     - LLM Chat
     - AI Agents
@@ -45,6 +45,11 @@ spec:
   onlyAdmin: true
   versionName: '0.4.1-anaelith.1'
   upgradeDescription: |
+    v1.3.1: each of the two conversations gets the model's full native window, 262,144 tokens instead of 204,800
+    (`--context 262144`). The int8 KV cache stays elastic: 6.9 GB with both conversations full (5.3 GB at 200K),
+    taken from the expert cache only as they grow. Measured on the One: a 240,234-token prompt read in 66 s
+    (3,655 t/s), and a code hidden near its start was found. An install that already ran keeps its saved
+    arguments: to switch, change --context 204800 to --context 262144 in Model Console or Router.
     v1.3.0: anaelith moves to Basalt 0.4.1. With two conversations at once, an agent that sends a reply back in
     other pieces than the tokenizer cuts it into keeps its conversation instead of reading it again (and leaving a
     6-8 GB copy behind); the engine reads its memory limit from the container; a tool call the grammar refused no
@@ -116,7 +121,7 @@ spec:
     sit on the RTX 5090M; the CPU computes the other experts at the same time (15 workers); speculative drafts guess
     several tokens per step. The KV cache is int8 (the engine's author measures it lossless against fp16) and elastic:
     it only takes from the expert cache what a conversation uses. Two conversations run at once, each with a
-    200K-token window.
+    262K-token window, the model's native length.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
     status and publishes the model to Router, which lists it as `Olares/jesdga/Qwen3.8-Flash-Next-Basalt:UD-IQ3_XXS`.
@@ -230,7 +235,7 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 204800 --parallel 2 --kv int8 --resident-budget-gib 48 --ram-reserve-mib 12288 --pool-workers 15 --fit-max-tokens --exp umwait=2 --vision dynamic"
+    default: "--context 262144 --parallel 2 --kv int8 --resident-budget-gib 48 --ram-reserve-mib 12288 --pool-workers 15 --fit-max-tokens --exp umwait=2 --vision dynamic"
     description: "Options of basalt serve. --context is each conversation's window (the server's --max-context) and --parallel the conversations served at once (each gets the whole window). --parallel 1 --context 131072 was the default before 1.2.5. The pack, the model name, the address and the access rules are set by the app. --vision dynamic lets the model read images; remove it to run text only. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
