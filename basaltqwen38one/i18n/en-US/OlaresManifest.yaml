@@ -44,6 +44,11 @@ spec:
     about a minute.
 
   upgradeDescription: |
+    v1.3.2: the model download (87.6 GB) continues where it stopped. Until now a download cut by the network, or by
+    a restart of the app, started again from zero, so a slow or unstable connection could never finish it. It now
+    goes over plain HTTP: a network error is retried from the last byte received, a restart continues the partial
+    file, and a file that was continued is checked against its SHA-256 before the engine loads it. A partial file
+    left by 1.3.1 or earlier is removed once, since it cannot be continued. Nothing changes once the model is on disk.
     v1.3.1: each of the two conversations gets the model's full native window, 262,144 tokens instead of 204,800
     (`--context 262144`). The int8 KV cache stays elastic: 6.9 GB with both conversations full (5.3 GB at 200K),
     taken from the expert cache only as they grow. Measured on the One: a 240,234-token prompt read in 66 s

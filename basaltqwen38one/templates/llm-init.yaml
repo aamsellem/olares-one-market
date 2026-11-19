@@ -32,6 +32,94 @@
 {{- end -}}
 {{- $modelSupports := join "," $expanded -}}
 ---
+# `hf`, found on PATH before the image's own: Model Console downloads the pack with it. Files over 50 GB go over
+# plain HTTP, which continues a partial file; the image's hf sends them to hf_xet, which starts again from zero.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-init-hf
+  namespace: "{{ .Release.Namespace }}"
+data:
+  hf: |
+    #!/usr/local/bin/python3.12
+    """`hf`, as Model Console calls it, with files over 50 GB downloaded over plain HTTP.
+
+    huggingface_hub refuses plain HTTP above 50 GB and hands such a file to hf_xet, which starts a
+    broken download again from zero. Plain HTTP continues the partial file (blobs/<sha256>.incomplete)
+    with a Range request, after a network error and on the next start; the Hub serves these files that
+    way. A blob that was continued is checked against its SHA-256, which is its name, before it is used.
+    """
+    import hashlib
+    import sys
+    import time
+    from pathlib import Path
+
+    from huggingface_hub import constants
+
+    constants.MAX_HTTP_DOWNLOAD_SIZE = 1 << 62
+
+    from huggingface_hub.cli.hf import main  # noqa: E402
+
+    MARKER = ".plain-http"  # every partial file beside it was written in order, by plain HTTP
+
+
+    def blobs_dir(argv):
+        if len(argv) < 3 or argv[1] != "download":
+            return None
+        cache = constants.HF_HUB_CACHE
+        if "--cache-dir" in argv[:-1]:
+            cache = argv[argv.index("--cache-dir") + 1]
+        return Path(cache) / ("models--" + argv[2].replace("/", "--")) / "blobs"
+
+
+    def sha256_of(path):
+        digest, done, said = hashlib.sha256(), 0, time.monotonic()
+        with path.open("rb") as f:
+            while chunk := f.read(64 << 20):
+                digest.update(chunk)
+                done += len(chunk)
+                if time.monotonic() - said > 5:  # Model Console stops a download that says nothing for 10 minutes
+                    print(f"[hf] checking {path.name[:12]}: {done >> 30} GiB", file=sys.stderr, flush=True)
+                    said = time.monotonic()
+        return digest.hexdigest()
+
+
+    def run():
+        blobs = blobs_dir(sys.argv)
+        continued = []
+        if blobs is not None:
+            blobs.mkdir(parents=True, exist_ok=True)
+            if not (blobs / MARKER).exists():
+                # hf_xet does not write a file from its start to its end: its partial files cannot be continued.
+                for partial in blobs.glob("*.incomplete"):
+                    print(f"[hf] removing {partial.name}: not written by plain HTTP", file=sys.stderr, flush=True)
+                    partial.unlink()
+                (blobs / MARKER).touch()
+            continued = [p.name[: -len(".incomplete")] for p in blobs.glob("*.incomplete") if p.stat().st_size]
+
+        try:
+            code = main()
+        except SystemExit as e:
+            code = e.code
+        if code not in (None, 0):
+            return code
+
+        for name in continued:
+            blob = blobs / name
+            if len(name) != 64 or not blob.is_file():
+                continue
+            if sha256_of(blob) != name:
+                blob.unlink()
+                print(f"[hf] {name[:12]}: SHA-256 differs after a continued download; removed, starting again",
+                      file=sys.stderr, flush=True)
+                return 1
+            print(f"[hf] {name[:12]}: SHA-256 matches", file=sys.stderr, flush=True)
+        return 0
+
+
+    if __name__ == "__main__":
+        sys.exit(run())
+---
 # Model Console (no GPU): downloads the pack into the shared Hugging Face cache, hands its path and the engine
 # arguments to the engine's wrapper, and serves on :8090 its status page, the model card Router reads
 # (/api/model-spec) and the /v1 API, which it forwards to the engine at http://strata:8080.
@@ -82,6 +170,10 @@ spec:
           hostPath:
             path: "{{ .Values.userspace.appCache }}/llm-init-run/{{ .Release.Name }}"
             type: DirectoryOrCreate
+        - name: hf-bin
+          configMap:
+            name: llm-init-hf
+            defaultMode: 0555
       initContainers:
         # Host paths are created root-owned; Model Console runs as UID 1000.
         - name: init-chown
@@ -146,10 +238,10 @@ spec:
               value: {{ $oe.LOG_LEVEL | default "info" | quote }}
             - name: LOG_FORMAT
               value: json
-            # The model is one 87.6 GB file: huggingface_hub downloads files over 50 GB only through hf_xet,
-            # which Model Console leaves off unless asked.
-            - name: HF_ENABLE_XET
-              value: "true"
+            # The model is one 87.6 GB file. hf_xet (off in Model Console unless asked) cannot continue a broken
+            # download; the hf of llm-init-hf, first on PATH, downloads it over plain HTTP, which can.
+            - name: PATH
+              value: /llm-init/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
 {{- if $consoleDomain }}
             - name: APP_URL
               value: "https://{{ $consoleDomain }}"
@@ -176,6 +268,9 @@ spec:
               mountPath: /cache/hf/hub
             - name: run-state
               mountPath: /run/llm-init
+            - name: hf-bin
+              mountPath: /llm-init/bin
+              readOnly: true
           resources:
             requests:
               cpu: 200m
