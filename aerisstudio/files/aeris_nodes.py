@@ -18,6 +18,9 @@ another actor or an edited scene). Adapted from Viggle AI's ComfyUI nodes (Apach
 https://huggingface.co/Viggle/Viggle-Remake): same conditioning, keyframe release and noise order; Aéris adds the
 length taken from the source (frames = 0) and writes MiniMax H3's six-section prompt from a plain description when
 the prompt is not already in that format. Powered by Viggle Remake.
+
+"Aeris Kandinsky ImageSR 2.0" upscales a picture ×2 / ×4 in one diffusion step. Ported from kandinskylab/kandinsky-image-sr
+(MIT, Copyright (c) Kandinsky Lab), on Diffusers' Kandinsky 5 modules (Apache-2.0); the bundled VAE is FLUX.1's (Apache-2.0).
 """
 import logging
 import re
@@ -427,6 +430,260 @@ class AerisRemakeNoise:
         return (_RemakeNoiseSource(seed, skip),)
 
 
+# ---------------------------------------------------------------- Kandinsky ImageSR 2.0 (×2 / ×4 picture upscale)
+# Port of kandinskylab/kandinsky-image-sr (MIT, Copyright (c) Kandinsky Lab): one flow step of a Kandinsky 5 DiT whose
+# zero-text conditioning is baked into per-timestep tables, on 1024 px output tiles blended with boundary-aware Hanning
+# windows. Same maths as the official pipeline; weights are the official Diffusers shards, loaded without accelerate.
+KSR_DIR = "kandinsky_imagesr_2.0"   # under diffusion_models/: the 3 transformer shards + vae.safetensors (FLUX.1 VAE)
+KSR_TRANSFORMER = dict(in_visual_dim=16, out_visual_dim=16, time_dim=512, patch_size=(1, 2, 2), model_dim=2560,
+                       ff_dim=10240, num_visual_blocks=50, axes_dims=(32, 48, 48), baked_latent_size=128,
+                       baked_timesteps=(0.07, 0.086, 0.1, 0.118, 0.134, 0.15, 0.17, 0.18, 0.1885, 0.207, 0.21, 0.2255,
+                                        0.244, 0.27, 0.278, 0.3, 0.312, 0.346, 0.38))
+KSR_VAE = dict(in_channels=3, out_channels=3, latent_channels=16, block_out_channels=(128, 256, 512, 512),
+               down_block_types=("DownEncoderBlock2D",) * 4, up_block_types=("UpDecoderBlock2D",) * 4,
+               layers_per_block=2, norm_num_groups=32, act_fn="silu", sample_size=1024, scaling_factor=0.3611,
+               shift_factor=0.1159, force_upcast=True, mid_block_add_attention=True, use_quant_conv=False,
+               use_post_quant_conv=False)
+KSR_CREATIVITY = {2: (0.07, 0.086, 0.118, 0.134, 0.15, 0.18, 0.21, 0.27, 0.30),   # level 4 = the release default
+                  4: (0.17, 0.1885, 0.207, 0.2255, 0.244, 0.278, 0.312, 0.346, 0.38)}
+KSR_TILE, KSR_OVERLAP, KSR_MAX_SIDE = 1024, 0.25, 16384   # a bigger result: the input is shrunk to fit
+
+
+def ksr_tile_positions(length: int, tile: int, stride: int) -> list:
+    if length <= tile:
+        return [0]
+    positions = list(range(0, length - tile, stride))
+    if positions[-1] + tile < length:
+        positions.append(length - tile)
+    return positions
+
+
+def ksr_plan(height: int, width: int, factor: int) -> tuple:
+    """Input tile side, row tops and column lefts (on the input padded to at least one tile), output size."""
+    lq = KSR_TILE // factor
+    stride = max(1, int(lq * (1.0 - KSR_OVERLAP)))
+    tops = ksr_tile_positions(max(height, lq), lq, stride)
+    lefts = ksr_tile_positions(max(width, lq), lq, stride)
+    return lq, tops, lefts, (height * factor, width * factor)
+
+
+def _ksr_window(size, top, bottom, left, right, device):
+    import math
+    import torch
+    w = 0.5 - 0.5 * torch.cos(2 * math.pi * torch.arange(size, device=device) / size)
+    wy, wx = w.clone(), w.clone()
+    half = size // 2
+    if top:
+        wy[:half] = 1.0
+    if bottom:
+        wy[half:] = 1.0
+    if left:
+        wx[:half] = 1.0
+    if right:
+        wx[half:] = 1.0
+    return wy[:, None] * wx[None, :]
+
+
+_KSR = {}
+
+
+def _ksr_model_class():
+    """The baked transformer (official KandinskyImageSRBakedTransformer3DModel), built on Diffusers' Kandinsky 5 parts."""
+    if "cls" in _KSR:
+        return _KSR["cls"]
+    import torch
+    import torch.nn as nn
+    from diffusers.models.transformers.transformer_kandinsky import (
+        Kandinsky5Attention, Kandinsky5FeedForward, Kandinsky5Modulation, Kandinsky5OutLayer, Kandinsky5RoPE3D,
+        Kandinsky5VisualEmbeddings, fractal_flatten, fractal_unflatten)
+
+    class Block(nn.Module):
+        def __init__(self, model_dim, time_dim, ff_dim, head_dim, num_timesteps):
+            super().__init__()
+            self.visual_modulation = Kandinsky5Modulation(time_dim, model_dim, 9)
+            self.self_attention_norm = nn.LayerNorm(model_dim, elementwise_affine=False)
+            self.self_attention = Kandinsky5Attention(model_dim, head_dim)
+            self.feed_forward_norm = nn.LayerNorm(model_dim, elementwise_affine=False)
+            self.feed_forward = Kandinsky5FeedForward(model_dim, ff_dim)
+            self.register_buffer("xattn_bias_table", torch.zeros(num_timesteps, model_dim))
+
+        def forward(self, x, time_embed, rope, ti):
+            sa, _, ff = torch.chunk(self.visual_modulation(time_embed).unsqueeze(dim=1), 3, dim=-1)
+            shift, scale, gate = torch.chunk(sa, 3, dim=-1)
+            out = (self.self_attention_norm(x.float()) * (scale.float() + 1.0) + shift.float()).type_as(x)
+            out = self.self_attention(out, rotary_emb=rope, sparse_params=None)
+            x = (x.float() + gate.float() * out.float()).type_as(x)
+            x = (x.float() + self.xattn_bias_table.index_select(0, ti).unsqueeze(1)).type_as(x)
+            shift, scale, gate = torch.chunk(ff, 3, dim=-1)
+            out = (self.feed_forward_norm(x.float()) * (scale.float() + 1.0) + shift.float()).type_as(x)
+            out = self.feed_forward(out)
+            return (x.float() + gate.float() * out.float()).type_as(x)
+
+    class KandinskySR(nn.Module):
+        def __init__(self, in_visual_dim, out_visual_dim, time_dim, patch_size, model_dim, ff_dim, num_visual_blocks,
+                     axes_dims, baked_timesteps, baked_latent_size):
+            super().__init__()
+            self.patch_size, self.baked_timesteps, self.latent = patch_size, tuple(baked_timesteps), baked_latent_size
+            self.visual_embeddings = Kandinsky5VisualEmbeddings(in_visual_dim, model_dim, patch_size)
+            self.visual_rope_embeddings = Kandinsky5RoPE3D(axes_dims)
+            self.visual_transformer_blocks = nn.ModuleList(
+                [Block(model_dim, time_dim, ff_dim, sum(axes_dims), len(baked_timesteps)) for _ in range(num_visual_blocks)])
+            self.out_layer = Kandinsky5OutLayer(model_dim, time_dim, out_visual_dim, patch_size)
+            self.register_buffer("time_embed_table", torch.zeros(len(baked_timesteps), time_dim))
+
+        def forward(self, latent, t):   # latent (B, 1, 128, 128, 16), t: one baked timestep in (0, 1)
+            index = min(range(len(self.baked_timesteps)), key=lambda i: abs(self.baked_timesteps[i] - t))
+            if abs(self.baked_timesteps[index] - t) > 1e-6:
+                raise ValueError(f"timestep {t} is not baked in Kandinsky ImageSR")
+            ti = torch.full((latent.shape[0],), index, device=latent.device, dtype=torch.long)
+            time_embed = self.time_embed_table.index_select(0, ti)
+            x = self.visual_embeddings(latent)
+            shape = x.shape[:-1]
+            pt, ph, pw = self.patch_size
+            d = latent.device
+            pos = (torch.arange(1 // pt, device=d), torch.arange(self.latent // ph, device=d), torch.arange(self.latent // pw, device=d))
+            rope = self.visual_rope_embeddings(shape, pos, (1.0, 1.0, 1.0))
+            x, rope = fractal_flatten(x, rope, shape, block_mask=False)
+            for block in self.visual_transformer_blocks:
+                x = block(x, time_embed, rope, ti)
+            x = fractal_unflatten(x, shape, block_mask=False)
+            return self.out_layer(x, None, time_embed)
+
+    _KSR["cls"] = KandinskySR
+    return KandinskySR
+
+
+def _ksr_load():
+    """Transformer + VAE kept in RAM between runs (moved to the GPU only while upscaling, so ComfyUI's own memory
+    accounting stays right). Tensors keep their stored dtypes: bf16, with the modulation and baked tables in fp32."""
+    if "model" in _KSR:
+        return _KSR["model"], _KSR["vae"]
+    import os
+    import torch
+    import folder_paths
+    from diffusers import AutoencoderKL
+    from safetensors.torch import load_file
+    root = next((os.path.join(p, KSR_DIR) for p in folder_paths.get_folder_paths("diffusion_models")
+                 if os.path.isdir(os.path.join(p, KSR_DIR))), None)
+    if root is None:
+        raise FileNotFoundError(f"Kandinsky ImageSR 2.0 weights not found (diffusion_models/{KSR_DIR}/)")
+    shards = sorted(f for f in os.listdir(root) if f.startswith("diffusion_pytorch_model-") and f.endswith(".safetensors"))
+    with torch.device("meta"):   # no 10 GB of throw-away init: the weights are assigned below
+        model = _ksr_model_class()(**KSR_TRANSFORMER)
+        vae = AutoencoderKL(**KSR_VAE)
+    # the RoPE tables are computed in __init__ and not saved: build that module for real
+    model.visual_rope_embeddings = type(model.visual_rope_embeddings)(KSR_TRANSFORMER["axes_dims"])
+    sd = {}
+    for f in shards:
+        sd.update(load_file(os.path.join(root, f)))
+    model.load_state_dict(sd, strict=True, assign=True)
+    vae.load_state_dict(load_file(os.path.join(root, "vae.safetensors")), strict=True, assign=True)
+    del sd
+    left = [n for m in (model, vae) for n, t in [*m.named_parameters(), *m.named_buffers()] if t.is_meta]
+    if left:
+        raise RuntimeError(f"Kandinsky ImageSR: tensors not loaded: {left[:5]}")
+    model.eval().requires_grad_(False)
+    vae.eval().requires_grad_(False)
+    _KSR["model"], _KSR["vae"] = model, vae
+    log.info("aeris: Kandinsky ImageSR 2.0 loaded from %s", root)
+    return model, vae
+
+
+def ksr_upscale(model, vae, image, factor: int, t: float, device, on_tile=None):
+    """image (1, 3, H, W) in [0, 1] on the CPU -> (1, 3, H*factor, W*factor) on the CPU."""
+    import torch
+    import torch.nn.functional as F
+    _, _, h, w = image.shape
+    lq, tops, lefts, (out_h, out_w) = ksr_plan(h, w, factor)
+    padded = F.pad(image, (0, max(0, lq - w), 0, max(0, lq - h)), mode="replicate") if h < lq or w < lq else image
+    ph, pw = padded.shape[-2] * factor, padded.shape[-1] * factor
+    acc = torch.zeros(1, 3, ph, pw, device=device)
+    weights = torch.zeros(1, 1, ph, pw, device=device)
+    model_dtype = model.visual_embeddings.in_layer.weight.dtype
+    vae_dtype = next(vae.parameters()).dtype
+    sf = float(KSR_VAE["scaling_factor"])
+    auto = device.type == "cuda"
+    for r, top in enumerate(tops):
+        for c, left in enumerate(lefts):
+            tile = padded[:, :, top:top + lq, left:left + lq].to(device)
+            tile = F.interpolate(tile, size=(KSR_TILE, KSR_TILE), mode="bicubic", align_corners=False).clamp(0.0, 1.0)
+            lat = vae.encode((tile * 2.0 - 1.0).to(vae_dtype)).latent_dist.mode().float() * sf
+            x = lat.permute(0, 2, 3, 1).unsqueeze(1)
+            with torch.autocast(device_type="cuda", dtype=model_dtype, enabled=auto and model_dtype != torch.float32):
+                pred = model(x.to(model_dtype), t)
+            lat = lat - t * pred.squeeze(1).permute(0, 3, 1, 2).float()
+            with torch.autocast(device_type="cuda", dtype=vae_dtype, enabled=auto and vae_dtype != torch.float32):
+                dec = vae.decode((lat / sf).to(vae_dtype)).sample
+            dec = (dec.float().clamp(-1.0, 1.0) + 1.0) * 0.5
+            win = _ksr_window(KSR_TILE, r == 0, r == len(tops) - 1, c == 0, c == len(lefts) - 1, device)[None, None]
+            y, x0 = top * factor, left * factor
+            acc[:, :, y:y + KSR_TILE, x0:x0 + KSR_TILE] += dec * win
+            weights[:, :, y:y + KSR_TILE, x0:x0 + KSR_TILE] += win
+            if on_tile:
+                on_tile()
+    return (acc / weights.clamp_min(1e-6))[:, :, :out_h, :out_w].cpu()
+
+
+def ksr_fit(image, factor: int):
+    """The picture as given, or shrunk (antialiased bicubic) so that ×factor stays within KSR_MAX_SIDE per side."""
+    _, h, w, _ = image.shape
+    scale = KSR_MAX_SIDE / (max(h, w) * factor)
+    if scale >= 1:
+        return image
+    import torch.nn.functional as F
+    nh, nw = max(1, int(h * scale)), max(1, int(w * scale))
+    log.info("aeris: Kandinsky SR: %dx%d x%d would pass %d px, the input is shrunk to %dx%d", w, h, factor, KSR_MAX_SIDE, nw, nh)
+    x = F.interpolate(image[..., :3].permute(0, 3, 1, 2).float(), size=(nh, nw), mode="bicubic", antialias=True, align_corners=False)
+    return x.clamp(0.0, 1.0).permute(0, 2, 3, 1)
+
+
+class AerisKandinskySR:
+    """Kandinsky ImageSR 2.0: ×2 or ×4 in one diffusion step, faithful to the picture (creativity 4 = the release
+    default; lower keeps closer to the source, higher invents more fine detail)."""
+    CATEGORY = "Aeris"
+    RETURN_TYPES = ("IMAGE",)
+    FUNCTION = "upscale"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"image": ("IMAGE",),
+                             "factor": ("INT", {"default": 2, "min": 2, "max": 4, "step": 2}),
+                             "creativity": ("INT", {"default": 4, "min": 0, "max": 8})}}
+
+    def upscale(self, image, factor, creativity):
+        import torch
+        import comfy.model_management as mm
+        import comfy.utils
+        factor = 4 if int(factor) >= 3 else 2
+        t = KSR_CREATIVITY[factor][max(0, min(8, int(creativity)))]
+        image = ksr_fit(image, factor)
+        _, h, w, _ = image.shape
+        model, vae = _ksr_load()
+        device = mm.get_torch_device()
+        size = sum(p.numel() * p.element_size() for p in model.parameters()) + sum(b.numel() * b.element_size() for b in model.buffers())
+        size += sum(p.numel() * p.element_size() for p in vae.parameters())
+        mm.free_memory(size + (3 << 30), device)
+        _, tops, lefts, _ = ksr_plan(h, w, factor)
+        bar = comfy.utils.ProgressBar(len(tops) * len(lefts) * image.shape[0])
+
+        def tick():
+            mm.throw_exception_if_processing_interrupted()
+            bar.update(1)
+        out = []
+        try:
+            model.to(device)
+            vae.to(device)
+            with torch.inference_mode():
+                for i in range(image.shape[0]):
+                    src = image[i:i + 1, :, :, :3].permute(0, 3, 1, 2).float().cpu()
+                    out.append(ksr_upscale(model, vae, src, factor, t, device, tick).permute(0, 2, 3, 1))
+        finally:
+            model.to("cpu")
+            vae.to("cpu")
+            mm.soft_empty_cache()
+        return (torch.cat(out).clamp(0.0, 1.0),)
+
+
 # ---------------------------------------------------------------- MiniMax H3: INT8 attention by default
 def h3_int8_attention():
     """Comfy Kitchen's INT8 attention (what ModelAttentionBackend's « comfy kitchen attention » sets) for every H3 run that
@@ -463,8 +720,10 @@ h3_int8_attention()
 comfy.lora.model_lora_keys_unet = model_lora_keys_unet
 NODE_CLASS_MAPPINGS = {"AerisTrimBorder": AerisTrimBorder, "AerisH3Carry": AerisH3Carry,
                        "AerisH3TrimStart": AerisH3TrimStart, "AerisRemakeConditioning": AerisRemakeConditioning,
-                       "AerisRemakeKeyframeUntil": AerisRemakeKeyframeUntil, "AerisRemakeNoise": AerisRemakeNoise}
+                       "AerisRemakeKeyframeUntil": AerisRemakeKeyframeUntil, "AerisRemakeNoise": AerisRemakeNoise,
+                       "AerisKandinskySR": AerisKandinskySR}
 NODE_DISPLAY_NAME_MAPPINGS = {"AerisTrimBorder": "Aeris Trim Border", "AerisH3Carry": "Aeris H3 Carry",
                               "AerisH3TrimStart": "Aeris H3 Trim Start", "AerisRemakeConditioning": "Aeris Remake Conditioning (Viggle)",
-                              "AerisRemakeKeyframeUntil": "Aeris Remake Keyframe Until (Viggle)", "AerisRemakeNoise": "Aeris Remake Noise (Viggle)"}
+                              "AerisRemakeKeyframeUntil": "Aeris Remake Keyframe Until (Viggle)", "AerisRemakeNoise": "Aeris Remake Noise (Viggle)",
+                              "AerisKandinskySR": "Aeris Kandinsky ImageSR 2.0"}
 log.info("aeris: MiniMax H3 Diffusers LoRA names enabled")

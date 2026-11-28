@@ -49,6 +49,14 @@ if [ ! -f "$VENV/.aeris-ready" ]; then
   touch "$VENV/.aeris-ready"
 fi
 
+# Diffusers for the built-in Kandinsky ImageSR node (pure Python; torch / transformers / hub already satisfy it)
+DIFFUSERS_VERSION=0.43.0
+if [ ! -f "$VENV/.aeris-diffusers-$DIFFUSERS_VERSION" ]; then
+  echo "AERIS_ENGINE: installing diffusers $DIFFUSERS_VERSION"
+  PIP_CACHE_DIR="$BASE/pip-cache" python3 -m pip --python "$VENV/bin/python" install --disable-pip-version-check \
+    "diffusers==$DIFFUSERS_VERSION" && touch "$VENV/.aeris-diffusers-$DIFFUSERS_VERSION" || echo "AERIS_ENGINE: diffusers install failed"
+fi
+
 # Aéris built-in extension (Diffusers-name LoRAs for MiniMax H3…), refreshed on every start
 mkdir -p "$APP/custom_nodes/aeris_nodes" && cp /etc/aeris/aeris_nodes.py "$APP/custom_nodes/aeris_nodes/__init__.py"
 

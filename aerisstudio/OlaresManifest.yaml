@@ -14,7 +14,7 @@ metadata:
   description: "Local AI image and video studio: references with @mentions, storyboards, takes, REST API"
   appid: aerisstudio
   title: Aeris Studio
-  version: '0.4.44'
+  version: '0.4.47'
   categories:
     - Creativity
     - AI
@@ -34,8 +34,17 @@ entrances:
     invisible: true
     authLevel: internal
 spec:
-  versionName: '0.4.44'
+  versionName: '0.4.47'
   upgradeDescription: |
+    0.4.47: "Upscale a picture" no longer fails on a big picture at ×4: the result may now reach 16,384 px a side
+    (was 8,192), and a picture that would pass it is shrunk first instead of refused. A 3000×4000 photo at ×4 gives
+    12000×16000 and takes several minutes.
+
+    0.4.46: new "Upscale a picture" (Kandinsky ImageSR 2.0, MIT): ×2 or ×4 in one diffusion step, sharp and faithful
+    (a 1344×768 picture: ×2 in about 13 s, ×4 in about 37 s, 15 GB of VRAM). It has its own card on the home, which
+    offers your recent pictures. Every upscale (pictures and videos) now opens with a before / after slider, and a
+    100 % button to compare details at full size. The engine adds diffusers 0.43 on its next start.
+
     0.4.44: manga panels drawn with MiniMax H3 Image no longer add passers-by or a second character that the scene
     does not describe; a page's place is drawn without inviting extra figures.
 
