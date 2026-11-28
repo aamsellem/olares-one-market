@@ -28,6 +28,8 @@ spec:
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
   upgradeDescription: |
+    v1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already
+    worked in a phone's browser).
     v1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares
     from its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills
     that explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin

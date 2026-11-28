@@ -11,7 +11,7 @@ metadata:
   description: "DeepSeek's open-source coding agent in your browser, running on your local models through Olares Router"
   appid: deepseekharnessone
   title: DeepSeek Harness
-  version: '1.0.9'
+  version: '1.0.10'
   categories:
     - Coding
     - AI Agents
@@ -29,6 +29,8 @@ entrances:
 spec:
   versionName: '0.2.2-rc.5'
   upgradeDescription: |
+    v1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already
+    worked in a phone's browser).
     v1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares
     from its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills
     that explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin
@@ -105,6 +107,7 @@ permission:
   userData:
     - Home
 options:
+  mobileSupported: true
   apiTimeout: 0
   dependencies:
     - name: olares
