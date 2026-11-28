@@ -12,7 +12,7 @@ metadata:
   description: "Gemma 4 E4B + audio + bundled MTP drafter (Unsloth) — 288.4 t/s on Olares One (6.1x vs baseline 47 t/s)"
   appid: llamacppgemma4audione
   title: Gemma 4 Audio One
-  version: '1.2.0'
+  version: '1.2.1'
   categories:
     - Audio
 entrances:
@@ -24,8 +24,10 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.2.0'
+  versionName: '1.2.1'
   upgradeDescription: |
+    v1.2.1: **The model download continues where it stopped.** Until now a download cut by the network or by a restart of the app began again from zero. The download now retries by itself up to 20 times, continues the partial file each time and after a restart, and drops a connection that sends nothing for 60 seconds. Nothing changes once the model is on disk.
+
     v1.2.0: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.2.0**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
     v1.1.2: **swap drafter to Unsloth bundled MTP** (uploaded 2026-06-09 15:12 UTC). Unsloth re-uploaded `unsloth/gemma-4-E4B-it-qat-GGUF` with the MTP drafter bundled in-repo: `mtp-gemma-4-E4B-it.gguf` (94 MB, same size and arch as NicklausCairns drafter we used in v1.1.1). Cleaner source (one official Unsloth repo). No perf change expected — same Google-derived drafter, same custom main HEAD image r3, same `--flash-attn off` workaround. Bench reference stays 288.4 t/s, 76% MTP accept.

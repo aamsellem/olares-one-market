@@ -12,7 +12,7 @@ metadata:
   description: "Liquid AI LFM3 Omni 2B: hears, sees, reads and talks back. Voice chat, transcription, speech, image and video, 305 t/s on Olares One."
   appid: lfm3omnione
   title: LFM3 Omni One
-  version: '1.0.0'
+  version: '1.0.1'
   categories:
     - Audio
     - LLM Chat
@@ -27,6 +27,8 @@ entrances:
 spec:
   versionName: 'LFM3-Omni-2B Q8_0'
   upgradeDescription: |
+    v1.0.1: **The model download continues where it stopped.** Until now a download cut by the network or by a restart of the app began again from zero. The download now retries by itself up to 20 times, continues the partial file each time and after a restart, and drops a connection that sends nothing for 60 seconds. Nothing changes once the model is on disk.
+
     v1.0.0: first release. LiquidAI/LFM3-Omni-2B-GGUF Q8_0 with its F16 vision and audio projector, served by llama.cpp b12352 (docker.io/beclab/ggml-org-llama.cpp:server-cuda13-b12352). Measured on the Olares One: 305 t/s text generation, an image read in 1.2 s, speech transcribed in 0.1 s, a 4.6 s spoken answer generated in 0.45 s.
   fullDescription: |
     **LFM3 Omni 2B** is Liquid AI's small omni model: it understands text, images, video and speech, and answers in text or out loud. It runs entirely on the Olares One.

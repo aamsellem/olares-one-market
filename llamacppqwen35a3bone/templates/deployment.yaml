@@ -44,14 +44,32 @@ spec:
             - sh
             - '-c'
             - |
+              # fetch URL FILE [wget options]: downloads to FILE.tmp and continues a partial file, so a download cut by the
+              # network or by a restart goes on where it stopped.
+              fetch() {
+                url=$1; out=$2; shift 2; tries=0
+                until wget -c -T 60 "$@" -O "$out.tmp" "$url"; do
+                  # wget also fails on a file that is already whole: compare with the size the server announces.
+                  want=$(wget -S --spider -T 60 "$@" "$url" 2>&1 | tr -d '\r' |
+                    awk '$1 ~ /^HTTP\// { ok = ($2 == 200); if (!ok) n = "" } ok && tolower($1) == "content-length:" { n = $2 } END { print n }')
+                  case "$want" in *[!0-9]*) want= ;; esac
+                  have=$(stat -c %s "$out.tmp" 2>/dev/null || echo 0)
+                  if [ -n "$want" ] && [ "$have" = "$want" ]; then break; fi
+                  if [ -n "$want" ] && [ "$have" -gt "$want" ]; then echo "Partial file larger than the server's: starting again."; rm -f "$out.tmp"; fi
+                  tries=$((tries + 1))
+                  if [ "$tries" -ge 20 ]; then echo "Download failed $tries times; the next start continues it."; exit 1; fi
+                  echo "Download interrupted ($tries/20), continuing in 15 s ..."
+                  sleep 15
+                done
+                mv "$out.tmp" "$out"
+              }
               MODEL_PATH="/models/${MODEL_FILE}"
               if [ -f "$MODEL_PATH" ]; then
                 echo "Model already downloaded: $MODEL_PATH"
                 ls -lh "$MODEL_PATH"
               else
                 echo "Downloading model from $MODEL_URL ..."
-                wget -O "$MODEL_PATH.tmp" "$MODEL_URL"
-                mv "$MODEL_PATH.tmp" "$MODEL_PATH"
+                fetch "$MODEL_URL" "$MODEL_PATH"
                 echo "Download complete."
                 ls -lh "$MODEL_PATH"
               fi

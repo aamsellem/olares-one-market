@@ -43,6 +43,25 @@ spec:
             - |
               set -e
               apk add --no-cache wget >/dev/null 2>&1 || true
+              # fetch URL FILE [wget options]: downloads to FILE.tmp and continues a partial file, so a download cut by the
+              # network or by a restart goes on where it stopped.
+              fetch() {
+                url=$1; out=$2; shift 2; tries=0
+                until wget -c -T 60 "$@" -O "$out.tmp" "$url"; do
+                  # wget also fails on a file that is already whole: compare with the size the server announces.
+                  want=$(wget -S --spider -T 60 "$@" "$url" 2>&1 | tr -d '\r' |
+                    awk '$1 ~ /^HTTP\// { ok = ($2 == 200); if (!ok) n = "" } ok && tolower($1) == "content-length:" { n = $2 } END { print n }')
+                  case "$want" in *[!0-9]*) want= ;; esac
+                  have=$(stat -c %s "$out.tmp" 2>/dev/null || echo 0)
+                  if [ -n "$want" ] && [ "$have" = "$want" ]; then break; fi
+                  if [ -n "$want" ] && [ "$have" -gt "$want" ]; then echo "Partial file larger than the server's: starting again."; rm -f "$out.tmp"; fi
+                  tries=$((tries + 1))
+                  if [ "$tries" -ge 20 ]; then echo "Download failed $tries times; the next start continues it."; exit 1; fi
+                  echo "Download interrupted ($tries/20), continuing in 15 s ..."
+                  sleep 15
+                done
+                mv "$out.tmp" "$out"
+              }
               # Olares hands the endpoint with a trailing slash; a double slash in the URL fails.
               HF="${HF_ENDPOINT:-https://huggingface.co}"
               HF="${HF%/}"
@@ -50,11 +69,10 @@ spec:
                 if [ -f "/models/$f" ]; then echo "have /models/$f"; continue; fi
                 echo "downloading $f from $HF/$MODEL_REPO"
                 if [ -n "${HF_TOKEN:-}" ]; then
-                  wget -q --header "Authorization: Bearer $HF_TOKEN" -O "/models/$f.tmp" "$HF/$MODEL_REPO/resolve/main/$f"
+                  fetch "$HF/$MODEL_REPO/resolve/main/$f" "/models/$f" -q --header "Authorization: Bearer $HF_TOKEN"
                 else
-                  wget -q -O "/models/$f.tmp" "$HF/$MODEL_REPO/resolve/main/$f"
+                  fetch "$HF/$MODEL_REPO/resolve/main/$f" "/models/$f" -q
                 fi
-                mv "/models/$f.tmp" "/models/$f"
               done
               ls -lh /models
           envFrom:
