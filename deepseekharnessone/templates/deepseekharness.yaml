@@ -43,9 +43,11 @@ spec:
     metadata:
       labels:
         app: deepseekharness
+        bytetrade.io/terminal: deepseekharnessone   # the web terminal opens its shells in this pod
       annotations:
         checksum/files: {{ printf "%s%s%s" (.Files.Get "files/start.sh") (.Files.Get "files/proxy.mjs") (.Files.Get "files/router.patch.yml") | sha256sum | trunc 16 }}
     spec:
+      serviceAccountName: proxylistener
       initContainers:
         - name: init-permissions
           image: docker.io/beclab/aboveos-busybox:1.37.0
@@ -65,6 +67,23 @@ spec:
           env:
             - name: DSH_VERSION
               value: {{ .Values.dshVersion | quote }}
+            # The agent's environment, also for the shells of the web terminal (start.sh sets the same values)
+            - { name: HOME, value: /workspace }
+            - { name: DSH_HOME, value: /data/home }
+            - { name: npm_config_cache, value: /data/npm-cache }
+            - { name: XDG_CACHE_HOME, value: /data/cache }
+            - { name: XDG_CONFIG_HOME, value: /data/config }
+            - { name: XDG_DATA_HOME, value: /data/share }
+            - { name: XDG_STATE_HOME, value: /data/state }
+            - { name: GIT_CONFIG_GLOBAL, value: /data/gitconfig }
+            - { name: HISTFILE, value: /data/bash_history }
+            - { name: PYTHONUSERBASE, value: /data/python }
+            - { name: OLARES_CLI_HOME, value: /data/olares-cli }
+            - { name: OLARES_CLI_DATA_DIR, value: /data/olares-cli/keychain }
+            - name: PATH
+              value: "/data/tools/bin:/data/python/bin:/data/home/bin:/data/runtime/{{ .Values.dshVersion }}/node_modules/.bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            - name: TZ
+              value: {{ .Values.olaresEnv.TIMEZONE | default "Etc/UTC" | quote }}
             - name: ROUTER_BASE_URL
               value: {{ .Values.olaresEnv.ROUTER_BASE_URL | default "http://3a77b15d.shared.olares.com/v1" | quote }}
             - name: ROUTER_API_KEY
@@ -89,6 +108,32 @@ spec:
             - { name: files, mountPath: /app }
             - { name: data, mountPath: /data }
             - { name: workspace, mountPath: /workspace }
+            {{- if eq (toString .Values.olaresEnv.ALLOW_HOME_DIR_ACCESS) "true" }}
+            - { name: olares-home, mountPath: /Home }
+            {{- end }}
+            {{- if eq (toString .Values.olaresEnv.ALLOW_EXTERNAL_DIR_ACCESS) "true" }}
+            - { name: olares-external, mountPath: /External }
+            {{- end }}
+        # Development servers the agent starts (a port that opens in the pod) become reachable from Olares.
+        - name: port-watcher
+          image: docker.io/beclab/proxy-listener:0.0.1
+          env:
+            - { name: PORT_WATCHER_ADDR, value: "127.0.0.1:19790" }
+            - { name: PROXYLISTENER_DENYLIST, value: "19790,3000,3080" }
+            - { name: PORT_WATCHER_DEBOUNCE, value: "1s" }
+            - name: ENTRANCE_HOST
+              value: {{ .Values.domain.deepseekharness | default "" | quote }}
+            - name: POD_IP
+              valueFrom: { fieldRef: { fieldPath: status.podIP } }
+            - name: POD_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - name: POD_UID
+              valueFrom: { fieldRef: { fieldPath: metadata.uid } }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { cpu: 100m, memory: 64Mi }
       volumes:
         - name: files
           configMap:
@@ -101,3 +146,45 @@ spec:
           hostPath:
             type: DirectoryOrCreate
             path: {{ .Values.userspace.userData }}/Code
+        {{- if eq (toString .Values.olaresEnv.ALLOW_HOME_DIR_ACCESS) "true" }}
+        - name: olares-home
+          hostPath:
+            type: DirectoryOrCreate
+            path: {{ .Values.userspace.userData }}
+        {{- end }}
+        {{- if eq (toString .Values.olaresEnv.ALLOW_EXTERNAL_DIR_ACCESS) "true" }}
+        - name: olares-external
+          hostPath:
+            type: DirectoryOrCreate
+            path: {{ .Values.sharedlib }}
+        {{- end }}
+---
+# The preview: a port the agent opens is published on the app by the port watcher (beclab/proxy-listener), which
+# updates this app's Application object.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: proxylistener
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Name }}-{{ .Values.bfl.username }}
+rules:
+  - apiGroups: [app.bytetrade.io]
+    resources: [applications]
+    verbs: [get, list, watch, update, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Name }}-{{ .Values.bfl.username }}
+subjects:
+  - kind: ServiceAccount
+    name: proxylistener
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: ClusterRole
+  name: {{ .Release.Name }}-{{ .Values.bfl.username }}
+  apiGroup: rbac.authorization.k8s.io

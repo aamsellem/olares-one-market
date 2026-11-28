@@ -15,6 +15,10 @@ spec:
       there; it asks before writing outside it.
     - The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.
     - DeepSeek's telemetry is turned off.
+    - A terminal: the DeepSeek Harness CLI entrance opens a shell in the agent's container (olares-cli, dsh, git and pip
+      on the PATH), from a computer or a phone.
+    - Files outside the workspace: turn on ALLOW_HOME_DIR_ACCESS (your whole Home at /Home) or ALLOW_EXTERNAL_DIR_ACCESS
+      (external drives at /External) in the app's settings.
     - olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in
       (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install
       apps, move files and read your Olares' state for you.
@@ -28,6 +32,12 @@ spec:
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
   upgradeDescription: |
+    v1.0.12: ideas from Olares' own agent apps. A second entrance, DeepSeek Harness CLI, opens a terminal in the
+    agent's container with its environment (olares-cli, dsh, git, pip). Two settings give the agent your whole Home
+    (/Home) and your external drives (/External), off by default; its workspace stays Home/Code. The agent knows your
+    time zone (Olares settings). A web server the agent starts in the app (npm run dev, python -m http.server…) gets
+    its own address on your Olares, listed among the app's entrances. With two entrances the app's address changes
+    (Olares numbers them): a bookmark to the old one stops working, LarePass and the desktop follow by themselves.
     v1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed "dsh web authentication
     required" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie
     back.

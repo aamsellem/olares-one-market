@@ -9,6 +9,12 @@ domain:
 olaresEnv:
   ROUTER_BASE_URL: ""
   ROUTER_API_KEY: ""
+  TIMEZONE: ""
+  ALLOW_HOME_DIR_ACCESS: "false"
+  ALLOW_EXTERNAL_DIR_ACCESS: "false"
+sharedlib: ""
 workloads:
   deepseekharnessone:
+    replicaCount: 1
+  terminal:
     replicaCount: 1

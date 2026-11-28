@@ -1,6 +1,6 @@
 {
-  "hash": "29009854e4bf26f9238ac05d7c849884",
-  "generated_at": 1795884972114,
+  "hash": "523de0af57a25fb7a3606ec79d3d1b98",
+  "generated_at": 1795891347569,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -55,7 +55,7 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -75,7 +75,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -95,7 +95,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -115,7 +115,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -135,7 +135,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -155,7 +155,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -174,12 +174,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
       "name": "deepseekharnessone",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "category": "Coding",
       "categories": [
         "Coding",
@@ -194,7 +194,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -214,7 +214,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -233,7 +233,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -252,7 +252,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -272,7 +272,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -292,7 +292,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -313,7 +313,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -334,7 +334,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -356,7 +356,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -377,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -398,7 +398,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -417,7 +417,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -436,7 +436,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -456,7 +456,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -475,7 +475,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -494,7 +494,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -515,7 +515,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -536,7 +536,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -558,7 +558,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -578,7 +578,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -597,7 +597,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -616,7 +616,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -635,7 +635,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -654,7 +654,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -674,7 +674,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -694,7 +694,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -713,7 +713,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -732,7 +732,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -751,7 +751,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -771,7 +771,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -791,7 +791,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -811,7 +811,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -830,7 +830,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -851,7 +851,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -871,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -891,7 +891,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -913,7 +913,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -933,7 +933,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -952,7 +952,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -972,7 +972,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -991,7 +991,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1011,7 +1011,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1030,7 +1030,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1049,7 +1049,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1068,7 +1068,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     }
   },
   "details": {
@@ -1187,7 +1187,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1197,7 +1197,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1331,7 +1331,7 @@
           "appName": "acestepxlone",
           "version": "1.2.1",
           "versionName": "1.2.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1341,7 +1341,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1500,14 +1500,14 @@
           "appName": "aerisstudio",
           "version": "0.4.47",
           "versionName": "0.4.47",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -1748,7 +1748,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.0",
           "versionName": "0.5.7-anaelith.3",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1758,7 +1758,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -1999,7 +1999,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.8",
           "versionName": "0.5.7-anaelith.3",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2009,7 +2009,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2250,7 +2250,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.2",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2260,7 +2260,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -2501,7 +2501,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.0",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2511,7 +2511,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -2752,7 +2752,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.2",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2762,7 +2762,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -2879,7 +2879,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2889,7 +2889,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -2915,21 +2915,48 @@
           "applyOnChange": true,
           "default": "none",
           "description": "API key for that URL. Router needs none inside your Olares."
+        },
+        {
+          "envName": "TIMEZONE",
+          "required": false,
+          "applyOnChange": true,
+          "valueFrom": {
+            "envName": "OLARES_USER_TIMEZONE"
+          },
+          "description": "Time zone inherited from your Olares settings: the agent and its terminal tell the time in it."
+        },
+        {
+          "envName": "ALLOW_HOME_DIR_ACCESS",
+          "type": "bool",
+          "required": false,
+          "editable": true,
+          "applyOnChange": true,
+          "default": "false",
+          "description": "Give the agent and its terminal your whole Olares Home at /Home (read and write). Its workspace stays Home/Code."
+        },
+        {
+          "envName": "ALLOW_EXTERNAL_DIR_ACCESS",
+          "type": "bool",
+          "required": false,
+          "editable": true,
+          "applyOnChange": true,
+          "default": "false",
+          "description": "Give the agent and its terminal your external drives and network shares at /External (read and write)."
         }
       ],
-      "chartName": "deepseekharnessone-1.0.11.tgz",
+      "chartName": "deepseekharnessone-1.0.12.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/deepseekharnessone.png",
       "description": "DeepSeek's open-source coding agent in your browser, running on your local models through Olares Router",
       "appID": "a5c77848",
       "title": "DeepSeek Harness",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "categories": [
         "Coding",
         "AI Agents"
       ],
       "versionName": "0.2.2-rc.5",
-      "fullDescription": "DeepSeek Harness (deepseek-ai/deepseek-harness, MIT) is the open-source coding agent from DeepSeek: it reads\nyour code, edits files, runs commands and tests, and keeps a history of its sessions. This app serves its Web UI\non your Olares and connects it to **Olares Router**, so the agent runs on your own local models: no cloud key,\nnothing leaves your Olares.\n\nHow it is set up:\n- Model: Router's `default-chat`, the model Router picks as default (for example Anaelith Qwen38 Flash Next\n  One). Change it in Router, or add other providers and models in the agent's Settings → Models.\n- Workspace: the `Code` folder of your Home (the same one Code Server uses). The agent works and runs commands\n  there; it asks before writing outside it.\n- The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.\n- DeepSeek's telemetry is turned off.\n- olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in\n  (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install\n  apps, move files and read your Olares' state for you.\n\nMeasured on the Olares One with Anaelith Qwen38 Flash Next One behind Router: asked to fix three bugs in a small\nPython module without touching its tests, the agent read the files, fixed them, ran the tests and finished in\n13 s, all six tests passing.\n\nThe first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next\nstarts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.\n\nNeeds a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).\n",
-      "upgradeDescription": "v1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed \"dsh web authentication\nrequired\" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie\nback.\nv1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already\nworked in a phone's browser).\nv1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares\nfrom its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills\nthat explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin\n--totp <code>`; the session stays in the app's data across restarts and upgrades.\nv1.0.7: DeepSeek Harness 0.2.2-rc.5 (was 0.2.2-rc.3: better handling of unexpected model replies). The image\nadds pip and venv: the agent installs Python packages with `pip install`, they go to the app's data and stay\nacross restarts, and their commands are on the PATH. The first start after the upgrade downloads the new\nHarness release (about a minute).\nv1.0.6: the image adds a headless Chromium and Playwright's MCP server, set up as the agent's browser tools\n(browser_*): the agent opens a page it wrote (file:// paths included), clicks, presses keys and takes\nscreenshots. A model with image input sees them; with a text-only model the agent reads the page structure.\nA `shot page.html` command saves a screenshot from the terminal. Existing profiles get the browser entry once.\nv1.0.5: replies can run to 65536 tokens (was 32768), the agent asks the model for high reasoning effort, and a\nrequest may run an hour (15 minutes without a token) before the agent gives up, so long pages and files come\nout whole. Profiles set up by an earlier version are updated once at start; a value you set in Settings →\nModels is kept.\nv1.0.4: the agent gets the context window of the model behind Router's default chat (262K with Anaelith\nQwen38 Flash Next One) instead of a fixed 128K, read at each start. Long sessions no longer stop with \"output\ntoken limit reached\" once the history passes 128K. A window you set in Settings → Models is kept. Plugins\ninstall again from the Plugin Manager (the image had no pnpm). Sessions started before keep their old window:\nstart a new session.\nv1.0.2: new projects made from the Web UI go into the Code folder of your Home, where the Files app shows\nthem (before, they landed in the app's data). Projects made with 1.0.1 stay in the app's data under `user`.\nSubagents run on the same model as the agent: no more failed subagent starts asking for a reasoning level\nwithout a model.\nv1.0.1: Olares shows the app as running only once DeepSeek Harness answers (the first start installs it\nfirst).\nv1.0.0: first release. DeepSeek Harness 0.2.2-rc.3, Web UI, Olares Router as the model provider.\n",
+      "fullDescription": "DeepSeek Harness (deepseek-ai/deepseek-harness, MIT) is the open-source coding agent from DeepSeek: it reads\nyour code, edits files, runs commands and tests, and keeps a history of its sessions. This app serves its Web UI\non your Olares and connects it to **Olares Router**, so the agent runs on your own local models: no cloud key,\nnothing leaves your Olares.\n\nHow it is set up:\n- Model: Router's `default-chat`, the model Router picks as default (for example Anaelith Qwen38 Flash Next\n  One). Change it in Router, or add other providers and models in the agent's Settings → Models.\n- Workspace: the `Code` folder of your Home (the same one Code Server uses). The agent works and runs commands\n  there; it asks before writing outside it.\n- The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.\n- DeepSeek's telemetry is turned off.\n- A terminal: the DeepSeek Harness CLI entrance opens a shell in the agent's container (olares-cli, dsh, git and pip\n  on the PATH), from a computer or a phone.\n- Files outside the workspace: turn on ALLOW_HOME_DIR_ACCESS (your whole Home at /Home) or ALLOW_EXTERNAL_DIR_ACCESS\n  (external drives at /External) in the app's settings.\n- olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in\n  (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install\n  apps, move files and read your Olares' state for you.\n\nMeasured on the Olares One with Anaelith Qwen38 Flash Next One behind Router: asked to fix three bugs in a small\nPython module without touching its tests, the agent read the files, fixed them, ran the tests and finished in\n13 s, all six tests passing.\n\nThe first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next\nstarts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.\n\nNeeds a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).\n",
+      "upgradeDescription": "v1.0.12: ideas from Olares' own agent apps. A second entrance, DeepSeek Harness CLI, opens a terminal in the\nagent's container with its environment (olares-cli, dsh, git, pip). Two settings give the agent your whole Home\n(/Home) and your external drives (/External), off by default; its workspace stays Home/Code. The agent knows your\ntime zone (Olares settings). A web server the agent starts in the app (npm run dev, python -m http.server…) gets\nits own address on your Olares, listed among the app's entrances. With two entrances the app's address changes\n(Olares numbers them): a bookmark to the old one stops working, LarePass and the desktop follow by themselves.\nv1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed \"dsh web authentication\nrequired\" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie\nback.\nv1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already\nworked in a phone's browser).\nv1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares\nfrom its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills\nthat explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin\n--totp <code>`; the session stays in the app's data across restarts and upgrades.\nv1.0.7: DeepSeek Harness 0.2.2-rc.5 (was 0.2.2-rc.3: better handling of unexpected model replies). The image\nadds pip and venv: the agent installs Python packages with `pip install`, they go to the app's data and stay\nacross restarts, and their commands are on the PATH. The first start after the upgrade downloads the new\nHarness release (about a minute).\nv1.0.6: the image adds a headless Chromium and Playwright's MCP server, set up as the agent's browser tools\n(browser_*): the agent opens a page it wrote (file:// paths included), clicks, presses keys and takes\nscreenshots. A model with image input sees them; with a text-only model the agent reads the page structure.\nA `shot page.html` command saves a screenshot from the terminal. Existing profiles get the browser entry once.\nv1.0.5: replies can run to 65536 tokens (was 32768), the agent asks the model for high reasoning effort, and a\nrequest may run an hour (15 minutes without a token) before the agent gives up, so long pages and files come\nout whole. Profiles set up by an earlier version are updated once at start; a value you set in Settings →\nModels is kept.\nv1.0.4: the agent gets the context window of the model behind Router's default chat (262K with Anaelith\nQwen38 Flash Next One) instead of a fixed 128K, read at each start. Long sessions no longer stop with \"output\ntoken limit reached\" once the history passes 128K. A window you set in Settings → Models is kept. Plugins\ninstall again from the Plugin Manager (the image had no pnpm). Sessions started before keep their old window:\nstart a new session.\nv1.0.2: new projects made from the Web UI go into the Code folder of your Home, where the Files app shows\nthem (before, they landed in the app's data). Projects made with 1.0.1 stay in the app's data under `user`.\nSubagents run on the same model as the agent: no more failed subagent starts asking for a reasoning level\nwithout a model.\nv1.0.1: Olares shows the app as running only once DeepSeek Harness answers (the first start installs it\nfirst).\nv1.0.0: first release. DeepSeek Harness 0.2.2-rc.3, Web UI, Olares Router as the model provider.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/deepseekharnessone-bento.png"
       ],
@@ -2953,7 +2980,8 @@
         "appData": true,
         "userData": [
           "Home"
-        ]
+        ],
+        "externalData": true
       },
       "entrances": [
         {
@@ -2961,6 +2989,17 @@
           "host": "deepseekharness-svc",
           "port": 3000,
           "title": "DeepSeek Harness",
+          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/deepseekharnessone.png",
+          "authLevel": "private",
+          "invisible": false,
+          "openMethod": "window",
+          "disablePreload": false
+        },
+        {
+          "name": "terminal",
+          "host": "terminal",
+          "port": 80,
+          "title": "DeepSeek Harness CLI",
           "icon": "https://orales-one-market.aamsellem.workers.dev/icons/deepseekharnessone.png",
           "authLevel": "private",
           "invisible": false,
@@ -3000,8 +3039,8 @@
           },
           "entrances": null,
           "spec": {
-            "fullDescription": "DeepSeek Harness (deepseek-ai/deepseek-harness, MIT) is the open-source coding agent from DeepSeek: it reads\nyour code, edits files, runs commands and tests, and keeps a history of its sessions. This app serves its Web UI\non your Olares and connects it to **Olares Router**, so the agent runs on your own local models: no cloud key,\nnothing leaves your Olares.\n\nHow it is set up:\n- Model: Router's `default-chat`, the model Router picks as default (for example Anaelith Qwen38 Flash Next\n  One). Change it in Router, or add other providers and models in the agent's Settings → Models.\n- Workspace: the `Code` folder of your Home (the same one Code Server uses). The agent works and runs commands\n  there; it asks before writing outside it.\n- The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.\n- DeepSeek's telemetry is turned off.\n- olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in\n  (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install\n  apps, move files and read your Olares' state for you.\n\nMeasured on the Olares One with Anaelith Qwen38 Flash Next One behind Router: asked to fix three bugs in a small\nPython module without touching its tests, the agent read the files, fixed them, ran the tests and finished in\n13 s, all six tests passing.\n\nThe first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next\nstarts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.\n\nNeeds a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).\n",
-            "upgradeDescription": "v1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed \"dsh web authentication\nrequired\" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie\nback.\nv1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already\nworked in a phone's browser).\nv1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares\nfrom its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills\nthat explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin\n--totp <code>`; the session stays in the app's data across restarts and upgrades.\nv1.0.7: DeepSeek Harness 0.2.2-rc.5 (was 0.2.2-rc.3: better handling of unexpected model replies). The image\nadds pip and venv: the agent installs Python packages with `pip install`, they go to the app's data and stay\nacross restarts, and their commands are on the PATH. The first start after the upgrade downloads the new\nHarness release (about a minute).\nv1.0.6: the image adds a headless Chromium and Playwright's MCP server, set up as the agent's browser tools\n(browser_*): the agent opens a page it wrote (file:// paths included), clicks, presses keys and takes\nscreenshots. A model with image input sees them; with a text-only model the agent reads the page structure.\nA `shot page.html` command saves a screenshot from the terminal. Existing profiles get the browser entry once.\nv1.0.5: replies can run to 65536 tokens (was 32768), the agent asks the model for high reasoning effort, and a\nrequest may run an hour (15 minutes without a token) before the agent gives up, so long pages and files come\nout whole. Profiles set up by an earlier version are updated once at start; a value you set in Settings →\nModels is kept.\nv1.0.4: the agent gets the context window of the model behind Router's default chat (262K with Anaelith\nQwen38 Flash Next One) instead of a fixed 128K, read at each start. Long sessions no longer stop with \"output\ntoken limit reached\" once the history passes 128K. A window you set in Settings → Models is kept. Plugins\ninstall again from the Plugin Manager (the image had no pnpm). Sessions started before keep their old window:\nstart a new session.\nv1.0.2: new projects made from the Web UI go into the Code folder of your Home, where the Files app shows\nthem (before, they landed in the app's data). Projects made with 1.0.1 stay in the app's data under `user`.\nSubagents run on the same model as the agent: no more failed subagent starts asking for a reasoning level\nwithout a model.\nv1.0.1: Olares shows the app as running only once DeepSeek Harness answers (the first start installs it\nfirst).\nv1.0.0: first release. DeepSeek Harness 0.2.2-rc.3, Web UI, Olares Router as the model provider.\n"
+            "fullDescription": "DeepSeek Harness (deepseek-ai/deepseek-harness, MIT) is the open-source coding agent from DeepSeek: it reads\nyour code, edits files, runs commands and tests, and keeps a history of its sessions. This app serves its Web UI\non your Olares and connects it to **Olares Router**, so the agent runs on your own local models: no cloud key,\nnothing leaves your Olares.\n\nHow it is set up:\n- Model: Router's `default-chat`, the model Router picks as default (for example Anaelith Qwen38 Flash Next\n  One). Change it in Router, or add other providers and models in the agent's Settings → Models.\n- Workspace: the `Code` folder of your Home (the same one Code Server uses). The agent works and runs commands\n  there; it asks before writing outside it.\n- The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.\n- DeepSeek's telemetry is turned off.\n- A terminal: the DeepSeek Harness CLI entrance opens a shell in the agent's container (olares-cli, dsh, git and pip\n  on the PATH), from a computer or a phone.\n- Files outside the workspace: turn on ALLOW_HOME_DIR_ACCESS (your whole Home at /Home) or ALLOW_EXTERNAL_DIR_ACCESS\n  (external drives at /External) in the app's settings.\n- olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in\n  (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install\n  apps, move files and read your Olares' state for you.\n\nMeasured on the Olares One with Anaelith Qwen38 Flash Next One behind Router: asked to fix three bugs in a small\nPython module without touching its tests, the agent read the files, fixed them, ran the tests and finished in\n13 s, all six tests passing.\n\nThe first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next\nstarts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.\n\nNeeds a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).\n",
+            "upgradeDescription": "v1.0.12: ideas from Olares' own agent apps. A second entrance, DeepSeek Harness CLI, opens a terminal in the\nagent's container with its environment (olares-cli, dsh, git, pip). Two settings give the agent your whole Home\n(/Home) and your external drives (/External), off by default; its workspace stays Home/Code. The agent knows your\ntime zone (Olares settings). A web server the agent starts in the app (npm run dev, python -m http.server…) gets\nits own address on your Olares, listed among the app's entrances. With two entrances the app's address changes\n(Olares numbers them): a bookmark to the old one stops working, LarePass and the desktop follow by themselves.\nv1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed \"dsh web authentication\nrequired\" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie\nback.\nv1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already\nworked in a phone's browser).\nv1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares\nfrom its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills\nthat explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin\n--totp <code>`; the session stays in the app's data across restarts and upgrades.\nv1.0.7: DeepSeek Harness 0.2.2-rc.5 (was 0.2.2-rc.3: better handling of unexpected model replies). The image\nadds pip and venv: the agent installs Python packages with `pip install`, they go to the app's data and stay\nacross restarts, and their commands are on the PATH. The first start after the upgrade downloads the new\nHarness release (about a minute).\nv1.0.6: the image adds a headless Chromium and Playwright's MCP server, set up as the agent's browser tools\n(browser_*): the agent opens a page it wrote (file:// paths included), clicks, presses keys and takes\nscreenshots. A model with image input sees them; with a text-only model the agent reads the page structure.\nA `shot page.html` command saves a screenshot from the terminal. Existing profiles get the browser entry once.\nv1.0.5: replies can run to 65536 tokens (was 32768), the agent asks the model for high reasoning effort, and a\nrequest may run an hour (15 minutes without a token) before the agent gives up, so long pages and files come\nout whole. Profiles set up by an earlier version are updated once at start; a value you set in Settings →\nModels is kept.\nv1.0.4: the agent gets the context window of the model behind Router's default chat (262K with Anaelith\nQwen38 Flash Next One) instead of a fixed 128K, read at each start. Long sessions no longer stop with \"output\ntoken limit reached\" once the history passes 128K. A window you set in Settings → Models is kept. Plugins\ninstall again from the Plugin Manager (the image had no pnpm). Sessions started before keep their old window:\nstart a new session.\nv1.0.2: new projects made from the Web UI go into the Code folder of your Home, where the Files app shows\nthem (before, they landed in the app's data). Projects made with 1.0.1 stay in the app's data under `user`.\nSubagents run on the same model as the agent: no more failed subagent starts asking for a reasoning level\nwithout a model.\nv1.0.1: Olares shows the app as running only once DeepSeek Harness answers (the first start installs it\nfirst).\nv1.0.0: first release. DeepSeek Harness 0.2.2-rc.3, Web UI, Olares Router as the model provider.\n"
           }
         }
       },
@@ -3014,9 +3053,9 @@
       "versionHistory": [
         {
           "appName": "deepseekharnessone",
-          "version": "1.0.11",
+          "version": "1.0.12",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3026,7 +3065,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -3144,7 +3183,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3154,7 +3193,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -3288,7 +3327,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3298,7 +3337,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -3415,7 +3454,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3425,7 +3464,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -3543,7 +3582,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3553,7 +3592,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -3692,7 +3731,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.1",
           "versionName": "b12352",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3702,7 +3741,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -3830,7 +3869,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.1",
           "versionName": "1.2.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3840,7 +3879,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -3968,7 +4007,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3978,7 +4017,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -4107,7 +4146,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.0",
           "versionName": "1.1.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4117,7 +4156,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -4245,7 +4284,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.0",
           "versionName": "1.1.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4255,7 +4294,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -4387,7 +4426,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.0",
           "versionName": "1.1.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4397,7 +4436,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -4518,7 +4557,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.1",
           "versionName": "1.2.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4528,7 +4567,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -4645,7 +4684,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4655,7 +4694,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -4940,7 +4979,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.1",
           "versionName": "b12352",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4950,7 +4989,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -5067,7 +5106,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5077,7 +5116,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -5194,7 +5233,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5204,7 +5243,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -5332,7 +5371,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5342,7 +5381,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -5470,7 +5509,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.1",
           "versionName": "2.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5480,7 +5519,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -5609,7 +5648,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5619,7 +5658,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -5746,7 +5785,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5756,7 +5795,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -5882,7 +5921,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5892,7 +5931,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -6018,7 +6057,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6028,7 +6067,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -6154,7 +6193,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6164,7 +6203,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -6281,7 +6320,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6291,7 +6330,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -6418,7 +6457,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6428,7 +6467,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -6563,7 +6602,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6573,7 +6612,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -6690,7 +6729,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.1",
           "versionName": "1.2.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6700,7 +6739,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -6817,7 +6856,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6827,7 +6866,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -6944,7 +6983,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6954,7 +6993,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -7072,7 +7111,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7082,7 +7121,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -7209,7 +7248,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7219,7 +7258,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -7337,7 +7376,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7347,7 +7386,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -7464,7 +7503,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.0",
           "versionName": "1.1.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7474,7 +7513,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -7602,7 +7641,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.0",
           "versionName": "1.1.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7612,7 +7651,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -7760,7 +7799,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.1",
           "versionName": "1.0.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7770,7 +7809,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -7901,7 +7940,7 @@
           "appName": "stratanextone",
           "version": "1.0.1",
           "versionName": "1.0.0",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7911,7 +7950,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -8048,7 +8087,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8058,7 +8097,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -8193,7 +8232,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8203,7 +8242,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -8337,7 +8376,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8347,7 +8386,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -8465,7 +8504,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8475,7 +8514,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -8592,7 +8631,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8602,7 +8641,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -8729,7 +8768,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.1",
           "versionName": "2.6.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8739,7 +8778,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -8856,7 +8895,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8866,7 +8905,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -8983,7 +9022,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8993,7 +9032,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -9110,7 +9149,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-11-28T16:56:12.114000000Z",
+          "mergedAt": "2026-11-28T18:42:27.569000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9120,7 +9159,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-11-28T16:56:12.114000000Z"
+      "updated_at": "2026-11-28T18:42:27.569000000Z"
     }
   },
   "latest": [
