@@ -28,6 +28,9 @@ spec:
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
   upgradeDescription: |
+    v1.0.11: the Web UI opens from LarePass and from any link with parameters: it showed "dsh web authentication
+    required" when the entrance was opened with a query string, or inside another page that did not send dsh's cookie
+    back.
     v1.0.10: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its Web UI already
     worked in a phone's browser).
     v1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares

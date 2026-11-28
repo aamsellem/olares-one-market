@@ -12,8 +12,17 @@ const UP = `${UP_HOST}:${UP_PORT}`
 const TOKEN_FILE = process.env.DSH_TOKEN_FILE || '/tmp/dsh-token'
 
 const token = () => { try { return fs.readFileSync(TOKEN_FILE, 'utf8').trim() } catch { return '' } }
-const isEntry = (url) => url === '/' || url === '/index.html'
+// The entry page whatever its query (LarePass and the Olares desktop open it with parameters of their own), except the
+// token exchange itself.
+const pathOf = (url) => url.split('?')[0]
+const isExchange = (url) => /[?&]token=/.test(url)
+const isEntry = (url) => (pathOf(url) === '/' || pathOf(url) === '/index.html') && !isExchange(url)
+const isPage = (req) => req.method === 'GET' && /text\/html/.test(req.headers.accept || '') && !isExchange(req.url)
 const hasAuth = (h) => /(^|;\s*)dsh-auth-/.test(h.cookie || '')
+// dsh sets its cookie SameSite=Strict: an app opened inside another page (LarePass, the Olares desktop) or reached from
+// another site never sends it back. The entrance is HTTPS: None + Secure, Partitioned for webviews that block
+// third-party cookies.
+const relaxCookie = (c) => c.replace(/;\s*SameSite=\w+/i, '') + '; SameSite=None; Secure; Partitioned'
 
 function upstreamHeaders(h) {
   const out = { ...h, host: UP }
@@ -33,9 +42,11 @@ function launch(res) {
 const server = http.createServer((req, res) => {
   if (req.method === 'GET' && isEntry(req.url) && !hasAuth(req.headers)) return launch(res)
   const up = http.request({ host: UP_HOST, port: UP_PORT, method: req.method, path: req.url, headers: upstreamHeaders(req.headers) }, (r) => {
-    // a cookie from an earlier dsh process: hand out the current token again
-    if (r.statusCode === 401 && req.method === 'GET' && isEntry(req.url)) { r.resume(); return launch(res) }
-    res.writeHead(r.statusCode, r.statusMessage, r.headers)
+    // no cookie, or one from an earlier dsh process: a page gets the current token again
+    if (r.statusCode === 401 && (isPage(req) || (req.method === 'GET' && isEntry(req.url)))) { r.resume(); return launch(res) }
+    const headers = { ...r.headers }
+    if (headers['set-cookie']) headers['set-cookie'] = [].concat(headers['set-cookie']).map(relaxCookie)
+    res.writeHead(r.statusCode, r.statusMessage, headers)
     r.pipe(res)
   })
   up.on('error', () => { if (!res.headersSent) { res.writeHead(502, { 'content-type': 'text/plain' }) } res.end('DeepSeek Harness is not answering yet.') })
