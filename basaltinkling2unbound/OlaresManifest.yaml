@@ -12,7 +12,7 @@ metadata:
   description: "Inkling 2 Mini Unbound (nokeepai, uncensored Inkling 2 Mini) on Olares One with anaelith, our fork of the Basalt engine — 524K-token context, tool calling, vision, listed in Olares Router. Adults only"
   appid: basaltinkling2unbound
   title: Anaelith Inkling Unbound One
-  version: '1.0.2'
+  version: '1.0.3'
   categories:
     - LLM Chat
     - AI Agents
@@ -45,6 +45,8 @@ spec:
   onlyAdmin: true
   versionName: '0.5.7-anaelith.2'
   upgradeDescription: |
+    v1.0.3: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
+    engine's page already worked in a phone's browser).
     v1.0.2: the model is Unbound v3 (nokeepai, 2026-11-27): v2.1 with the Prime add-on, which makes it think about
     half as long. Measured on the One on six everyday and coding questions: 12.6 s for all six answers (v2.1: 21.5 s),
     2,633 tokens written (v2.1: 4,540), the same speed (209 t/s); tool calls 4 of 4. The first start downloads the new
@@ -120,6 +122,7 @@ permission:
   appCache: true
   appCommon: true
 options:
+  mobileSupported: true
   apiTimeout: 0
   LLMGatewaySupported: true
   shared: true

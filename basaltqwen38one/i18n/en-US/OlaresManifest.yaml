@@ -44,6 +44,8 @@ spec:
     about a minute.
 
   upgradeDescription: |
+    v1.3.3: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
+    engine's page already worked in a phone's browser).
     v1.3.2: the model download (87.6 GB) continues where it stopped. Until now a download cut by the network, or by
     a restart of the app, started again from zero, so a slow or unstable connection could never finish it. It now
     goes over plain HTTP: a network error is retried from the last byte received, a restart continues the partial

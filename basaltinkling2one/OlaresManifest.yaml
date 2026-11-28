@@ -12,7 +12,7 @@ metadata:
   description: "Inkling 2 Mini (Thinking Machines) on Olares One with anaelith, our fork of the Basalt engine — about 205 t/s, 524K-token context, tool calling, vision, listed in Olares Router"
   appid: basaltinkling2one
   title: Anaelith Inkling 2 Mini One
-  version: '1.0.8'
+  version: '1.0.9'
   categories:
     - LLM Chat
     - AI Agents
@@ -45,6 +45,8 @@ spec:
   onlyAdmin: true
   versionName: '0.5.7-anaelith.3'
   upgradeDescription: |
+    v1.0.9: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
+    engine's page already worked in a phone's browser).
     v1.0.8: anaelith 0.5.7-anaelith.3, on Basalt's main branch of 2026-11-27 (162 commits after 1.0.7): faster
     batched kernels, a KV pool shared by the requests served at once (up to 64), and fixes in the tool-call and thinking
     parsers. Measured on the One with the MX8 pack: conversation 198 t/s (1.0.7: 190), structured output 391 t/s
@@ -157,6 +159,7 @@ permission:
   appCache: true
   appCommon: true
 options:
+  mobileSupported: true
   apiTimeout: 0
   LLMGatewaySupported: true
   shared: true

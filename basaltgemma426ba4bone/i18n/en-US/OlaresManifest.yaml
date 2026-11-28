@@ -3,6 +3,8 @@ metadata:
   description: "Gemma 4 26B A4B (Google) on Olares One with anaelith, our fork of the Basalt engine — about 285-312 t/s, 262K-token context, tool calling, vision, listed in Olares Router"
 spec:
   upgradeDescription: |
+    v1.0.1: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
+    engine's page already worked in a phone's browser).
     v1.0.0: first release. Gemma 4 26B A4B (Google, Apache-2.0) in Basalt's own pack (NVFP4 experts, FP8 attention, Google's
     assistant drafter, vision), on anaelith 0.5.7-anaelith.3. Measured on the One: 312 t/s on a Space Invaders page
     with thinking off, 285 t/s on average with it on, a 262K-token window on the GPU with no expert in RAM.

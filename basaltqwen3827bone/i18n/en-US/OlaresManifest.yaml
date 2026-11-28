@@ -4,6 +4,8 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.1: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
+    engine's page already worked in a phone's browser).
     v1.0.0: first release. Qwen3.8-27B (QUASAR NVFP4 pack) on anaelith 0.4.1, our fork of Basalt, with a 262K-token
     context. Measured inside the app on the Olares One: 115 t/s on short coding and explanation prompts (llama.cpp on
     the same box: 60-84 t/s), 111 t/s through Router, 18 of 20 agent tool-call sequences right, and a 260K-token
