@@ -1,0 +1,207 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+
+workloadReplicas:
+  basaltgemma426ba4bone: 1
+  llminit: 1
+
+metadata:
+  name: basaltgemma426ba4bone
+  icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltgemma426ba4bone.png
+  description: "Gemma 4 26B A4B (Google) on Olares One with anaelith, our fork of the Basalt engine — about 285-312 t/s, 262K-token context, tool calling, vision, listed in Olares Router"
+  appid: basaltgemma426ba4bone
+  title: Anaelith Gemma 4 26B One
+  version: '1.0.0'
+  categories:
+    - LLM Chat
+    - AI Agents
+  tags:
+    - llm
+sharedEntrances:
+  - name: basaltgemma426ba4bone
+    host: sharedentrances-api
+    port: 0
+    title: Anaelith Gemma 4 26B
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltgemma426ba4bone.png
+    invisible: true
+    authLevel: internal
+entrances:
+  - name: basaltconsole
+    port: 8090
+    host: download-svc
+    title: Anaelith Gemma 4 26B
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltgemma426ba4bone.png
+    openMethod: window
+    authLevel: internal
+  - name: basaltchat
+    port: 8080
+    host: basaltgemma426ba4bone
+    title: Anaelith Gemma Chat and API
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltgemma426ba4bone.png
+    openMethod: window
+    authLevel: internal
+spec:
+  onlyAdmin: true
+  versionName: '0.5.7-anaelith.3'
+  upgradeDescription: |
+    v1.0.0: first release. Gemma 4 26B A4B (Google, Apache-2.0) in Basalt's own pack (NVFP4 experts, FP8 attention, Google's
+    assistant drafter, vision), on anaelith 0.5.7-anaelith.3. Measured on the One: 312 t/s on a Space Invaders page
+    with thinking off, 285 t/s on average with it on, a 262K-token window on the GPU with no expert in RAM.
+  fullDescription: |
+    Gemma 4 26B A4B, Google's open mixture-of-experts model (Apache-2.0), running on the Olares One with **anaelith**
+    (aamsellem/anaelith, MIT), the inference engine we develop and measure on this machine. anaelith is a fork of
+    Basalt (jesdga95/basalt, MIT), which added Gemma 4 in its 0.6.0 release.
+
+    Gemma 4 26B A4B has 128 experts per layer with 8 active, about 4B active parameters per token. It reads text and
+    images, thinks before it answers (on by default, off at reasoning effort `none`) and calls tools.
+
+    The model file is Basalt's pack (jesdga/Gemma-4-Basalt, 18.4 GB), built from Google's BF16 checkpoint: experts in
+    NVFP4, attention and the shared MLP in FP8, the token embedding in system RAM, the vision tower and Google's own
+    assistant drafter included. The drafter guesses several tokens per step and the model checks every one, so drafting
+    never changes the answer. Its authors measure, against the BF16 model on 410 chat conversations, a KLD of 0.029 and
+    the same top token 96.3 % of the time.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes the model to Router, which lists it as `Olares/jesdga/Gemma-4-Basalt:26B-A4B-NVFP4-F8`. Apps on your
+    Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model Console;
+    saving restarts the engine.
+
+    Measured on the Olares One (2026-11-28):
+    - 312 t/s writing a Space Invaders page in HTML (2,048 tokens, thinking off), 274 t/s with thinking at medium;
+      285 t/s on average on short prompts (Space Invaders, a Go REST API, a B-tree explanation, thinking on). The
+      llama.cpp build of the same model (our llamacppgemma426ba4bone app) does 287 t/s with a 32K window.
+    - basalt-bench: chat 254 t/s, structured output 375 t/s, prose 220 t/s; a 16K-token prompt read at 9,500 t/s
+    - long context: a 131,529-token prompt read in 42 s and a code hidden in it found, then 76 t/s at that depth;
+      a 252,431-token prompt read in 151 s, code found, 49 t/s at that depth
+    - tool calling: parallel calls, a full round trip and the Anthropic API answer right; on 40 two-step agent
+      sequences, 36 right with thinking off and 33 with it on
+    - reads images: a test picture described right in 0.3 s
+
+    **Context: 262,144 tokens**, the model's maximum, with an fp8 KV cache. Every expert stays on the GPU (15.6 GB at
+    load); the cache of the full-attention layers grows as the conversation does, the sliding-window layers keep a
+    fixed ring. Through Olares Router a request stops after 10 minutes.
+
+    **Settings.** Google's sampling (temperature 1.0, top-p 0.95, top-k 64) is the default for requests that name
+    none. Thinking is on unless a request asks reasoning effort `none`: off, answers start at once and agent tool
+    sequences were more reliable in our test.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
+    (web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without
+    /v1). Model id on the engine's own API: `jesdga/Gemma-4-Basalt:26B-A4B-NVFP4-F8`. No API key: both entrances stay
+    internal to your Olares.
+
+    Needs about 16 GB of the GPU and up to 12 GB of RAM: stop the other GPU apps first. The first start downloads the model
+    (18.4 GB) into the shared Hugging Face cache, with its progress shown in Model Console; the next starts take a
+    few seconds.
+
+  developer: aamsellem
+  website: https://github.com/aamsellem/olares-one-market
+  sourceCode: https://github.com/aamsellem/anaelith
+  submitter: aamsellem
+  locale:
+    - en-US
+  license:
+    - text: MIT (anaelith, Basalt)
+      url: https://github.com/aamsellem/anaelith/blob/one/LICENSE
+    - text: Apache-2.0 (model)
+      url: https://ai.google.dev/gemma/docs/gemma_4_license
+  supportArch:
+    - amd64
+  accelerator:
+    - mode: nvidia
+      supportMultiCard: false
+      supportMultiNodes: false
+      requiredCpu: "4"
+      limitedCpu: "17"
+      requiredMemory: 12Gi
+      limitedMemory: 34Gi
+      requiredDisk: 25Gi
+      limitedDisk: 40Gi
+      requiredGPUMemory: 17Gi
+      limitedGPUMemory: 23Gi
+permission:
+  appCache: true
+  appCommon: true
+options:
+  apiTimeout: 0
+  LLMGatewaySupported: true
+  shared: true
+  templateOnly: false
+  dependencies:
+    - name: olares
+      version: '>=1.12.7-0'
+      type: system
+envs:
+  - envName: MODEL_SOURCE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "hf://jesdga/Gemma-4-Basalt --revision aec7c37c4ed2c0066d56d8597aa064f0114c81e6 --include Gemma-4-26B-A4B-it-NVFP4-F8.basalt"
+    description: "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository."
+  - envName: MODEL_NAME
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "jesdga/Gemma-4-Basalt:26B-A4B-NVFP4-F8"
+    description: "The model's name in Router and on the API."
+  - envName: MODEL_MODE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "chat"
+  - envName: MODEL_SUPPORTS
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "thinking,tools,vision"
+  - envName: MODEL_REASONING_EFFORT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "none,low,medium,high"
+    description: "The reasoning_effort values the model takes. Gemma 4 thinks or not: none turns thinking off, every other level turns it on."
+  - envName: MODEL_REASONING_EFFORT_DEFAULT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "high"
+    description: "The level used when a request names none: thinking on, the model's own default. On 40 two-step agent sequences, thinking off got 36 right and on 33."
+  - envName: ENGINE_ARGS
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "--context 262144 --parallel 1 --kv fp8 --fit-max-tokens --vision dynamic --temperature 1.0 --top-p 0.95 --top-k 64"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context; 262144 is the model's maximum). --kv fp8 halves the full-attention layers' cache (fp16 is the default). --vision dynamic lets the model read images; it holds no GPU memory at rest. --reasoning-effort, --temperature, --top-p and --top-k are the defaults for requests that leave them out (Google: temperature 1.0, top-p 0.95, top-k 64). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+  - envName: LOG_LEVEL
+    required: false
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "info"
+    options:
+      - title: Debug
+        value: debug
+      - title: Info
+        value: info
+      - title: Warn
+        value: warn
+      - title: Error
+        value: error
+  - envName: HF_ENDPOINT
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_SERVICE
+  - envName: HF_TOKEN
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_TOKEN

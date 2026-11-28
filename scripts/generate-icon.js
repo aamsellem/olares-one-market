@@ -21,6 +21,7 @@ const FONTS = [
 ]
 
 const FAMILY = {
+  inkling:  { primary: '#1F6F78', secondary: '#5FB3BC', mono: 'I' },
   qwen:     { primary: '#615CEB', secondary: '#9C97FF', mono: 'Q' },
   gemma:    { primary: '#EA4335', secondary: '#FF7A6A', mono: 'G' },
   nemotron: { primary: '#76B900', secondary: '#A8E243', mono: 'N' },

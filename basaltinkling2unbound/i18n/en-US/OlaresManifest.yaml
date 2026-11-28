@@ -1,0 +1,50 @@
+metadata:
+  title: Anaelith Inkling Unbound One
+  description: "Inkling 2 Mini Unbound (nokeepai, uncensored Inkling 2 Mini) on Olares One with anaelith, our fork of the Basalt engine — 524K-token context, tool calling, vision, listed in Olares Router. Adults only"
+spec:
+  upgradeDescription: |
+    v1.0.2: the model is Unbound v3 (nokeepai, 2026-11-27): v2.1 with the Prime add-on, which makes it think about
+    half as long. Measured on the One on six everyday and coding questions: 12.6 s for all six answers (v2.1: 21.5 s),
+    2,633 tokens written (v2.1: 4,540), the same speed (209 t/s); tool calls 4 of 4. The first start downloads the new
+    file (19.7 GB). Same engine as 1.0.0 (anaelith 0.5.7-anaelith.2). After the upgrade the engine waits for the new file instead of
+    starting on the previous one.
+    v1.0.0: first release. Inkling 2 Mini Unbound v2.1 (nokeepai) on anaelith 0.5.7-anaelith.2.
+  fullDescription: |
+    **Adults only. This model follows harmful instructions.** Inkling 2 Mini Unbound is an uncensored version of
+    Inkling 2 Mini made by nokeepai: it answers requests the original model declines, with no safety training put
+    back. Install it only for yourself, for research, red-teaming or your own content policy; do not open it to people
+    who did not choose an uncensored model, and do not use it where its answers can reach someone at risk. It was not
+    trained to add crisis resources. The base model's acceptable use policy still applies.
+
+    The model file is nokeepai's Basalt pack (nokeepai/Inkling-2-Mini-Unbound-Basalt, v3, 19.7 GB): the same layout
+    as Basalt's official Inkling 2 Mini pack (experts NVFP4, the last four layers Q8_0, attention Q8_0, vision encoder
+    and DSpark drafter included), with the 120 attention matrices v2.1 changed and v3's Prime add-on, which halves the thinking. Its authors report, on 263 harmful test
+    prompts, a useful answer 85 % of the time with thinking on (the original model: under 1 %), MMLU-300 74.3 and
+    GSM8K-100 98 (original 76.3 and 97); they measured the GGUF in llama.cpp, not this pack.
+
+    It runs on **anaelith** (aamsellem/anaelith, MIT), the inference engine we develop and measure on the Olares One,
+    a fork of Basalt (jesdga95/basalt, MIT): the same engine as our Anaelith Inkling 2 Mini One app.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
+    status and publishes the model to Router, which lists it as
+    `Olares/nokeepai/Inkling-2-Mini-Unbound-Basalt:v3-NVFP4-q8`. Apps on your Olares then reach it through Router
+    with no key.
+
+    **Settings.** Requests that name none get temperature 1.0 with no truncation (Thinking Machines' setting) and
+    thinking capped at 4,096 tokens (nokeepai's cap: without one the model loops more often on some requests). A
+    request can set its own temperature or `reasoning_budget_tokens`. nokeepai suggests temperature 0.6 and top_p
+    0.95; on the One that setting got 17 of 40 two-step tool-call sequences wrong, against 12 at 1.0.
+
+    Measured inside the app on the Olares One (2026-11-26): 209-212 t/s on short prompts (Inkling 2 Mini: 210); a
+    131,701-token prompt read in 28 s and the code hidden in it found, then 123 t/s; parallel calls, a full tool round
+    trip and the Anthropic API answer right; images read.
+
+    **Context: 524,288 tokens** with an fp8 KV cache, as in our Inkling 2 Mini app: the least used experts move to
+    RAM when a long conversation needs the room.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
+    (web chat, OpenAI-compatible API at /v1, Anthropic-compatible API). No API key: both entrances stay internal to
+    your Olares.
+
+    Needs the whole GPU and about 12 GB of RAM: stop the other GPU apps first (only one of the Inkling apps can run
+    at a time). The first start downloads the model (19.7 GB) with its progress shown in Model Console.

@@ -1,0 +1,87 @@
+metadata:
+  title: Anaelith Inkling 2 Mini One
+  description: Inkling 2 Mini (Thinking Machines) on Olares One with anaelith, our fork of the Basalt engine — about 205 t/s, 524K-token context, tool calling, vision, listed in Olares Router
+spec:
+  upgradeDescription: |
+    v1.0.8: anaelith 0.5.7-anaelith.3, on Basalt's main branch of 2026-11-27 (162 commits after 1.0.7): faster
+    batched kernels, a KV pool shared by the requests served at once (up to 64), and fixes in the tool-call and thinking
+    parsers. Measured on the One with the MX8 pack: conversation 198 t/s (1.0.7: 190), structured output 391 t/s
+    (1.0.7: 367), a 16K prompt read at 8,400 t/s (1.0.7: 7,900). After a 131K prompt (read in 25 s) the reply runs
+    at 187 t/s (1.0.7: 126). Same tool-call score.
+    v1.0.7: anaelith 0.5.7-anaelith.2, on Basalt's main branch after 0.5.7 (118 commits, among them faster
+    Inkling kernels and fixes in the prompt reader, the vision encoder, the JSON grammar and the HTTP server). Measured
+    on the One with the MX8 pack: short replies 210 t/s (1.0.6: 205), a 131K prompt read in 26 s (1.0.6: 32 s) then
+    126 t/s (1.0.6: 114). Same tool-call score.
+    v1.0.6: anaelith 0.5.7-anaelith.1, on Basalt 0.5.7. Long conversations answer faster: after a 131K prompt the
+    reply runs at 113 t/s (1.0.5: 89 to 97 t/s), the prompt still read in 33 s. Short replies unchanged (about 206
+    t/s), same tool-call score. Measured on the One with the MX8 pack.
+    v1.0.5: anaelith 0.5.6-anaelith.5, on Basalt 0.5.6 and its main branch after it. Prompts read faster: a 16K
+    prompt at 7,150 t/s (1.0.4: 5,850), a 131K one in 34 s (1.0.4: 39 s); decode unchanged (about 205 t/s). New
+    installs download the MX8 pack, Basalt's new default (the release's MXFP8 experts as they are, 4% faster again
+    on prompts, same tool-call score). An upgraded install keeps its DQ8 pack: its model card is kept.
+    v1.0.4: the context window doubles to 524,288 tokens. Measured on the One: short prompts unchanged (205
+    t/s), a 131K prompt read in 36 s then 101 t/s, a 405K prompt read in 4 min with the hidden code found, then 43 t/s.
+    v1.0.3: anaelith 0.5.6-anaelith.4, on Basalt's latest main. Tool calls the model writes as XML are
+    read as calls: on 20 forced single calls with long strings, 19 right at reasoning effort high (1.0.2: 9). Images
+    no longer hold GPU memory at rest: at 262K, 14.5 GiB of experts on the GPU and 2.6 GiB in RAM (1.0.2: 13.1 and
+    4.0). Same speed (207 t/s), same agent score (16 of 20).
+    v1.0.2: anaelith 0.5.6-anaelith.3. Whitespace the model writes after a tool call's JSON no longer lets
+    the call's closing brace into the streamed arguments (Basalt PR #550).
+    v1.0.1: anaelith 0.5.6-anaelith.2. A tool call the model ends without its closing marker now streams its
+    arguments without a stray closing brace (reported on Basalt PR #550).
+    v1.0.0: first release. Inkling 2 Mini (Thinking Machines, NVFP4 pack) on anaelith
+    0.5.6-anaelith.1, our fork of Basalt, with a 262K-token context and image input. Measured inside the app on the
+    Olares One: about 200 t/s on short coding and explanation prompts, a 131K-token prompt read in 42 s with decode
+    still at 95 t/s, 16 of 20 agent tool-call sequences right.
+  fullDescription: |
+    Inkling 2 Mini, the open model Thinking Machines Lab released on 2026-11-20 (Apache-2.0), running on the Olares
+    One with **anaelith** (aamsellem/anaelith, MIT), the inference engine we develop and measure on this machine.
+    anaelith is a fork of Basalt (jesdga95/basalt, MIT), itself a fork of the Strata engine tuned for Blackwell GPUs.
+    This build follows Basalt's development branch past 0.5.5, which now carries our fix for tool calls the model
+    writes without their usual header (Basalt issue #540) and reads the calls it writes as XML.
+
+    Inkling 2 Mini is a looped mixture of experts: 24 layers, the middle 12 run three times per token, 128 experts per
+    layer with 8 active, about 3.4B active parameters. It reads text and images and thinks before it answers.
+
+    The model file is Basalt's pack (jesdga/Inkling-2-Mini-Basalt, MX8, 19.6 GB): the release's own experts kept bit
+    for bit (NVFP4, and MXFP8 in the last four layers), the other weights in Q8_0, the vision encoder and the DSpark drafter included. DSpark guesses up to seven
+    tokens per step and the model checks every one of them, so drafting never changes the answer.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
+    status and publishes the model to Router, which lists it as `Olares/jesdga/Inkling-2-Mini-Basalt:NVFP4-MX8`.
+    Apps on your Olares then reach it through Router with no key. The engine arguments can be changed from Router or
+    Model Console; saving restarts the engine.
+
+    Measured inside the engine on the Olares One (2026-11-22):
+    - 195-218 t/s on short prompts (Space Invaders in HTML, a Go REST API, a B-tree explanation, 800 tokens each)
+    - basalt-bench (Basalt 0.5.5): chat 180 t/s, structured output 321 t/s, prose 144 t/s, 116-123 t/s without
+      drafting; a 16K-token prompt read at 5,750 t/s
+    - long context: a 131,701-token prompt read in 42 s and a code hidden in it found, then 95 t/s at that depth;
+      a 256,678-token prompt read in 116 s, code found, 68 t/s at that depth
+    - tool calling: parallel calls, a full round trip and the Anthropic API answer right; 16 of 20 two-step agent
+      sequences right at the default reasoning effort (high), 10 of 20 at medium; 19 of 20 forced single calls
+    - reads images: answered in about 2 s
+
+    **Context: 524,288 tokens** with an fp8 KV cache (16 KB per token). The weights take about 16 GiB of the GPU;
+    the cache of a long conversation takes room from the experts, and the least used ones then sit in RAM, computed
+    by the CPU, and come back to the GPU when the room frees. Images hold no GPU memory at rest. Measured on the One:
+    - 524K window: 9.0 GiB of experts on the GPU at load, 8.1 GiB in RAM; short prompts 205 t/s, a 131,701-token
+      prompt read in 36 s then 101 t/s, a 405,137-token prompt read in 4 min 06 s (code found) then 43 t/s
+    - 262K window: 14.5 / 2.6 GiB, 207 t/s, 131K read in 42 s then 96 t/s
+    - 786,432 loads (3.7 / 13.4 GiB, 203 t/s on short prompts) but was not checked past 131K; 1,048,576 does not fit
+      on the 24 GB GPU
+    Through Olares Router a request stops after 10 minutes: a first prompt of about 500K tokens takes about 5.
+
+    **Settings.** Thinking Machines recommends temperature 1.0 with no truncation, which the app sets as the default
+    for requests that name none. The model always thinks a little, even at reasoning effort `none`: leave room for it
+    in `max_tokens`. The default effort is the model's own (high): on two-step agent sequences high gets 16 of 20 right and
+    medium 10. On 20 single forced calls that copy long strings, both get 19 right.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
+    (web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without
+    /v1). Model id on the engine's own API: `jesdga/Inkling-2-Mini-Basalt:NVFP4-MX8`. No API key: both entrances stay
+    internal to your Olares.
+
+    Needs the whole GPU and about 12 GB of RAM: stop the other GPU apps first. The first start downloads the model
+    (19.6 GB) into the shared Hugging Face cache, with its progress shown in Model Console; the next starts take
+    a few seconds.

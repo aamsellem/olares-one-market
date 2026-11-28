@@ -1,0 +1,17 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: qwen
+size_label: "27B"
+badge: anaelith
+hero:
+  value: "115 t/s"
+  label: "dense 27B, NVFP4, on a 24 GB GPU"
+specs:
+  - { label: "context", value: "262K", sub: "96K on the GPU" }
+  - { label: "ram", value: "~11 GB" }
+capabilities:
+  tool_calling: true
+  vision:       true
+  audio:        false
+  mtp:          { enabled: true }
+stack: "anaelith 0.4.1 · Qwen3.8-27B QUASAR NVFP4 · Olares Router"

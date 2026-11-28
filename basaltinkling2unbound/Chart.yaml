@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: '0.5.7-anaelith.2'
+description: anaelith — Inkling 2 Mini Unbound (nokeepai, uncensored Inkling 2 Mini, NVFP4) on Olares One, our fork of the Basalt engine, 524K context, tool calling and vision, listed in Olares Router through Model Console. Adults only
+name: basaltinkling2unbound
+type: application
+version: '1.0.2'

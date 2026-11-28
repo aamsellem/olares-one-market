@@ -28,6 +28,7 @@ const FONTS = [
 ]
 
 const FAMILY = {
+  inkling:  { brand: '#1F6F78', deep: '#124B52', light: '#E3F3F4', tintBg: '#CFEBEE', mono: 'I', name: 'Inkling' },
   qwen:     { brand: '#615CEB', deep: '#3B36B0', light: '#EFEDFF', tintBg: '#E9E5FF', mono: 'Q', name: 'Qwen' },
   aeris:    { brand: '#3A7BFD', deep: '#2A4FD6', light: '#EAF1FF', tintBg: '#DDE8FF', mono: 'A', name: 'Aéris' },
   gemma:    { brand: '#EA4335', deep: '#B12D22', light: '#FFEFEC', tintBg: '#FFE3DE', mono: 'G', name: 'Gemma' },

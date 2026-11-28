@@ -1,0 +1,17 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: gemma
+size_label: "26B-A4B"
+badge: anaelith
+hero:
+  value: "312 t/s"
+  label: "Gemma 4 26B A4B on a 24 GB GPU"
+specs:
+  - { label: "context", value: "262K", sub: "76 t/s at 131K" }
+  - { label: "vram", value: "16 GB" }
+capabilities:
+  tool_calling: true
+  vision:       true
+  audio:        false
+  mtp:          { enabled: true }
+stack: "anaelith 0.5.7 · Gemma 4 26B A4B NVFP4 · Olares Router"

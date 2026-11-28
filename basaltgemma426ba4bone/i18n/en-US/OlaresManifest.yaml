@@ -1,0 +1,54 @@
+metadata:
+  title: Anaelith Gemma 4 26B One
+  description: "Gemma 4 26B A4B (Google) on Olares One with anaelith, our fork of the Basalt engine — about 285-312 t/s, 262K-token context, tool calling, vision, listed in Olares Router"
+spec:
+  upgradeDescription: |
+    v1.0.0: first release. Gemma 4 26B A4B (Google, Apache-2.0) in Basalt's own pack (NVFP4 experts, FP8 attention, Google's
+    assistant drafter, vision), on anaelith 0.5.7-anaelith.3. Measured on the One: 312 t/s on a Space Invaders page
+    with thinking off, 285 t/s on average with it on, a 262K-token window on the GPU with no expert in RAM.
+  fullDescription: |
+    Gemma 4 26B A4B, Google's open mixture-of-experts model (Apache-2.0), running on the Olares One with **anaelith**
+    (aamsellem/anaelith, MIT), the inference engine we develop and measure on this machine. anaelith is a fork of
+    Basalt (jesdga95/basalt, MIT), which added Gemma 4 in its 0.6.0 release.
+
+    Gemma 4 26B A4B has 128 experts per layer with 8 active, about 4B active parameters per token. It reads text and
+    images, thinks before it answers (on by default, off at reasoning effort `none`) and calls tools.
+
+    The model file is Basalt's pack (jesdga/Gemma-4-Basalt, 18.4 GB), built from Google's BF16 checkpoint: experts in
+    NVFP4, attention and the shared MLP in FP8, the token embedding in system RAM, the vision tower and Google's own
+    assistant drafter included. The drafter guesses several tokens per step and the model checks every one, so drafting
+    never changes the answer. Its authors measure, against the BF16 model on 410 chat conversations, a KLD of 0.029 and
+    the same top token 96.3 % of the time.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes the model to Router, which lists it as `Olares/jesdga/Gemma-4-Basalt:26B-A4B-NVFP4-F8`. Apps on your
+    Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model Console;
+    saving restarts the engine.
+
+    Measured on the Olares One (2026-11-28):
+    - 312 t/s writing a Space Invaders page in HTML (2,048 tokens, thinking off), 274 t/s with thinking at medium;
+      285 t/s on average on short prompts (Space Invaders, a Go REST API, a B-tree explanation, thinking on). The
+      llama.cpp build of the same model (our llamacppgemma426ba4bone app) does 287 t/s with a 32K window.
+    - basalt-bench: chat 254 t/s, structured output 375 t/s, prose 220 t/s; a 16K-token prompt read at 9,500 t/s
+    - long context: a 131,529-token prompt read in 42 s and a code hidden in it found, then 76 t/s at that depth;
+      a 252,431-token prompt read in 151 s, code found, 49 t/s at that depth
+    - tool calling: parallel calls, a full round trip and the Anthropic API answer right; on 40 two-step agent
+      sequences, 36 right with thinking off and 33 with it on
+    - reads images: a test picture described right in 0.3 s
+
+    **Context: 262,144 tokens**, the model's maximum, with an fp8 KV cache. Every expert stays on the GPU (15.6 GB at
+    load); the cache of the full-attention layers grows as the conversation does, the sliding-window layers keep a
+    fixed ring. Through Olares Router a request stops after 10 minutes.
+
+    **Settings.** Google's sampling (temperature 1.0, top-p 0.95, top-k 64) is the default for requests that name
+    none. Thinking is on unless a request asks reasoning effort `none`: off, answers start at once and agent tool
+    sequences were more reliable in our test.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
+    (web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without
+    /v1). Model id on the engine's own API: `jesdga/Gemma-4-Basalt:26B-A4B-NVFP4-F8`. No API key: both entrances stay
+    internal to your Olares.
+
+    Needs about 16 GB of the GPU and up to 12 GB of RAM: stop the other GPU apps first. The first start downloads the model
+    (18.4 GB) into the shared Hugging Face cache, with its progress shown in Model Console; the next starts take a
+    few seconds.
