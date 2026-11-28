@@ -6,6 +6,7 @@ badge: router
 hero:
   value: "13 s"
   label: "three bugs fixed, tests green, on a local model"
+  sub: "for the whole task"
 specs:
   - { label: "model", value: "Router", sub: "default-chat, local" }
   - { label: "ram", value: "~1 GB" }
@@ -14,4 +15,4 @@ capabilities:
   vision:       true
   audio:        false
   mtp:          { enabled: false }
-stack: "DeepSeek Harness 0.2.2-rc.3 · Web UI · Olares Router"
+stack: "DeepSeek Harness 0.2.2-rc.5 · Web UI · Olares Router"

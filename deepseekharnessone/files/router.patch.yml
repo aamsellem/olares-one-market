@@ -8,13 +8,47 @@
         api: openai-completions
         baseURL: !!js process.env.ROUTER_BASE_URL || 'http://3a77b15d.shared.olares.com/v1'
         apiKeyEnv: ROUTER_API_KEY
-        defaultContextWindow: 131072
-        defaultMaxTokens: 32768
+        defaultContextWindow: 262144
+        timeoutMs: 3600000
+        streamIdleTimeoutMs: 900000
+        compat:
+          thinkingFormat: chat-template
+          chatTemplateKwargs:
+            reasoning_effort: high
+        defaultMaxTokens: 65536
         defaultInput: [text, image]
         models:
           - id: default-chat
             name: Router default chat model
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
 - id: agent-default-model
   config:
     provider: olares
     model: default-chat
+# The image has corepack but no `pnpm`, so the Plugin Manager's installs ran into `spawn pnpm ENOENT`: it runs the
+# wrapper start.sh writes there.
+- id: plugin-manager
+  config:
+    pnpmCommand: /data/home/bin/pnpm
+# A headless Chromium in the app's image, driven through Playwright's MCP server: the agent can open a page it wrote
+# (file:// paths included), click, type, press keys and take screenshots it then looks at.
+- id: mcp-browser
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: browser
+    transport: stdio
+    command: playwright-mcp
+    args: [--headless, --browser, chromium, --executable-path, /usr/bin/chromium, --no-sandbox, --isolated,
+      --viewport-size, '1280x800', --image-responses, allow, --allow-unrestricted-file-access, --output-dir, /tmp/playwright-mcp]
+    toolCallTimeoutMs: 120000
+# pip installs as the app's user go to /data/python (PYTHONUSERBASE), pip and npm keep their caches in the app's
+# data, and olares-cli keeps its profiles and tokens in /data/olares-cli: the agent's sandbox may write there too,
+# beside the project.
+- id: sandbox-policy
+  config:
+    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()
+    additionalWritableRoots: [/data/python, /data/cache, /data/npm-cache, /data/olares-cli]

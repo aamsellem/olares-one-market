@@ -1,0 +1,11 @@
+#!/bin/sh
+# shot PAGE.html [OUT.png] [seconds]: screenshot a local page in headless Chromium after it has run for a while.
+set -e
+page=$1; out=${2:-${1%.*}.png}; secs=${3:-4}
+[ -f "$page" ] || { echo "usage: shot page.html [out.png] [seconds]" >&2; exit 2; }
+prof=$(mktemp -d)
+chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,800 --user-data-dir="$prof" \
+  --virtual-time-budget=$((secs*1000)) --enable-logging=stderr --v=0 --screenshot="$out" "file://$(realpath "$page")" 2> "$prof/log" >/dev/null || true
+grep -E "CONSOLE.*(Error|error)|Uncaught" "$prof/log" | sed -E 's/.*CONSOLE[^"]*"//' | head -5
+rm -rf "$prof"
+[ -s "$out" ] && echo "saved $out" || { echo "no screenshot" >&2; exit 1; }

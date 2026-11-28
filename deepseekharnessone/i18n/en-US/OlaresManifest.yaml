@@ -15,16 +15,40 @@ spec:
       there; it asks before writing outside it.
     - The Web UI opens straight from the Olares entrance, which already requires your Olares sign-in.
     - DeepSeek's telemetry is turned off.
+    - olares-cli, Olares' command line, is on the agent's PATH with its skills: once you sign in
+      (`olares-cli profile login --olares-id you@olares.com --password-stdin --totp <code>`), the agent can install
+      apps, move files and read your Olares' state for you.
 
     Measured on the Olares One with Anaelith Qwen38 Flash Next One behind Router: asked to fix three bugs in a small
     Python module without touching its tests, the agent read the files, fixed them, ran the tests and finished in
     13 s, all six tests passing.
 
     The first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next
-    starts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.3): the app pins that version.
+    starts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
   upgradeDescription: |
+    v1.0.9: olares-cli, Olares' own command line (1.12.8), is installed in the app: the agent manages your Olares
+    from its terminal (apps from the Market, files, settings, cluster, dashboard) and gets the olares-cli skills
+    that explain how. Sign in once with `olares-cli profile login --olares-id you@olares.com --password-stdin
+    --totp <code>`; the session stays in the app's data across restarts and upgrades.
+    v1.0.7: DeepSeek Harness 0.2.2-rc.5 (was 0.2.2-rc.3: better handling of unexpected model replies). The image
+    adds pip and venv: the agent installs Python packages with `pip install`, they go to the app's data and stay
+    across restarts, and their commands are on the PATH. The first start after the upgrade downloads the new
+    Harness release (about a minute).
+    v1.0.6: the image adds a headless Chromium and Playwright's MCP server, set up as the agent's browser tools
+    (browser_*): the agent opens a page it wrote (file:// paths included), clicks, presses keys and takes
+    screenshots. A model with image input sees them; with a text-only model the agent reads the page structure.
+    A `shot page.html` command saves a screenshot from the terminal. Existing profiles get the browser entry once.
+    v1.0.5: replies can run to 65536 tokens (was 32768), the agent asks the model for high reasoning effort, and a
+    request may run an hour (15 minutes without a token) before the agent gives up, so long pages and files come
+    out whole. Profiles set up by an earlier version are updated once at start; a value you set in Settings →
+    Models is kept.
+    v1.0.4: the agent gets the context window of the model behind Router's default chat (262K with Anaelith
+    Qwen38 Flash Next One) instead of a fixed 128K, read at each start. Long sessions no longer stop with "output
+    token limit reached" once the history passes 128K. A window you set in Settings → Models is kept. Plugins
+    install again from the Plugin Manager (the image had no pnpm). Sessions started before keep their old window:
+    start a new session.
     v1.0.2: new projects made from the Web UI go into the Code folder of your Home, where the Files app shows
     them (before, they landed in the app's data). Projects made with 1.0.1 stay in the app's data under `user`.
     Subagents run on the same model as the agent: no more failed subagent starts asking for a reasoning level
