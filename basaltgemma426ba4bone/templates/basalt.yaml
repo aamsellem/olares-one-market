@@ -43,7 +43,7 @@ spec:
               name: data
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.5.7-anaelith.3-cuda13"
+          image: "docker.io/aamsellem/basalt:0.6.0-anaelith.7-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:

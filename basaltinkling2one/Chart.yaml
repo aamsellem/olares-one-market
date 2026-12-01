@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '0.5.7-anaelith.3'
+appVersion: '0.6.0-anaelith.7'
 description: anaelith — Inkling 2 Mini (Thinking Machines, NVFP4) on Olares One, our fork of the Basalt engine, 262K context, tool calling and vision, listed in Olares Router through Model Console
 name: basaltinkling2one
 type: application
-version: '1.0.9'
+version: '1.0.10'

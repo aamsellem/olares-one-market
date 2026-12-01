@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '0.5.7-anaelith.3'
+appVersion: '0.6.0-anaelith.7'
 description: anaelith — Gemma 4 26B A4B (Google, NVFP4 experts) on Olares One, our fork of the Basalt engine, 262K context, tool calling and vision, listed in Olares Router through Model Console
 name: basaltgemma426ba4bone
 type: application
-version: '1.0.1'
+version: '1.0.2'

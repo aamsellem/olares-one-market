@@ -14,4 +14,4 @@ capabilities:
   vision:       true
   audio:        false
   mtp:          { enabled: true }
-stack: "anaelith 0.5.7 · Inkling 2 Mini NVFP4 · Olares Router"
+stack: "anaelith 0.6.0 · Inkling 2 Mini NVFP4 · Olares Router"
