@@ -84,6 +84,25 @@ data:
         return out
 
 
+    # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
+    # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
+    # changed are left as they are.
+    MIGRATED_DEFAULTS = {
+        "--context 262144 --parallel 1 --kv int8 --kv-resident 98304 --fit-max-tokens --vision dynamic":
+            "--context 262144 --parallel 1 --kv int8 --kv-resident 16384 --kv-select 32 --kv-select-block 64 "
+            "--fit-max-tokens --vision dynamic",
+    }
+
+
+    def engine_args() -> str:
+        raw = os.environ.get("ENGINE_ARGS", "")
+        new = MIGRATED_DEFAULTS.get(" ".join(raw.split()))
+        if new:
+            print(f"[basalt] engine arguments of an earlier default, run as the current one: {new}", flush=True)
+            return new
+        return raw
+
+
     def main() -> None:
         pack = Path(os.environ["MODEL_PATH"])
         if not pack.is_file():
@@ -91,7 +110,7 @@ data:
         command = [str(ROOT / "bin/basalt"), "serve", str(pack), "--host", "0.0.0.0",
                    "--port", os.environ.get("BASALT_PORT", "8080"), "--alias", card_name(),
                    # No key, so the server checks the Host header; Olares calls it under names set per account.
-                   "--allowed-host", "*", *server_args(os.environ.get("ENGINE_ARGS", ""))]
+                   "--allowed-host", "*", *server_args(engine_args())]
         os.environ["LD_LIBRARY_PATH"] = "/usr/local/cuda/lib64:" + os.environ.get("LD_LIBRARY_PATH", "")
         print("[basalt] " + shlex.join(command), flush=True)
         os.chdir(ROOT)
