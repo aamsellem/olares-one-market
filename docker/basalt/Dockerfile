@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# The Basalt engine for Olares One, built from anaelith (github.com/aamsellem/anaelith, MIT, branch `one-070`), our fork of
+# The Basalt engine for Olares One, built from anaelith (github.com/aamsellem/anaelith, MIT, branch `one-071`), our fork of
 # Basalt (github.com/jesdga95/basalt, MIT): the fork's Linux release archive on a CUDA 13 runtime base, with its Python
 # environment. The chart starts it through Model Console's wrapper; alone, the image runs `basalt`.
 #
@@ -8,8 +8,8 @@
 #   python3 tools/package_release.py --tag v0.6.0-anaelith.7 --platform linux-x64
 # and put it beside this file. The build stops if it is not the archive named here.
 FROM docker.io/nvidia/cuda:13.0.2-runtime-ubuntu24.04
-ARG BASALT_ARCHIVE=basalt-v0.6.0-anaelith.7-linux-x64.tar.gz
-ARG BASALT_SHA256=533b95dad089ce3821ee3f059929d73b63869828d9b2a09a6c8179f79e5afd9a
+ARG BASALT_ARCHIVE=basalt-v0.6.0-anaelith.8-linux-x64.tar.gz
+ARG BASALT_SHA256=d4b45abf0561bf74c180400364671cc2961ad67a838def4678612c36634f9917
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 LANG=C.UTF-8
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
