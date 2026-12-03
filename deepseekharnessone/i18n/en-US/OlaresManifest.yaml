@@ -32,6 +32,9 @@ spec:
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
   upgradeDescription: |
+    v1.0.13: the browser tools work. The agent never got them: the entry that adds Playwright's browser to its
+    profile was written as a change to an existing entry, which the harness skipped. Chromium also crashed when the
+    agent started it from a command in its sandbox, until a folder it needs existed: the app now creates it.
     v1.0.12: ideas from Olares' own agent apps. A second entrance, DeepSeek Harness CLI, opens a terminal in the
     agent's container with its environment (olares-cli, dsh, git, pip). Two settings give the agent your whole Home
     (/Home) and your external drives (/External), off by default; its workspace stays Home/Code. The agent knows your

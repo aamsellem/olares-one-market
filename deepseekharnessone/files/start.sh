@@ -102,11 +102,38 @@ JS
 BROWSER_MARK="$DSH_HOME/.olares-browser-1.0.6"
 if [ ! -f "$BROWSER_MARK" ] && command -v playwright-mcp >/dev/null 2>&1; then
   if ! grep -q 'id: mcp-browser' "$PATCH"; then
-    sed -n '/^# A headless Chromium in the app/,$p' /app/router.patch.yml >> "$PATCH" \
+    sed -n '/^# A headless Chromium in the app/,/^# pip installs/p' /app/router.patch.yml | sed '$d' >> "$PATCH" \
       && echo "start: browser tools added to the profile (Playwright MCP, headless Chromium)"
   fi
   touch "$BROWSER_MARK"
 fi
+
+# 1.0.13: 1.0.6-1.0.12 wrote the browser as `- id: mcp-browser`, which dsh reads as a patch of an entry the bundles
+# do not have ("patch: entry "mcp-browser" not found"), so the agent never got the browser tools. A top-level
+# entry of that form becomes an insert, once.
+INSERT_MARK="$DSH_HOME/.olares-browser-insert-1.0.13"
+if [ ! -f "$INSERT_MARK" ]; then
+  node - "$PATCH" <<'JS' || true
+const fs = require('fs');
+const patch = process.argv[2];
+const lines = fs.readFileSync(patch, 'utf8').split('\n');
+const a = lines.findIndex(l => l === '- id: mcp-browser');
+if (a >= 0) {
+  let b = a + 1;
+  while (b < lines.length && (lines[b].startsWith(' ') || lines[b].trim() === '')) b++;
+  while (b > a + 1 && lines[b - 1].trim() === '') b--;
+  const body = lines.slice(a + 1, b).map(l => (l.trim() ? '    ' + l : l));
+  lines.splice(a, b - a, '- insert:', '    - id: mcp-browser', ...body);
+  fs.writeFileSync(patch, lines.join('\n'));
+  console.log('start: browser tools entry rewritten as an insert (Playwright MCP now loads)');
+}
+JS
+  touch "$INSERT_MARK"
+fi
+
+# Chromium keeps its crash-report database under $XDG_CONFIG_HOME/chromium, which the agent's sandbox cannot
+# create: without it, chrome_crashpad_handler exits ("--database is required") and Chromium dies of SIGTRAP.
+mkdir -p "$XDG_CONFIG_HOME/chromium/Crash Reports"
 
 # 1.0.7: the image carries pip. Packages the agent installs go to /data/python, which its sandbox could not write;
 # a profile seeded before 1.0.7 gets that grant once (only if it sets no sandbox policy of its own).

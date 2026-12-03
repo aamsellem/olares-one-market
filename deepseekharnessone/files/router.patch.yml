@@ -34,16 +34,18 @@
   config:
     pnpmCommand: /data/home/bin/pnpm
 # A headless Chromium in the app's image, driven through Playwright's MCP server: the agent can open a page it wrote
-# (file:// paths included), click, type, press keys and take screenshots it then looks at.
-- id: mcp-browser
-  name: '@deepseek-ai/dsh-mcp-client'
-  config:
-    serverName: browser
-    transport: stdio
-    command: playwright-mcp
-    args: [--headless, --browser, chromium, --executable-path, /usr/bin/chromium, --no-sandbox, --isolated,
-      --viewport-size, '1280x800', --image-responses, allow, --allow-unrestricted-file-access, --output-dir, /tmp/playwright-mcp]
-    toolCallTimeoutMs: 120000
+# (file:// paths included), click, type, press keys and take screenshots it then looks at. The entry is new to the
+# profile tree, so it is an insert: a bare `- id:` only patches an entry the bundles already have.
+- insert:
+    - id: mcp-browser
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: browser
+        transport: stdio
+        command: playwright-mcp
+        args: [--headless, --browser, chromium, --executable-path, /usr/bin/chromium, --no-sandbox, --isolated,
+          --viewport-size, '1280x800', --image-responses, allow, --allow-unrestricted-file-access, --output-dir, /tmp/playwright-mcp]
+        toolCallTimeoutMs: 120000
 # pip installs as the app's user go to /data/python (PYTHONUSERBASE), pip and npm keep their caches in the app's
 # data, and olares-cli keeps its profiles and tokens in /data/olares-cli: the agent's sandbox may write there too,
 # beside the project.
