@@ -7,8 +7,8 @@ hero:
   value: "115 t/s"
   label: "dense 27B, NVFP4, on a 24 GB GPU"
 specs:
-  - { label: "context", value: "262K", sub: "77 t/s at 242K" }
-  - { label: "ram", value: "~14 GB" }
+  - { label: "context", value: "262K", sub: "58 t/s at 242K" }
+  - { label: "ram", value: "~11 GB" }
 capabilities:
   tool_calling: true
   vision:       true

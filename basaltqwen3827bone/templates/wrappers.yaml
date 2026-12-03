@@ -87,10 +87,12 @@ data:
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
+    NEW_DEFAULT = ("--context 262144 --parallel 1 --kv int8 --kv-resident 98304 --kv-select 32 --kv-select-block 64 "
+                   "--fit-max-tokens --vision dynamic")
     MIGRATED_DEFAULTS = {
-        "--context 262144 --parallel 1 --kv int8 --kv-resident 98304 --fit-max-tokens --vision dynamic":
-            "--context 262144 --parallel 1 --kv int8 --kv-resident 16384 --kv-select 32 --kv-select-block 64 "
-            "--fit-max-tokens --vision dynamic",
+        "--context 262144 --parallel 1 --kv int8 --kv-resident 98304 --fit-max-tokens --vision dynamic": NEW_DEFAULT,
+        "--context 262144 --parallel 1 --kv int8 --kv-resident 16384 --kv-select 32 --kv-select-block 64 "
+        "--fit-max-tokens --vision dynamic": NEW_DEFAULT,
     }
 
 

@@ -12,7 +12,7 @@ metadata:
   description: "Qwen3.8-27B on Olares One with anaelith, our fork of the Basalt engine — 115 t/s on a dense 27B, 262K-token context at full speed, tool calling, vision, listed in Olares Router"
   appid: basaltqwen3827bone
   title: Anaelith Qwen38 27B One
-  version: '1.0.3'
+  version: '1.0.4'
   categories:
     - LLM Chat
     - AI Agents
@@ -45,6 +45,11 @@ spec:
   onlyAdmin: true
   versionName: '0.6.0-anaelith.8'
   upgradeDescription: |
+    v1.0.4: the first 98,304 tokens of a conversation are read exactly again, as in 1.0.1; only the part past them is
+    read sparsely. On long books, reading only the selected blocks sometimes made the model repeat, word for word, a
+    passage of the book (1 continuation in 6 from a 100K or 200K-token book; never when the whole cache is read).
+    Up to 98K tokens the answers are those of 1.0.1 again (81 t/s at 64K); past them 58 t/s at 242K (8 t/s in 1.0.1).
+    Engine arguments left at the 1.0.1 or 1.0.3 default move to the new one.
     v1.0.3: anaelith 0.6.0-anaelith.8 (Basalt main of 2026-12-01 plus our fixes). Long conversations no longer slow
     down: only 16K tokens of the KV cache stay on the GPU, and past them the engine reads, for every new token, the
     blocks of the conversation that matter to it (`--kv-select`, after BasinKV) instead of the whole cache in RAM.
@@ -83,23 +88,24 @@ spec:
       sequences (two parallel file reads, then an edit whose arguments quote tool-call markup), 18 came back right
     - reads images: answered in about 1.5 s
 
-    **Context: 262,144 tokens, the model's native length, at full speed.** The int8 KV cache of the 27B takes about
-    33 KB per token, more than fits next to the weights: the first 16,384 tokens of a conversation stay on the GPU
-    and the rest sits in RAM (`--kv-resident 16384`). For each new token the engine scores the blocks of the
-    conversation in RAM against what the model is looking for and reads only the best ones, plus the latest 1,024
-    tokens (`--kv-select 32 --kv-select-block 64`, after BasinKV). Measured on the Olares One with a 700-token
-    answer: 77 t/s with 64K tokens in context, 84 t/s at 121K, 77 t/s at 242K (reading the whole cache, as 1.0.1
-    did: 75, 32 and 8 t/s). A 250K-token prompt is read in about 140 s. Every lookup test passed: three codes hidden
-    at 10, 50 and 90 % of up to 251K tokens, four codes among 60 look-alike lines, and one record among 3,750
-    near-identical ones at seven depths of a 191K-token log. To read the whole cache instead, remove `--kv-select`
-    and its options from the engine arguments.
+    **Context: 262,144 tokens, the model's native length.** The int8 KV cache of the 27B takes about 33 KB per
+    token, more than fits next to the weights: the first 98,304 tokens of a conversation stay on the GPU and are read
+    exactly (`--kv-resident 98304`), the rest sits in RAM. Past them, for each new token the engine scores the blocks
+    of the conversation in RAM against what the model is looking for and reads only the best ones, plus the latest
+    1,024 tokens (`--kv-select 32 --kv-select-block 64`, after BasinKV). Measured on the Olares One with a 700-token
+    answer: 81 t/s with 64K tokens in context (all exact), 58 t/s at 242K (reading the whole RAM part instead: 8 t/s).
+    A 250K-token prompt is read in about 135 s. Every lookup test passed: three codes hidden at 10, 50 and 90 % of up
+    to 251K tokens, and one record among 3,750 near-identical ones at seven depths of a 191K-token log. Reading only
+    part of a long cache is approximate: past the exact part it can make the model repeat a passage of a long prompt
+    (1 continuation in 6 from 100K and 200K-token books in our tests). To read the whole cache, remove `--kv-select`
+    and its options from the engine arguments (8 t/s at 242K).
 
     Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
     (web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without
     /v1). Model id on the engine's own API: `jesdga/Qwen3.8-27B-Basalt:QUASAR-NVFP4`. No API key: both entrances stay
     internal to your Olares.
 
-    Needs the whole GPU and about 14 GB of RAM: stop the other GPU apps first. The first start downloads the model
+    Needs the whole GPU and about 11 GB of RAM: stop the other GPU apps first. The first start downloads the model
     (19.7 GiB) into the shared Hugging Face cache, with its progress shown in Model Console; the next starts take
     a few seconds.
 
@@ -187,7 +193,7 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 262144 --parallel 1 --kv int8 --kv-resident 16384 --kv-select 32 --kv-select-block 64 --fit-max-tokens --vision dynamic"
+    default: "--context 262144 --parallel 1 --kv int8 --kv-resident 98304 --kv-select 32 --kv-select-block 64 --fit-max-tokens --vision dynamic"
     description: "Options of basalt serve. --context is the conversation's window (the server's --max-context). --kv-resident keeps that many tokens of the KV cache on the GPU and the rest in RAM; --kv-select N reads only the N best 64-token blocks of the RAM part per KV head for each new token (remove it to read all of it, slower past the resident tokens). For everything on the GPU use --context 131072 and drop --kv-resident. The 27B takes --kv int8 or fp16 only. The pack, the model name, the address and the access rules are set by the app. --vision dynamic lets the model read images. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false

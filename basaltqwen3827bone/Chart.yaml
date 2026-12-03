@@ -3,4 +3,4 @@ appVersion: '0.6.0-anaelith.8'
 description: anaelith — Qwen3.8-27B (QUASAR NVFP4) on Olares One, our fork of the Basalt engine, 262K context with the far KV cache in RAM read sparsely (--kv-select), listed in Olares Router through Model Console
 name: basaltqwen3827bone
 type: application
-version: '1.0.3'
+version: '1.0.4'
