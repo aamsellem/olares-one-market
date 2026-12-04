@@ -40,6 +40,35 @@ function isoNanos(d: Date = new Date()): string {
   return d.toISOString().replace(/\.(\d+)Z$/, (_m, ms) => `.${ms.padEnd(9, '0')}Z`);
 }
 
+
+// The Discover page (the sidebar's "All" entry): banners, our picks, then the newest apps — the official source's layout.
+const BASE_URL = 'https://orales-one-market.aamsellem.workers.dev';
+const DISCOVER_BANNERS = [
+  { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', title: 'Qwen4 at 470 t/s',
+    des: 'Qwen4-35B-A3B on anaelith: DFlash 2 drafting, a 1M-token context on the 24 GB GPU, images and video',
+    body: 'The newest Qwen model runs whole on the Olares One: every expert on the GPU, a 1M-token window, tools, images and video. '
+      + 'It writes code at about 470 tokens a second and JSON at about 500, and Olares Router hands it to every app on your Olares.' },
+  { id: 'topic_dsh', group: 'GET STARTED', app: 'deepseekharnessone', title: 'Your Own Coding Agent',
+    des: 'DeepSeek Harness in your browser, on your local models through Olares Router',
+    body: 'DeepSeek\'s open-source coding agent works in your browser on the models of your Olares: it reads and writes your '
+      + 'projects, runs commands, drives a headless browser and checks its own pages. No key, nothing leaves your Olares.' },
+  { id: 'topic_aeris', group: 'CREATE', app: 'aerisstudio', title: 'A Local AI Studio',
+    des: 'Aeris Studio: images and videos with references, storyboards and takes',
+    body: 'Aeris Studio turns your Olares One into an image and video studio: references with @mentions, storyboards, takes '
+      + 'and upscaling, all on your own GPU.' },
+];
+// Raise when the banners or picks change: the v2 probe's taxonomy time follows it.
+const DISCOVER_STAMP = Date.parse('2026-12-04T17:30:00Z');
+const DISCOVER_PICKS = ['basaltqwen435ba3bone', 'basaltqwen38one', 'basaltqwen3827bone', 'basaltinkling2one',
+  'deepseekharnessone', 'lfm3omnione'];
+
+function discoverRichtext(title: string, body: string, image: string): string {
+  return `<div style="width:100%;display:flex;flex-direction:column;gap:24px;text-align:left;font-family:Roboto;">`
+    + `<b style="font-size:32px;line-height:44px;">${title}</b>`
+    + `<div style="font-size:16px;line-height:24px;">${body}</div>`
+    + `<img src="${image}" style="width:100%;border-radius:12px;" /></div>`;
+}
+
 function handleInfo(url: URL): Response {
   const version = url.searchParams.get('version') || '1.12.3';
   const now = isoNanos();
@@ -110,15 +139,52 @@ function handleInfo(url: URL): Response {
     };
   });
 
+  // Discover: the "All" entry the market always shows first
+  const topics: Record<string, unknown> = {};
+  for (const b of DISCOVER_BANNERS) {
+    const image = `${BASE_URL}/screenshots/${b.app}-bento.png`;
+    const one = { group: b.group, title: b.title, des: b.des, iconimg: image, detailimg: image,
+      richtext: discoverRichtext(b.title, b.body, image), apps: b.app, isdelete: false, mobileDetailImg: '',
+      mobileRichtext: '', backgroundColor: '' };
+    topics[b.id] = { _id: b.id, name: b.id, data: { 'en-US': one, 'zh-CN': one }, source: 0, updated_at: now,
+      createdAt: '2026-12-04T00:00:00.000Z' };
+  }
+  topicLists['Discover'] = {
+    name: 'Discover', type: 'Topic', content: DISCOVER_BANNERS.map((b) => b.id).join(','),
+    title: { 'en-US': 'Made for the Olares One', 'zh-CN': 'Made for the Olares One' },
+    source: 0, updated_at: now, createdAt: '2026-12-04T00:00:00.000Z',
+  } as never;
+  const known = new Set(Object.values(apps).map((a) => a.name));
+  const recommends = {
+    'Our picks': { name: 'Our picks', description: 'Our picks on Discover',
+      content: DISCOVER_PICKS.filter((n) => known.has(n)).join(','),
+      data: { title: { 'en-US': 'Our picks', 'zh-CN': 'Our picks' } }, source: 0, updated_at: now,
+      createdAt: '2026-12-04T00:00:00.000Z' },
+  };
+  pages['All'] = {
+    category: 'All',
+    content: JSON.stringify([
+      { type: 'Topic', id: 'Discover' },
+      { type: 'Recommends', id: 'Our picks' },
+      { type: 'Default Topic', id: 'Newest' },
+    ]),
+    source: 0, updated_at: now, createdAt: '2026-12-04T00:00:00.000Z',
+  } as never;
+  tags['All'] = {
+    _id: 'cat_all', name: 'All', title: { 'en-US': 'Discover', 'zh-CN': 'Discover' },
+    icon: 'https://app.cdn.olares.com/icons/market/sidebar/radar.svg', sort: 0, source: 0, updated_at: now,
+    createdAt: '2026-12-04T00:00:00.000Z',
+  };
+
   return json({
     version,
     hash: catalog.hash,
     last_updated: now,
     data: {
       apps,
-      recommends: {},
+      recommends,
       pages,
-      topics: {},
+      topics,
       topic_lists: topicLists,
       tops: (catalog as { tops?: unknown[] }).tops || [],
       latest: catalog.latest,
@@ -128,10 +194,10 @@ function handleInfo(url: URL): Response {
       appstore_data: {
         apps: Object.keys(apps).length,
         pages: Object.keys(pages).length,
-        recommends: 0,
+        recommends: Object.keys(recommends).length,
         tags: Object.keys(tags).length,
         topic_lists: Object.keys(topicLists).length,
-        topics: 0,
+        topics: Object.keys(topics).length,
       },
       last_updated: now,
     },
@@ -154,7 +220,7 @@ function handleCatalogV2(url: URL): Response {
     data: {
       schema_version: 'v2',
       source_id: url.searchParams.get('source_id') || SOURCE_ID,
-      taxonomy_last_modify_time: stamp,
+      taxonomy_last_modify_time: Math.max(stamp, DISCOVER_STAMP),
       apps_last_modify_time: stamp,
       apps_filter_digest: catalog.hash,
     },
@@ -166,17 +232,31 @@ function handleCatalogV2(url: URL): Response {
 // the v1 response nested these as keyed objects, v2 wants flat arrays with
 // per-locale title maps. Content is the same category set, reshaped.
 function handleTaxonomyV2(): Response {
-  const stamp = (catalog as { generated_at?: number }).generated_at || 0;
+  const stamp = Math.max((catalog as { generated_at?: number }).generated_at || 0, DISCOVER_STAMP);
   const cats = (catalog.categories || []) as string[];
 
-  const categories = cats.map((cat, i) => ({
-    id: cat,
-    builtin: false,
-    sort: 10 + i,
-    icon: CATEGORY_ICON,
-    title: { 'en-US': cat, 'zh-CN': cat },
-    description: {},
-  }));
+  // "recommended" is the market's built-in Discover entry: banners, our picks, then the newest apps.
+  const categories = [
+    { id: 'recommended', builtin: true, sort: 0, icon: '',
+      title: { 'en-US': 'Discover', 'fr-FR': 'Découvrir', 'zh-CN': '发现' }, description: {} },
+    ...cats.map((cat, i) => ({
+      id: cat,
+      builtin: false,
+      sort: 10 + i,
+      icon: CATEGORY_ICON,
+      title: { 'en-US': cat, 'zh-CN': cat },
+      description: {},
+    })),
+  ];
+  const known = new Set(Object.values(catalog.summaries as Record<string, { name: string }>).map((a) => a.name));
+  const topics = DISCOVER_BANNERS.filter((b) => known.has(b.app)).map((b) => {
+    const image = `${BASE_URL}/screenshots/${b.app}-bento.png`;
+    const one = { apps: [b.app], group: b.group, title: b.title, description: b.des,
+      rich_text: discoverRichtext(b.title, b.body, image), mobile_rich_text: discoverRichtext(b.title, b.body, image),
+      icon_image: image, detail_image: image, mobile_detail_image: image, background_color: '#2E2E2E', is_deleted: false };
+    return { name: b.id, data: { 'en-US': one, 'zh-CN': one } };
+  });
+  const picksTitle = { 'en-US': 'Our picks', 'fr-FR': 'Notre sélection', 'zh-CN': 'Our picks' };
 
   return json({
     code: 0,
@@ -195,13 +275,22 @@ function handleTaxonomyV2(): Response {
         { code: 'zh-CN', display_name: '简体中文', sort: 2, enabled: true },
       ],
       categories,
-      nav: cats,
-      // Every category lists all of its apps; we run no curated topics.
-      pages: cats.map((cat) => ({ category_id: cat, items: [{ id: 'all', type: 'all' }] })),
+      nav: ['recommended', ...cats],
+      pages: [
+        { category_id: 'recommended', items: [
+          { id: 'discover', type: 'topic_list' },
+          { id: 'our-picks', type: 'recommend' },
+          { id: 'newest', type: 'dynamic' },
+        ] },
+        // Every category lists all of its apps.
+        ...cats.map((cat) => ({ category_id: cat, items: [{ id: 'all', type: 'all' }] })),
+      ],
       tags: [],
-      topic_lists: [],
-      topics: [],
-      recommends: [],
+      topic_lists: [{ name: 'discover', type: 'grid', description: {}, topics: topics.map((t) => t.name),
+        title: { 'en-US': 'Made for the Olares One', 'fr-FR': 'Fait pour l\'Olares One', 'zh-CN': 'Made for the Olares One' } }],
+      topics,
+      recommends: [{ name: 'our-picks', title: picksTitle, description: picksTitle,
+        apps: DISCOVER_PICKS.filter((n) => known.has(n)) }],
     },
   });
 }
