@@ -3,4 +3,4 @@ appVersion: '0.6.2-anaelith.12'
 description: Qwen4-35B-A3B (NVFP4) on Olares One with the anaelith engine (Basalt fork with its Qwen4 support), 1M-token context on the GPU, tools, images and video, listed in Olares Router through Model Console
 name: basaltqwen435ba3bone
 type: application
-version: '1.0.6'
+version: '1.0.7'

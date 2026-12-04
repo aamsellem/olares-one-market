@@ -12,7 +12,7 @@ metadata:
   description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.6'
+  version: '1.0.7'
   categories:
     - Chat & Agents
   tags:
@@ -44,6 +44,12 @@ spec:
   onlyAdmin: true
   versionName: '0.6.2-anaelith.12'
   upgradeDescription: |
+    v1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts
+    out of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept
+    in RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a
+    64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %
+    more per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed
+    are kept (add --expert-cache 10200 yourself to get it).
     v1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its
     candidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing
     code (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level
@@ -96,7 +102,7 @@ spec:
     - tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
     - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
     - 1M-token context on the card: 23.2 GB of GPU memory at most
-    - a 200K-token prompt read in 26 s then 158 t/s; a 700K-token prompt read in 135 s then 113 t/s; three codes
+    - a 200K-token prompt read in 26 s then 207 t/s; a 700K-token prompt read in 149 s then 142 t/s; three codes
       hidden at 10, 50 and 90 % of the text found both times
     - tool calling: two parallel calls and the round trip with their results; images described in about half a second
 
@@ -192,8 +198,8 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
-    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+    default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --expert-cache 10200"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. --expert-cache 10200 keeps 40 rarely used experts in RAM so that long conversations stay fast (remove it for 2-3 % more speed on short ones). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
     type: string
