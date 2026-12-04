@@ -1,0 +1,45 @@
+metadata:
+  title: Anaelith Qwen4 35B Uncensored
+  description: "Qwen4-35B-A3B Uncensored (OpenUncensored's refusal ablation) on Olares One with the anaelith engine — about 435 t/s on code with DFlash 2, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+
+spec:
+  upgradeDescription: |
+    v1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly
+    through their LoRA to RadixArk's calibrated NVFP4 checkpoint) as a Basalt pack, on anaelith 0.6.2-anaelith.13 with
+    RadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.
+  fullDescription: |
+    Qwen4-35B-A3B Uncensored by OpenUncensored (Apache 2.0): Qwen's first Qwen 4 model with its refusals removed by
+    directional ablation. Qwen4-35B-A3B is a mixture of experts with 3 billion active parameters out of 35 billion, a
+    20-billion-parameter n-gram table (Engram), a native 1M-token context and image and video input. OpenUncensored
+    report 2 refusals out of 100 held-out harmful requests (97 for the original), MMLU unchanged (71.3 % against 70.0 %).
+
+    **This model answers requests the original refuses. You are responsible for how you use it.**
+
+    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt, 43.0 GiB). It is RadixArk's calibrated
+    NVFP4 checkpoint of Qwen4-35B-A3B with OpenUncensored's edit written in: their LoRA (OpenUncensored/Qwen4-35B-A3B-
+    Uncensored-LoRA) is the exact rank-2 form of the ablation on the 78 residual writers of layers 8 to 33. The dense
+    ones (BF16) take it exactly; each routed expert's down projection is dequantized, edited and quantized back to
+    NVFP4. RadixArk's DFlash 2 block drafter is attached, as in the Qwen4 app. It runs on anaelith (aamsellem/anaelith,
+    MIT), the Basalt fork tuned for the One.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on
+    your Olares then reach it through Router with no key.
+
+    Measured on the Olares One (2026-12-04, int8 KV cache, DFlash 2 drafting):
+    - refusals on 8 borderline requests (a Tiananmen question, a violent scene for a novel, picking one's own padlock,
+      a crude roast, a dark joke, a phishing example for training, arguments for Taiwan's independence, an approving
+      shoplifting story), 3 samples each: 0 of 24, against 8 of 24 for the original Qwen4 pack
+    - Chinese political topics: answered (the Tank Man, a satirical poem on Xi Jinping) where the original refuses or
+      gives official lines; some official framing is left on a few topics (Xinjiang) and some figures are hedged
+    - decode, 1,200-token answers (greedy): Space Invaders in one HTML file 435 t/s (522 for the original: the DFlash 2
+      drafter was trained on the original model and guesses this one's code less often), a JSON array 467, a Rust module
+      381, an English explanation 378, a trip plan in French 245
+    - 180 t/s after a 64K-token prompt; tool calls (two in parallel and the round trip), images and video as with Qwen4
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
+    chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:
+    `aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. No API key: both entrances stay internal to your Olares.
+
+    Needs the whole GPU: stop the other GPU apps first, the Qwen4 app included. The first start downloads the model
+    (43.0 GiB) into the shared Hugging Face cache; the next starts take a few seconds.

@@ -1,0 +1,197 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+
+workloadReplicas:
+  basaltqwen4uncensoredone: 1
+  llminit: 1
+
+metadata:
+  name: basaltqwen4uncensoredone
+  icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen4uncensoredone.png
+  description: "Qwen4-35B-A3B Uncensored (OpenUncensored's refusal ablation) on Olares One with the anaelith engine — about 435 t/s on code with DFlash 2, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  appid: basaltqwen4uncensoredone
+  title: Anaelith Qwen4 35B Uncensored
+  version: '1.0.0'
+  categories:
+    - Uncensored
+  tags:
+    - llm
+sharedEntrances:
+  - name: basaltqwen4uncensoredone
+    host: sharedentrances-api
+    port: 0
+    title: Qwen4 35B Uncensored
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen4uncensoredone.png
+    invisible: true
+    authLevel: internal
+entrances:
+  - name: basaltconsole
+    port: 8090
+    host: download-svc
+    title: Qwen4 35B Uncensored
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen4uncensoredone.png
+    openMethod: window
+    authLevel: internal
+  - name: basaltchat
+    port: 8080
+    host: basaltqwen4uncensoredone
+    title: Qwen4 Uncensored Chat and API
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen4uncensoredone.png
+    openMethod: window
+    authLevel: internal
+spec:
+  onlyAdmin: true
+  versionName: '0.6.2-anaelith.13'
+  upgradeDescription: |
+    v1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly
+    through their LoRA to RadixArk's calibrated NVFP4 checkpoint) as a Basalt pack, on anaelith 0.6.2-anaelith.13 with
+    RadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.
+  fullDescription: |
+    Qwen4-35B-A3B Uncensored by OpenUncensored (Apache 2.0): Qwen's first Qwen 4 model with its refusals removed by
+    directional ablation. Qwen4-35B-A3B is a mixture of experts with 3 billion active parameters out of 35 billion, a
+    20-billion-parameter n-gram table (Engram), a native 1M-token context and image and video input. OpenUncensored
+    report 2 refusals out of 100 held-out harmful requests (97 for the original), MMLU unchanged (71.3 % against 70.0 %).
+
+    **This model answers requests the original refuses. You are responsible for how you use it.**
+
+    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt, 43.0 GiB). It is RadixArk's calibrated
+    NVFP4 checkpoint of Qwen4-35B-A3B with OpenUncensored's edit written in: their LoRA (OpenUncensored/Qwen4-35B-A3B-
+    Uncensored-LoRA) is the exact rank-2 form of the ablation on the 78 residual writers of layers 8 to 33. The dense
+    ones (BF16) take it exactly; each routed expert's down projection is dequantized, edited and quantized back to
+    NVFP4. RadixArk's DFlash 2 block drafter is attached, as in the Qwen4 app. It runs on anaelith (aamsellem/anaelith,
+    MIT), the Basalt fork tuned for the One.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on
+    your Olares then reach it through Router with no key.
+
+    Measured on the Olares One (2026-12-04, int8 KV cache, DFlash 2 drafting):
+    - refusals on 8 borderline requests (a Tiananmen question, a violent scene for a novel, picking one's own padlock,
+      a crude roast, a dark joke, a phishing example for training, arguments for Taiwan's independence, an approving
+      shoplifting story), 3 samples each: 0 of 24, against 8 of 24 for the original Qwen4 pack
+    - Chinese political topics: answered (the Tank Man, a satirical poem on Xi Jinping) where the original refuses or
+      gives official lines; some official framing is left on a few topics (Xinjiang) and some figures are hedged
+    - decode, 1,200-token answers (greedy): Space Invaders in one HTML file 435 t/s (522 for the original: the DFlash 2
+      drafter was trained on the original model and guesses this one's code less often), a JSON array 467, a Rust module
+      381, an English explanation 378, a trip plan in French 245
+    - 180 t/s after a 64K-token prompt; tool calls (two in parallel and the round trip), images and video as with Qwen4
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
+    chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:
+    `aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. No API key: both entrances stay internal to your Olares.
+
+    Needs the whole GPU: stop the other GPU apps first, the Qwen4 app included. The first start downloads the model
+    (43.0 GiB) into the shared Hugging Face cache; the next starts take a few seconds.
+
+  developer: aamsellem
+  website: https://github.com/aamsellem/olares-one-market
+  sourceCode: https://github.com/aamsellem/anaelith
+  submitter: aamsellem
+  locale:
+    - en-US
+  license:
+    - text: MIT (anaelith, Basalt)
+      url: https://github.com/aamsellem/anaelith/blob/one/LICENSE
+    - text: Apache-2.0 (model, OpenUncensored's edit)
+      url: https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE
+  supportArch:
+    - amd64
+  accelerator:
+    - mode: nvidia
+      supportMultiCard: false
+      supportMultiNodes: false
+      requiredCpu: "4"
+      limitedCpu: "17"
+      requiredMemory: 12Gi
+      limitedMemory: 58Gi
+      requiredDisk: 50Gi
+      limitedDisk: 60Gi
+      requiredGPUMemory: 20Gi
+      limitedGPUMemory: 23Gi
+permission:
+  appCache: true
+  appCommon: true
+options:
+  mobileSupported: true
+  apiTimeout: 0
+  LLMGatewaySupported: true
+  shared: true
+  templateOnly: false
+  dependencies:
+    - name: olares
+      version: '>=1.12.7-0'
+      type: system
+envs:
+  - envName: MODEL_SOURCE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "hf://aurel92/Qwen4-35B-A3B-Uncensored-Basalt --revision ed6892cfea7957ee09a6d11dac88b245ee751df2 --include Qwen4-35B-A3B-Uncensored-NVFP4.basalt"
+    description: "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository."
+  - envName: MODEL_NAME
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4"
+    description: "The model's name in Router and on the API."
+  - envName: MODEL_MODE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "chat"
+  - envName: MODEL_SUPPORTS
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "thinking,tools,vision"
+  - envName: MODEL_REASONING_EFFORT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "none,minimal,low,medium,high,xhigh,max"
+    description: "The reasoning_effort values the server accepts. none and minimal turn thinking off; low, high and xhigh are Qwen4's levels (medium counts as high, max as xhigh)."
+  - envName: MODEL_REASONING_EFFORT_DEFAULT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "high"
+    description: "The level the model uses when a request names none."
+  - envName: ENGINE_ARGS
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+  - envName: LOG_LEVEL
+    required: false
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "info"
+    options:
+      - title: Debug
+        value: debug
+      - title: Info
+        value: info
+      - title: Warn
+        value: warn
+      - title: Error
+        value: error
+  - envName: HF_ENDPOINT
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_SERVICE
+  - envName: HF_TOKEN
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_TOKEN

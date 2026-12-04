@@ -1,0 +1,206 @@
+{{- $oe := .Values.olaresEnv | default dict -}}
+---
+# The engine. It starts through the wrapper: wait for Model Console to finish the download, then serve the pack with
+# the model card's settings, and start again when Model Console asks for it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: basaltqwen4uncensoredone
+  name: basaltqwen4uncensoredone
+  namespace: "{{ .Release.Namespace }}"
+  annotations:
+    applications.app.bytetrade.io/gpu-inject: "true"
+spec:
+  replicas: {{ .Values.workloads.basaltqwen4uncensoredone.replicaCount }}
+  selector:
+    matchLabels:
+      io.kompose.service: basaltqwen4uncensoredone
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: basaltqwen4uncensoredone
+        # Model Console's pod follows this label onto the engine's node (the run state is a node-local path).
+        app.kubernetes.io/instance: "{{ .Release.Name }}"
+      annotations:
+        checksum/wrappers: {{ include (print $.Template.BasePath "/wrappers.yaml") . | sha256sum }}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: prepare-data
+          image: "docker.io/beclab/aboveos-busybox:1.37.0"
+          command: ["sh", "-c", "mkdir -p /data/home && chown -R 1000:1000 /data"]
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - mountPath: /data
+              name: data
+        # An upgrade to another revision of the pack downloads it whole; the earlier revision (about 45 GB) would stay in
+        # the shared Hugging Face cache. Once the revision MODEL_SOURCE pins is complete, this removes the repository's
+        # other snapshots and the blobs no snapshot points to any more. Only this pack's repository is touched.
+        - name: prune-old-pack
+          image: "docker.io/beclab/aboveos-busybox:1.37.0"
+          command:
+            - sh
+            - -c
+            - |
+              set -u
+              set -- $MODEL_SOURCE
+              repo=${1#hf://}; shift
+              rev=""; inc=""
+              while [ $# -gt 1 ]; do
+                case "$1" in --revision) rev=$2 ;; --include) inc=$2 ;; esac
+                shift
+              done
+              case "$repo" in */*) ;; *) exit 0 ;; esac
+              dir="/cache/hf/hub/models--$(echo "$repo" | sed 's#/#--#')"
+              [ -n "$rev" ] && [ -n "$inc" ] && [ -e "$dir/snapshots/$rev/$inc" ] || { echo "[prune] nothing to do"; exit 0; }
+              for s in "$dir"/snapshots/*; do
+                [ "$(basename "$s")" = "$rev" ] && continue
+                rm -rf "$s" && echo "[prune] removed revision $(basename "$s" | cut -c1-8)"
+              done
+              keep=$(for l in "$dir/snapshots/$rev"/*; do readlink "$l" | sed 's#.*/##'; done)
+              for b in "$dir"/blobs/*; do
+                [ -f "$b" ] || continue
+                n=$(basename "$b")
+                case "$n" in *.incomplete) continue ;; esac
+                echo "$keep" | grep -qx "$n" && continue
+                kb=$(du -k "$b" | cut -f1)
+                rm -f "$b" && echo "[prune] removed blob $(echo "$n" | cut -c1-12) ($((kb / 1048576)) GiB)"
+              done
+              exit 0
+          env:
+            - name: MODEL_SOURCE
+              value: {{ $oe.MODEL_SOURCE | default "" | quote }}
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+          volumeMounts:
+            - mountPath: /cache/hf/hub
+              name: hf-cache
+      containers:
+        - name: basalt
+          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.13-cuda13"
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+          env:
+            - name: WRAPPER_COMMON
+              value: /run/llm-init/wrappers/common.sh
+            - name: WRAPPER_COMMON_WAIT
+              value: "86400"
+            - name: WAIT_TIMEOUT
+              value: "86400"
+            - name: BASALT_PORT
+              value: "8080"
+            - name: HOME
+              value: /data/home
+            - name: MODEL_NAME
+              value: {{ $oe.MODEL_NAME | default "" | quote }}
+            - name: MODEL_SOURCE
+              value: {{ $oe.MODEL_SOURCE | default "" | quote }}
+            - name: ENGINE_ARGS
+              value: {{ $oe.ENGINE_ARGS | default "" | quote }}
+            - name: CUDA_DEVICE_MEMORY_LIMIT_0
+              value: "30000m"
+          ports:
+            - containerPort: 8080
+          # Olares ends the installation on the startup probe: the wrapper is up while Model Console still downloads.
+          # Readiness follows the loaded model. No liveness probe: a relaunch asked by Model Console takes a minute.
+          startupProbe:
+            exec:
+              command: ["/bin/bash", "-ec", "kill -0 1; test -r /run/llm-init/wrappers/common.sh"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 8640
+          readinessProbe:
+            exec:
+              command: ["/opt/basalt/.venv/bin/python3", "/llm-init/wrappers/basalt-healthcheck.py"]
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 1
+          resources:
+            limits:
+              cpu: "15"
+              memory: 56Gi
+            requests:
+              cpu: 3800m
+              memory: 11Gi
+          volumeMounts:
+            - mountPath: /cache/hf/hub
+              name: hf-cache
+              readOnly: true
+            - mountPath: /run/llm-init
+              name: run-state
+              readOnly: true
+            - mountPath: /llm-init/wrappers
+              name: wrappers
+              readOnly: true
+            - mountPath: /data
+              name: data
+            - mountPath: /dev/shm
+              name: shm
+      volumes:
+        - name: hf-cache
+          hostPath:
+            path: "{{ .Values.userspace.appCommon }}/huggingface"
+            type: DirectoryOrCreate
+        - name: run-state
+          hostPath:
+            path: "{{ .Values.userspace.appCache }}/llm-init-run/{{ .Release.Name }}"
+            type: DirectoryOrCreate
+        - name: data
+          hostPath:
+            path: "{{ .Values.userspace.appCache }}/basalt"
+            type: DirectoryOrCreate
+        - name: wrappers
+          configMap:
+            name: llm-init-wrappers
+            defaultMode: 0555
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+      restartPolicy: Always
+---
+# The engine's own page and API, as the app's second entrance.
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: basaltqwen4uncensoredone
+  name: basaltqwen4uncensoredone
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: "basalt"
+      port: 8080
+      targetPort: 8080
+  selector:
+    io.kompose.service: basaltqwen4uncensoredone
+---
+# The name Model Console looks an engine of the Strata family up under (ENGINE_KIND=strata -> http://strata:8080).
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: basaltqwen4uncensoredone
+  name: strata
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: "http"
+      port: 8080
+      targetPort: 8080
+  selector:
+    io.kompose.service: basaltqwen4uncensoredone

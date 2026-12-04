@@ -1,0 +1,18 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: qwen
+size_label: "Uncensored"
+badge: anaelith
+hero:
+  value: "0 / 24"
+  label: "borderline requests refused, against 8 for Qwen4"
+  sub: "refusals"
+specs:
+  - { label: "context", value: "1M", sub: "on the 24 GB GPU" }
+  - { label: "speed", value: "435 t/s", sub: "code, DFlash 2" }
+capabilities:
+  tool_calling: true
+  vision:       true
+  audio:        false
+  mtp:          { enabled: true, title: "DFlash 2", label: "block drafter" }
+stack: "anaelith 0.6.2 · Qwen4-35B-A3B + OpenUncensored ablation · NVFP4 + DFlash 2 · Olares Router"
