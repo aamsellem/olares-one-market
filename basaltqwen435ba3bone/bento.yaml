@@ -2,10 +2,10 @@
 # the apiVersion v3 schema rejects unknown metadata fields.
 family: qwen
 size_label: "35B-A3B"
-badge: basalt
+badge: anaelith
 hero:
-  value: "271 t/s"
-  label: "Qwen 4 MoE chat, 342 on structured output"
+  value: "280 t/s"
+  label: "Qwen 4 MoE chat, 351 on structured output"
 specs:
   - { label: "context", value: "1M", sub: "113 t/s at 700K" }
   - { label: "prompt", value: "8K t/s", sub: "262K read in 37 s" }
@@ -14,4 +14,4 @@ capabilities:
   vision:       true
   audio:        false
   mtp:          { enabled: true }
-stack: "Basalt 0.6.2 + Qwen4 · Qwen4-35B-A3B NVFP4 · Olares Router"
+stack: "anaelith 0.6.2 (Basalt fork) · Qwen4-35B-A3B NVFP4 · Olares Router"

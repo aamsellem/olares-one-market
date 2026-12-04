@@ -43,7 +43,7 @@ spec:
               name: data
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.6.2-qwen4.1-cuda13"
+          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.10-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:
@@ -85,7 +85,7 @@ spec:
           resources:
             limits:
               cpu: "15"
-              memory: 31Gi
+              memory: 56Gi
             requests:
               cpu: 3800m
               memory: 11Gi

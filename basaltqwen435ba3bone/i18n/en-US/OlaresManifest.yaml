@@ -1,21 +1,28 @@
 metadata:
   title: Qwen4 35B A3B One
-  description: "Qwen4-35B-A3B on Olares One with the Basalt engine — 245-342 t/s, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 280 t/s, up to 351 on structured output, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares
+    One) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on
+    conversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the
+    middle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments
+    move to the new default; arguments you changed are kept.
     v1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with
     its Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.
   fullDescription: |
     Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the
-    Basalt engine (jesdga95/basalt, MIT) and its Qwen4 support (pull request #1263). A mixture of experts with
+    anaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support
+    (jesdga95/basalt#1263) merged in. A mixture of experts with
     3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a
     native 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.
 
     The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 42.3 GiB) converted from RadixArk's NVFP4
     checkpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,
-    measured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) stays on the disk and
-    only the rows a text needs are read. The MTP drafter guesses tokens ahead and the model checks every one of them,
+    measured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory
+    at start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes
+    (`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). The MTP drafter guesses tokens ahead and the model checks every one of them,
     so drafting never changes the answer.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
@@ -24,7 +31,9 @@ spec:
     Console; saving restarts the engine.
 
     Measured on the Olares One (2026-12-04, int8 KV cache, drafting on):
-    - decode: 271 t/s on conversation, 342 t/s on structured output, 245 t/s on prose (basalt-bench)
+    - decode: 280 t/s on conversation, 345-351 t/s on structured output, 245-255 t/s on prose (basalt-bench, two
+      runs); Basalt with the n-gram table on the disk: 266-271, 334-342, 230-245
+    - tried and not kept: the DFlash 2 drafter (216 / 215 / 162 t/s), drafting depths 4, 6 and 12 (8 stays best)
     - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
     - 1M-token context on the card: 23.2 GB of GPU memory at most
     - a 200K-token prompt read in 26 s then 158 t/s; a 700K-token prompt read in 135 s then 113 t/s; three codes
