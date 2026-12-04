@@ -44,23 +44,30 @@ function isoNanos(d: Date = new Date()): string {
 // The Discover page (the sidebar's "All" entry): banners, our picks, then the newest apps — the official source's layout.
 const BASE_URL = 'https://orales-one-market.aamsellem.workers.dev';
 const DISCOVER_BANNERS = [
-  { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', title: 'Qwen4 at 470 t/s',
+  { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', art: 'qwen4', title: 'Qwen4 at 470 t/s',
     des: 'Qwen4-35B-A3B on anaelith: DFlash 2 drafting, a 1M-token context on the 24 GB GPU, images and video',
     body: 'The newest Qwen model runs whole on the Olares One: every expert on the GPU, a 1M-token window, tools, images and video. '
       + 'It writes code at about 470 tokens a second and JSON at about 500, and Olares Router hands it to every app on your Olares.' },
-  { id: 'topic_dsh', group: 'GET STARTED', app: 'deepseekharnessone', title: 'Your Own Coding Agent',
+  { id: 'topic_dsh', group: 'GET STARTED', app: 'deepseekharnessone', art: 'dsh', title: 'Your Own Coding Agent',
     des: 'DeepSeek Harness in your browser, on your local models through Olares Router',
     body: 'DeepSeek\'s open-source coding agent works in your browser on the models of your Olares: it reads and writes your '
       + 'projects, runs commands, drives a headless browser and checks its own pages. No key, nothing leaves your Olares.' },
-  { id: 'topic_aeris', group: 'CREATE', app: 'aerisstudio', title: 'A Local AI Studio',
+  { id: 'topic_aeris', group: 'CREATE', app: 'aerisstudio', art: '', title: 'A Local AI Studio',
     des: 'Aeris Studio: images and videos with references, storyboards and takes',
     body: 'Aeris Studio turns your Olares One into an image and video studio: references with @mentions, storyboards, takes '
       + 'and upscaling, all on your own GPU.' },
 ];
 // Raise when the banners or picks change: the v2 probe's taxonomy time follows it.
-const DISCOVER_STAMP = Date.parse('2026-12-04T17:30:00Z');
+const DISCOVER_STAMP = Date.parse('2026-12-04T18:30:00Z');
 const DISCOVER_PICKS = ['basaltqwen435ba3bone', 'basaltqwen38one', 'basaltqwen3827bone', 'basaltinkling2one',
   'deepseekharnessone', 'lfm3omnione'];
+
+// A banner's images: its own artwork in public/discover (cover 2560x1600, detail 1200x1600) or the app's bento.
+function bannerImages(b: { app: string; art: string }): { cover: string; detail: string } {
+  if (b.art) return { cover: `${BASE_URL}/discover/${b.art}-cover.jpg`, detail: `${BASE_URL}/discover/${b.art}-detail.jpg` };
+  const bento = `${BASE_URL}/screenshots/${b.app}-bento.png`;
+  return { cover: bento, detail: bento };
+}
 
 function discoverRichtext(title: string, body: string, image: string): string {
   return `<div style="width:100%;display:flex;flex-direction:column;gap:24px;text-align:left;font-family:Roboto;">`
@@ -142,16 +149,16 @@ function handleInfo(url: URL): Response {
   // Discover: the "All" entry the market always shows first
   const topics: Record<string, unknown> = {};
   for (const b of DISCOVER_BANNERS) {
-    const image = `${BASE_URL}/screenshots/${b.app}-bento.png`;
-    const one = { group: b.group, title: b.title, des: b.des, iconimg: image, detailimg: image,
-      richtext: discoverRichtext(b.title, b.body, image), apps: b.app, isdelete: false, mobileDetailImg: '',
+    const img = bannerImages(b);
+    const one = { group: b.group, title: b.title, des: b.des, iconimg: img.cover, detailimg: img.detail,
+      richtext: discoverRichtext(b.title, b.body, img.cover), apps: b.app, isdelete: false, mobileDetailImg: '',
       mobileRichtext: '', backgroundColor: '' };
     topics[b.id] = { _id: b.id, name: b.id, data: { 'en-US': one, 'zh-CN': one }, source: 0, updated_at: now,
       createdAt: '2026-12-04T00:00:00.000Z' };
   }
   topicLists['Discover'] = {
     name: 'Discover', type: 'Topic', content: DISCOVER_BANNERS.map((b) => b.id).join(','),
-    title: { 'en-US': 'Made for the Olares One', 'zh-CN': 'Made for the Olares One' },
+    title: { 'en-US': 'Optimized for the Olares One', 'zh-CN': 'Optimized for the Olares One' },
     source: 0, updated_at: now, createdAt: '2026-12-04T00:00:00.000Z',
   } as never;
   const known = new Set(Object.values(apps).map((a) => a.name));
@@ -250,10 +257,10 @@ function handleTaxonomyV2(): Response {
   ];
   const known = new Set(Object.values(catalog.summaries as Record<string, { name: string }>).map((a) => a.name));
   const topics = DISCOVER_BANNERS.filter((b) => known.has(b.app)).map((b) => {
-    const image = `${BASE_URL}/screenshots/${b.app}-bento.png`;
+    const img = bannerImages(b);
     const one = { apps: [b.app], group: b.group, title: b.title, description: b.des,
-      rich_text: discoverRichtext(b.title, b.body, image), mobile_rich_text: discoverRichtext(b.title, b.body, image),
-      icon_image: image, detail_image: image, mobile_detail_image: image, background_color: '#2E2E2E', is_deleted: false };
+      rich_text: discoverRichtext(b.title, b.body, img.cover), mobile_rich_text: discoverRichtext(b.title, b.body, img.cover),
+      icon_image: img.cover, detail_image: img.detail, mobile_detail_image: img.detail, background_color: '#2E2E2E', is_deleted: false };
     return { name: b.id, data: { 'en-US': one, 'zh-CN': one } };
   });
   const picksTitle = { 'en-US': 'Our picks', 'fr-FR': 'Notre sélection', 'zh-CN': 'Our picks' };
@@ -287,7 +294,7 @@ function handleTaxonomyV2(): Response {
       ],
       tags: [],
       topic_lists: [{ name: 'discover', type: 'grid', description: {}, topics: topics.map((t) => t.name),
-        title: { 'en-US': 'Made for the Olares One', 'fr-FR': 'Fait pour l\'Olares One', 'zh-CN': 'Made for the Olares One' } }],
+        title: { 'en-US': 'Optimized for the Olares One', 'fr-FR': 'Optimisé pour l\'Olares One', 'zh-CN': 'Optimized for the Olares One' } }],
       topics,
       recommends: [{ name: 'our-picks', title: picksTitle, description: picksTitle,
         apps: DISCOVER_PICKS.filter((n) => known.has(n)) }],
