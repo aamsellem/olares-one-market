@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 26B-A4B + DFlash + AWQ via vLLM — Olares One (fastest Gemma 4 path)"
-  title: Gemma 4 26B DFlash One
+  title: Gemma 4 26B-A4B DFlash
 spec:
   fullDescription: |
     Google Gemma 4 26B-A4B with DFlash speculative decoding via vLLM, optimized for Olares One.

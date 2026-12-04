@@ -11,12 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppqwen36a3bdflashone.png
   description: "Qwen3.6 35B-A3B + DFlash + Vision — 302 t/s @ 128K on Olares One, upstream llama.cpp (no fork)"
   appid: llamacppqwen36a3bdflashone
-  title: Qwen36 35B DFlash Vision One
-  version: '1.1.1'
+  title: Qwen3.6 35B-A3B DFlash
+  version: '1.1.2'
   categories:
-    - LLM Chat
-    - AI Agents
-    - Vision
+    - Archive
 entrances:
   - name: llamacppqwen36a3bdflashone
     port: 8000
@@ -26,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.1'
+  versionName: '1.1.2'
   upgradeDescription: |
+    v1.1.2: store tidy only (new title and category); the app itself is unchanged.
     v1.1.1: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.1**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
     v1.0.0: initial release. **Qwen 3.6 35B-A3B + DFlash speculative decoding + vision, on upstream llama.cpp.**

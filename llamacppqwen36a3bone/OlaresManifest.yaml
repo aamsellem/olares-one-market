@@ -11,12 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppqwen36a3bone.png
   description: "Qwen3.6 35B-A3B MTP + Vision — 243 t/s @ FULL 262K context with vision + tool calling on Olares One"
   appid: llamacppqwen36a3bone
-  title: Qwen36 35B-A3B MTP Vision One
-  version: '2.1.1'
+  title: Qwen3.6 35B-A3B MTP
+  version: '2.1.2'
   categories:
-    - LLM Chat
-    - AI Agents
-    - Vision
+    - Archive
 entrances:
   - name: llamacppqwen36a3bone
     port: 8000
@@ -26,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '2.1.1'
+  versionName: '2.1.2'
   upgradeDescription: |
+    v2.1.2: store tidy only (new title and category); the app itself is unchanged.
     v2.1.1: **fix: text request after an image crashed the server.** With `buun-llama-cpp:87c351d2` (used since v2.0.7), after a vision request `--mmproj-gpu-swap` did not put the MTP drafter back ("no MTP to restore") and the next text request segfaulted (exit 139, pod restart). Image back to `buun-llama-cpp:316e88e`, the build `--mmproj-gpu-swap` was validated on. Tested on Olares One 2026-10-17 with the exact chart args: text → image → text → image → text, no crash, MTP restored after each image; Space Invaders 239-244 t/s; 16.8K-token prompt 3.9K t/s prefill, 148 t/s gen; tool calling OK (parallel `get_weather` calls, finish_reason=tool_calls, 3/3). Same speed as 87c351d2 with the asymmetric q8_0-K/turbo4-V KV.
 
     v2.1.0: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded or installed ("This app version has been deprecated and cannot be upgraded"). If you run 2.0.x, **uninstall it and install 2.1.0** — the model files in `/olares/share/ai/model/llms/` are kept, nothing is re-downloaded. Inference stack unchanged (buun-llama-cpp, Qwen3.6 35B-A3B UD-Q3_K_XL + MTP + vision). Requires Olares >= 1.12.6.

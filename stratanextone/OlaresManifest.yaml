@@ -10,11 +10,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/stratanextone.png
   description: "Qwen3.8-Flash-Next (~180B MoE) on Olares One with the Strata engine — 155-167 t/s, 128K context, tool calling"
   appid: stratanextone
-  title: Strata Qwen38 Flash Next One
-  version: '1.0.1'
+  title: Qwen3.8 Flash-Next Strata
+  version: '1.0.2'
   categories:
-    - LLM Chat
-    - AI Agents
+    - Archive
 entrances:
   - name: stratanextone
     port: 8080
@@ -24,8 +23,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.0.1'
+  versionName: '1.0.2'
   upgradeDescription: |
+    v1.0.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.1: Strata 0.2.15 (engine 0.1.60), and the app is no longer stopped for lack of memory. The engine read its
     26.8 GiB n-gram table through the page cache, which Kubernetes counts as used memory: on the One the app was
     evicted during long prompts. It now reads that table directly from the disk (ple-io=direct): 49 GB of RAM instead

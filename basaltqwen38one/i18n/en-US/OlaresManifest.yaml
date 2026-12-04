@@ -1,5 +1,5 @@
 metadata:
-  title: Anaelith Qwen38 Flash Next One
+  title: Anaelith Qwen3.8 Flash-Next
   description: "Qwen3.8-Flash-Next (~180B MoE) on Olares One with anaelith, our fork of the Basalt engine — 177 t/s, two conversations of 262K tokens, tool calling, vision, listed in Olares Router"
 
 spec:
@@ -44,6 +44,7 @@ spec:
     about a minute.
 
   upgradeDescription: |
+    v1.3.4: store tidy only (new title and category); the app itself is unchanged.
     v1.3.3: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
     engine's page already worked in a phone's browser).
     v1.3.2: the model download (87.6 GB) continues where it stopped. Until now a download cut by the network, or by

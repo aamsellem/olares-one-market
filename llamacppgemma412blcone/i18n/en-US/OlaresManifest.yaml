@@ -1,5 +1,5 @@
 metadata:
-  title: Gemma 4 12B Long Context One
+  title: Gemma 4 12B 262K
   description: "Gemma 4 12B QAT + KVarN4 long-context — 262K full native + vision, 87.8 t/s on Olares One"
 
 spec:

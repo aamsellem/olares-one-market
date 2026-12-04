@@ -7,12 +7,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppcodernextq4one.png
   description: "Qwen3-Coder-Next REAP 40B-A3B Q4 — 142 t/s @ 128K, higher code quality than Q3 sibling on Olares One"
   appid: llamacppcodernextq4one
-  title: Qwen3 Coder Next 40B Q4 One
+  title: Qwen3 Coder Next 40B Q4
   version: '1.0.0'
   categories:
-    - LLM Chat
-    - AI Agents
-    - Coding
+    - Archive
   bento:
     family: qwen
     size_label: "40B-A3B"
@@ -41,6 +39,7 @@ entrances:
 spec:
   versionName: '1.0.0'
   upgradeDescription: |
+    v1.1.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.0: initial release. **Qwen3-Coder-Next REAP 40B-A3B IQ4_XS** sibling
     of `llamacppcodernext40bone` (Q3_K_M Long Context). Higher quant = better
     code quality (~+5-10% on function signature accuracy), at the cost of a

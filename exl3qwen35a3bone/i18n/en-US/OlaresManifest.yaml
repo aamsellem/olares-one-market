@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen3.5 35B EXL3 One
+  title: Qwen3.5 35B-A3B EXL3
   description: "Qwen3.5 35B-A3B EXL3 4bpw via TabbyAPI + ExLlamaV3 — optimized for Olares One"
 
 spec:

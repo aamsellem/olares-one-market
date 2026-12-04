@@ -1,8 +1,9 @@
 metadata:
-  title: Anaelith Inkling Unbound One
+  title: Anaelith Inkling 2 Unbound
   description: "Inkling 2 Mini Unbound (nokeepai, uncensored Inkling 2 Mini) on Olares One with anaelith, our fork of the Basalt engine — 524K-token context, tool calling, vision, listed in Olares Router. Adults only"
 spec:
   upgradeDescription: |
+    v1.0.4: store tidy only (new title and category); the app itself is unchanged.
     v1.0.3: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (Model Console and the
     engine's page already worked in a phone's browser).
     v1.0.2: the model is Unbound v3 (nokeepai, 2026-11-27): v2.1 with the Prime add-on, which makes it think about

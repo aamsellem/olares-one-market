@@ -11,10 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/vllmvoxtraltts4bone.png
   description: "Voxtral 4B TTS via vLLM-Omni — text-to-speech with 20 voices, optimized for Olares One"
   appid: vllmvoxtraltts4bone
-  title: Voxtral 4B TTS One
-  version: '1.1.1'
+  title: Voxtral TTS 4B
+  version: '1.1.2'
   categories:
-    - TTS
+    - Voice & Audio
 entrances:
   - name: vllmvoxtraltts4bone
     port: 8000
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.1'
+  versionName: '1.1.2'
   upgradeDescription: |
+    v1.1.2: store tidy only (new title and category); the app itself is unchanged.
     v1.1.1: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.1**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
   fullDescription: |

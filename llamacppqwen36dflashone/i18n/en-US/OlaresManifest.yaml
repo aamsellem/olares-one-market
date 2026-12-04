@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen36 27B DFlash One
+  title: Qwen3.6 27B DFlash
   description: "Qwen3.6 27B + DFlash speculative + TurboQuant turbo3 KV — 76 t/s @ 96K via buun-llama-cpp fork"
 
 spec:

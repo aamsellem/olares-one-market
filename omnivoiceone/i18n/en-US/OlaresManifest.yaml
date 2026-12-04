@@ -1,6 +1,6 @@
 metadata:
   description: "OmniVoice TTS (646 languages, voice cloning, voice design, 0.6B) — optimized for Olares One"
-  title: OmniVoice TTS One
+  title: OmniVoice TTS
 spec:
   fullDescription: |
     OmniVoice TTS by k2-fsa — 646 languages, voice cloning, voice design, only 2-4GB VRAM.

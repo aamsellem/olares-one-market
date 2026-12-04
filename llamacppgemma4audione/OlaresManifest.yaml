@@ -11,10 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppgemma4audione.png
   description: "Gemma 4 E4B + audio + bundled MTP drafter (Unsloth) — 288.4 t/s on Olares One (6.1x vs baseline 47 t/s)"
   appid: llamacppgemma4audione
-  title: Gemma 4 Audio One
-  version: '1.2.1'
+  title: Gemma 4 E4B Audio
+  version: '1.2.2'
   categories:
-    - Audio
+    - Voice & Audio
 entrances:
   - name: llamacppgemma4audione
     port: 8080
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.2.1'
+  versionName: '1.2.2'
   upgradeDescription: |
+    v1.2.2: store tidy only (new title and category); the app itself is unchanged.
     v1.2.1: **The model download continues where it stopped.** Until now a download cut by the network or by a restart of the app began again from zero. The download now retries by itself up to 20 times, continues the partial file each time and after a restart, and drops a connection that sends nothing for 60 seconds. Nothing changes once the model is on disk.
 
     v1.2.0: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.2.0**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.

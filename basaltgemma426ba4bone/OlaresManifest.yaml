@@ -11,11 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltgemma426ba4bone.png
   description: "Gemma 4 26B A4B (Google) on Olares One with anaelith, our fork of the Basalt engine — about 285-312 t/s, 262K-token context, tool calling, vision, listed in Olares Router"
   appid: basaltgemma426ba4bone
-  title: Anaelith Gemma 4 26B One
-  version: '1.0.2'
+  title: Anaelith Gemma 4 26B-A4B
+  version: '1.0.3'
   categories:
-    - LLM Chat
-    - AI Agents
+    - Chat & Agents
   tags:
     - llm
 sharedEntrances:
@@ -45,6 +44,7 @@ spec:
   onlyAdmin: true
   versionName: '0.6.0-anaelith.7'
   upgradeDescription: |
+    v1.0.3: store tidy only (new title and category); the app itself is unchanged.
     v1.0.2: anaelith 0.6.0-anaelith.7, on Basalt's main branch of 2026-12-01, with two of our fixes now merged
     upstream (drafts with an NVFP4 head, prompt chunks that fit a 24 GB card) and a shared system prompt kept in
     the prompt cache again. Measured on the One: conversation 259 t/s (1.0.1: 254), structured output 385 t/s (378),

@@ -14,10 +14,9 @@ metadata:
   description: "Local AI image and video studio: references with @mentions, storyboards, takes, REST API"
   appid: aerisstudio
   title: Aeris Studio
-  version: '0.4.48'
+  version: '0.4.49'
   categories:
-    - Creativity
-    - AI
+    - Creative
 entrances:
   - name: aerisstudio
     port: 8080
@@ -34,8 +33,9 @@ entrances:
     invisible: true
     authLevel: internal
 spec:
-  versionName: '0.4.48'
+  versionName: '0.4.49'
   upgradeDescription: |
+    v0.4.49: store tidy only (new title and category); the app itself is unchanged.
     0.4.48: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its interface already
     adapts to a phone: tab bar at the bottom, cards in two columns).
 

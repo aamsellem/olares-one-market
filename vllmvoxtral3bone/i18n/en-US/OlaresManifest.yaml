@@ -1,6 +1,6 @@
 metadata:
   description: "Voxtral Mini 3B ASR via vLLM — audio transcription and understanding, optimized for Olares One"
-  title: Voxtral Mini 3B ASR One
+  title: Voxtral Mini 3B ASR
 spec:
   fullDescription: |
     Mistral Voxtral Mini 3B (audio encoder + Ministral-3B LLM) served via vLLM — optimized for Olares One.

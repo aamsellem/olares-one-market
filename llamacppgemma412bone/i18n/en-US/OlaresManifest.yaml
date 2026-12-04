@@ -1,5 +1,5 @@
 metadata:
-  title: Gemma 4 12B One
+  title: Gemma 4 12B
   description: "Google's Gemma 4 12B IT — dense 12B + vision (mmproj) — released 2026-06-03 — via llama.cpp on Olares One"
 
 spec:

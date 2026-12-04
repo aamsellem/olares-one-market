@@ -1,9 +1,10 @@
 metadata:
-  title: Qwen4 35B A3B One
+  title: Anaelith Qwen4 35B-A3B
   description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 283 t/s, up to 355 on structured output, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.3: store tidy only (new title and category); the app itself is unchanged.
     v1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert
     size, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260
     on prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and

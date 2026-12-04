@@ -11,10 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/vllmgemma4dflashone.png
   description: "Gemma 4 26B-A4B + DFlash + AWQ via vLLM — Olares One (fastest Gemma 4 path)"
   appid: vllmgemma4dflashone
-  title: Gemma 4 26B DFlash One
-  version: '1.1.1'
+  title: Gemma 4 26B-A4B DFlash
+  version: '1.1.2'
   categories:
-    - LLM Chat
+    - Archive
 entrances:
   - name: vllmgemma4dflashone
     port: 8000
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.1'
+  versionName: '1.1.2'
   upgradeDescription: |
+    v1.1.2: store tidy only (new title and category); the app itself is unchanged.
     v1.1.1: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.1**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
     v1.0.7: **rollback v1.0.6 vLLM v0.23.0 bump** — engine init crash. Root cause: PR #43445 "Causal DFlash" landed in v0.23.0 and made `use_non_causal=True` unsupported on every attention backend (`TRITON_ATTN`, `FLASH_ATTN`, `FLASHINFER`, `FLEX_ATTENTION`, `TURBOQUANT` — all reject non-causal). Gemma 4's bidirectional prefix requires non-causal, so v0.23.0 boot fails with:

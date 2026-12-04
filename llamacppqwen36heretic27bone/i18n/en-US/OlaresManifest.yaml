@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen36 27B Long Context
+  title: Qwen3.6 27B Heretic
   description: "Qwen3.6 27B longest context — 77 t/s @ full 262K (havenoammo UD-Q3_K_XL + MTP)"
 
 spec:

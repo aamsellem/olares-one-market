@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 E2B (ultra-fast 2.3B) via llama.cpp — voice pipeline brain for Olares One"
-  title: Gemma 4 E2B Voice Brain One
+  title: Gemma 4 E2B Voice
 spec:
   fullDescription: |
     Google Gemma 4 E2B (5.1B params, 2.3B effective) — ultra-fast voice pipeline brain.

@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 E4B with native audio input (USM Conformer) via llama.cpp PR #21421"
-  title: Gemma 4 Audio One
+  title: Gemma 4 E4B Audio
 spec:
   fullDescription: |
     Gemma 4 E4B with native audio input via USM Conformer encoder (llama.cpp PR #21421).

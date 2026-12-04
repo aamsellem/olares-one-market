@@ -1,5 +1,5 @@
 metadata:
-  title: Strata Qwen38 Flash Next One
+  title: Qwen3.8 Flash-Next Strata
   description: "Qwen3.8-Flash-Next (~180B MoE) on Olares One with the Strata engine — 137 t/s, 128K context, tool calling"
 
 spec:

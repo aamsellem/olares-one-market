@@ -11,10 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/vllmvoxtral3bone.png
   description: "Voxtral Mini 3B ASR via vLLM — audio transcription and understanding, optimized for Olares One"
   appid: vllmvoxtral3bone
-  title: Voxtral Mini 3B ASR One
-  version: '1.1.1'
+  title: Voxtral Mini 3B ASR
+  version: '1.1.2'
   categories:
-    - Audio
+    - Voice & Audio
 entrances:
   - name: vllmvoxtral3bone
     port: 8000
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.1'
+  versionName: '1.1.2'
   upgradeDescription: |
+    v1.1.2: store tidy only (new title and category); the app itself is unchanged.
     v1.1.1: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.1**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
   fullDescription: |

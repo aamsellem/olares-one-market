@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 26B-A4B (MoE + Vision) via llama.cpp — optimized for Olares One"
-  title: Gemma 4 26B-A4B One
+  title: Gemma 4 26B-A4B Atomic
 spec:
   fullDescription: |
     Google Gemma 4 26B-A4B (MoE, 3.8B active, 128 experts) with native vision — served via llama.cpp, optimized for Olares One.

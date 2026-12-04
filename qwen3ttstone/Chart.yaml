@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '1.1.0'
+appVersion: '1.1.1'
 description: Qwen3-TTS 1.7B with voice cloning — optimized for Olares One
 name: qwen3ttstone
 type: application
-version: '1.1.0'
+version: '1.1.1'

@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen36 27B BeeLlama One
+  title: Qwen3.6 27B BeeLlama
   description: "Qwen3.6 27B fastest local — 107 t/s @ 96K via BeeLlama.cpp + DFlash drafter + TurboQuant turbo3 KV"
 
 spec:

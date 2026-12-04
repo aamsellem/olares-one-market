@@ -11,13 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppgemma412blcone.png
   description: "Gemma 4 12B QAT + KVarN4 long-context — 262K full native + vision, 87.8 t/s on Olares One"
   appid: llamacppgemma412blcone
-  title: Gemma 4 12B Long Context One
-  version: '1.1.0'
+  title: Gemma 4 12B 262K
+  version: '1.1.1'
   categories:
-    - LLM Chat
-    - AI Agents
-    - Vision
-    - Long Context
+    - Archive
 entrances:
   - name: llamacppgemma412blcone
     port: 8080
@@ -27,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.0'
+  versionName: '1.1.1'
   upgradeDescription: |
+    v1.1.1: store tidy only (new title and category); the app itself is unchanged.
     v1.1.0: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.0**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.
 
     v1.0.1: **fix missing `envs:` declaration for HF token**. `templates/deployment.yaml` referenced `HF_TOKEN=.Values.olaresEnv.OLARES_USER_HUGGINGFACE_TOKEN` but `OlaresManifest.yaml` never declared `OLARES_USER_HUGGINGFACE_TOKEN` in an `envs:` block — so Helm rendered `HF_TOKEN=""` and any gated-model download from HuggingFace failed with 401. Same class of bug as `nemotronlabselastic30bnvfp4one` v1.0.3 (Discord-reported crash loop). No functional change for public models; fixes gated-repo access. Declared `required: false` so install still works when the user hasn't configured a token in Olares Settings.

@@ -6,11 +6,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacpplfm3one.png
   description: "Liquid AI LFM3 1.7B for Olares Router: a small agent model at 260 t/s with 256K context."
   appid: llamacpplfm3one
-  title: LFM3 1-7B One
-  version: '1.0.1'
+  title: LFM3 1.7B
+  version: '1.0.2'
   categories:
-    - LLM Chat
-    - AI Agents
+    - Light Models
 sharedEntrances:
   - name: llamacpplfm3one
     host: sharedentrances-api
@@ -36,6 +35,7 @@ spec:
   onlyAdmin: true
   versionName: 'LiquidAI/LFM3-1.7B-GGUF:Q8_0'
   upgradeDescription: |
+    v1.0.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.1: the Q8_0 file and a fixed tool-call parser. The NVFP4 file damaged tool markup quoted inside arguments (it wrote `40</` for `40</parameter>`), and llama.cpp's parser cut such values at the quoted closing tag. This version serves Q8_0 and our llama.cpp b12352 build with that parser fixed (docker.io/aamsellem/llama.cpp:server-cuda13-b12352-xmlquote, one library changed). Speed: 260 t/s instead of 315.
     v1.0.0: first release. LiquidAI/LFM3-1.7B-GGUF NVFP4 on llama.cpp b12352 behind Model Console, so Olares Router lists it. Measured on the Olares One: 315 t/s generation with two request slots (337 t/s with one), 40,000 t/s prompt reading, 195 t/s with 128K tokens already in context.
   fullDescription: |

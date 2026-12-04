@@ -11,11 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltinkling2one.png
   description: "Inkling 2 Mini (Thinking Machines) on Olares One with anaelith, our fork of the Basalt engine — about 205 t/s, 524K-token context, tool calling, vision, listed in Olares Router"
   appid: basaltinkling2one
-  title: Anaelith Inkling 2 Mini One
-  version: '1.0.10'
+  title: Anaelith Inkling 2 Mini
+  version: '1.0.11'
   categories:
-    - LLM Chat
-    - AI Agents
+    - Chat & Agents
   tags:
     - llm
 sharedEntrances:
@@ -45,6 +44,7 @@ spec:
   onlyAdmin: true
   versionName: '0.6.0-anaelith.7'
   upgradeDescription: |
+    v1.0.11: store tidy only (new title and category); the app itself is unchanged.
     v1.0.10: anaelith 0.6.0-anaelith.7, on Basalt's main branch of 2026-12-01: a tool call written inside the
     thinking is now read as a call, a long prompt yields to a short request, faster expert windows for one
     conversation. Same speed on the One with the MX8 pack: conversation 200 t/s, structured output 390 t/s,

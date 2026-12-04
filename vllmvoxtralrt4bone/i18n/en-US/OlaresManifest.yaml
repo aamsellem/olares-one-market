@@ -1,6 +1,6 @@
 metadata:
   description: "Voxtral Realtime 4B streaming ASR via vLLM — real-time speech transcription, optimized for Olares One"
-  title: Voxtral Realtime 4B One
+  title: Voxtral Realtime 4B
 spec:
   fullDescription: |
     Mistral Voxtral Mini 4B Realtime (streaming ASR) served via vLLM — optimized for Olares One.

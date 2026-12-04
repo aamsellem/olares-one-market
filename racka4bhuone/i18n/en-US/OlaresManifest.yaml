@@ -1,5 +1,5 @@
 metadata:
-  title: Racka 4B Hungarian One
+  title: Racka 4B Hungarian
   description: "Racka 4B — first serious Hungarian LLM by ELTE NLP (Qwen3-4B base, 160B tokens, 44% Hungarian) via llama.cpp on Olares One"
 
 spec:

@@ -1,6 +1,6 @@
 metadata:
   description: "NVIDIA Nemotron-Labs Elastic 30B-A3B NVFP4 — 166 t/s, fastest LLM on Olares One"
-  title: Nemotron-Labs 30B NVFP4 One
+  title: Nemotron Elastic 30B NVFP4
 spec:
   fullDescription: |
     NVIDIA Nemotron-Labs Elastic 30B-A3B with native NVFP4 quantization — served via vLLM on Olares One (RTX 5090M sm_120 Blackwell consumer mobile, 24 GB).

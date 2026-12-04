@@ -7,11 +7,9 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppcodernext40bone.png
   description: "Qwen3-Coder-Next REAP 40B-A3B — 142 t/s @ FULL 262K context coding agent on Olares One"
   appid: llamacppcodernext40bone
-  title: Qwen3 Coder Next 40B One
+  title: Qwen3 Coder Next 40B
   version: '1.0.0'
   categories:
-    - LLM Chat
-    - AI Agents
     - Coding
   bento:
     family: qwen
@@ -40,6 +38,7 @@ entrances:
 spec:
   versionName: '1.0.0'
   upgradeDescription: |
+    v1.2.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.0: initial release. **Qwen3-Coder-Next REAP 40B-A3B** — Alibaba's
     coder-specialized 80B MoE distilled by lovedheart via REAP (Router-weighted
     Expert Activation Pruning) to 40B total / 3B active. 256 experts kept out of

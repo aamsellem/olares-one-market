@@ -11,11 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen3827bone.png
   description: "Qwen3.8-27B on Olares One with anaelith, our fork of the Basalt engine — 115 t/s on a dense 27B, 262K-token context at full speed, tool calling, vision, listed in Olares Router"
   appid: basaltqwen3827bone
-  title: Anaelith Qwen38 27B One
-  version: '1.0.4'
+  title: Anaelith Qwen3.8 27B
+  version: '1.0.5'
   categories:
-    - LLM Chat
-    - AI Agents
+    - Chat & Agents
   tags:
     - llm
 sharedEntrances:
@@ -45,6 +44,7 @@ spec:
   onlyAdmin: true
   versionName: '0.6.0-anaelith.8'
   upgradeDescription: |
+    v1.0.5: store tidy only (new title and category); the app itself is unchanged.
     v1.0.4: the first 98,304 tokens of a conversation are read exactly again, as in 1.0.1; only the part past them is
     read sparsely. On long books, reading only the selected blocks sometimes made the model repeat, word for word, a
     passage of the book (1 continuation in 6 from a 100K or 200K-token book; never when the whole cache is read).

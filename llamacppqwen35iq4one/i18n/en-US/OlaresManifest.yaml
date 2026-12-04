@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen3.5 35B IQ4 128K One
+  title: Qwen3.5 35B-A3B IQ4
   description: "Qwen3.5 35B-A3B IQ4_XS via llama.cpp — long context, optimized for Olares One"
 
 spec:

@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 26B-A4B vision + MTP via vLLM v0.21 — 250 t/s @ 64K + vision + tool calling on Olares One"
-  title: Gemma 4 26B Vision MTP One
+  title: Gemma 4 26B-A4B vLLM
 spec:
   fullDescription: |
     Google Gemma 4 26B-A4B (MoE, 3.8B active, native multimodal Gemma4ForConditionalGeneration) with **MTP speculative decoding** — served via vLLM v0.21, optimized for Olares One.

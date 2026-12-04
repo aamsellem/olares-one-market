@@ -12,10 +12,9 @@ metadata:
   description: "DeepSeek's open-source coding agent in your browser, running on your local models through Olares Router"
   appid: deepseekharnessone
   title: DeepSeek Harness
-  version: '1.0.13'
+  version: '1.0.14'
   categories:
     - Coding
-    - AI Agents
   tags:
     - agent
     - coding
@@ -37,6 +36,7 @@ entrances:
 spec:
   versionName: '0.2.2-rc.5'
   upgradeDescription: |
+    v1.0.14: store tidy only (new title and category); the app itself is unchanged.
     v1.0.13: the browser tools work. The agent never got them: the entry that adds Playwright's browser to its
     profile was written as a change to an existing entry, which the harness skipped. Chromium also crashed when the
     agent started it from a command in its sandbox, until a folder it needs existed: the app now creates it.

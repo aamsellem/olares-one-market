@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen36 35B-A3B MTP Vision One
+  title: Qwen3.6 35B-A3B MTP
   description: "Qwen3.6 35B-A3B MTP + Vision — 243 t/s @ FULL 262K context with vision + tool calling on Olares One"
 
 spec:

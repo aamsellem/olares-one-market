@@ -11,10 +11,10 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/llamacppqwen35a3bone.png
   description: "Qwen3.5 35B-A3B via llama.cpp — optimized for Olares One"
   appid: llamacppqwen35a3bone
-  title: Qwen3.5 35B-A3B (Olares One)
-  version: '1.1.2'
+  title: Qwen3.5 35B-A3B llama.cpp
+  version: '1.1.3'
   categories:
-    - LLM Chat
+    - Archive
 entrances:
   - name: llamacppqwen35a3bone
     port: 8080
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.1.2'
+  versionName: '1.1.3'
   upgradeDescription: |
+    v1.1.3: store tidy only (new title and category); the app itself is unchanged.
     v1.1.2: **The model download continues where it stopped.** Until now a download cut by the network or by a restart of the app began again from zero. Worse, the unfinished file was then kept as if it were the whole model, and the app could not start. The download now retries by itself up to 20 times, continues the partial file each time and after a restart, and drops a connection that sends nothing for 60 seconds. If the app never started after a cut download, its model file is incomplete: remove the app together with its data, then install it again. Nothing changes once the model is on disk.
 
     v1.1.1: **Olares 1.12.6+ compatibility: manifest migrated to apiVersion v3.** Olares 1.12.6 deprecated apiVersion v2 apps: installed v2 versions keep running but can no longer be upgraded ("This app version has been deprecated and cannot be upgraded") or installed. If you run a previous version, **uninstall it and install 1.1.1**; model files in the shared model folder are kept. No change to the inference stack. Requires Olares >= 1.12.6.

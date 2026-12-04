@@ -1,5 +1,5 @@
 metadata:
-  title: Gemma 4 26B-A4B One
+  title: Gemma 4 26B-A4B llama.cpp
   description: "Google's Gemma 4 26B-A4B QAT MoE + vision + bundled MTP drafter — 286.6 t/s @ 91% accept on Olares One"
 
 spec:

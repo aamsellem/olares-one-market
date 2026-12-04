@@ -1,6 +1,6 @@
 metadata:
   description: "Liquid AI LFM3 Omni 2B: hears, sees, reads and talks back. Voice chat, transcription, speech, image and video, 305 t/s on Olares One."
-  title: LFM3 Omni One
+  title: LFM3 Omni 2B
 spec:
   fullDescription: |
     **LFM3 Omni 2B** is Liquid AI's small omni model: it understands text, images, video and speech, and answers in text or out loud. It runs entirely on the Olares One.
@@ -13,4 +13,5 @@ spec:
 
     **License**: LFM Open License v1.0, free under 10 million USD of annual revenue.
   upgradeDescription: |
+    v1.0.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.0: first release. LFM3-Omni-2B Q8_0 with its F16 projector on llama.cpp b12352: 305 t/s, image in 1.2 s, transcription in 0.1 s, speech in 0.45 s.

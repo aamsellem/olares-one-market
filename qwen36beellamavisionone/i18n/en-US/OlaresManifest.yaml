@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen36 27B BeeLlama Vision One
+  title: Qwen3.6 27B BeeLlama Vision
   description: "Qwen3.6 27B vision-capable via BeeLlama.cpp + mmproj — 106 t/s @ 200K with image input on Olares One"
 
 spec:

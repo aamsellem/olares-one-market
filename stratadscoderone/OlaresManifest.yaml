@@ -10,10 +10,9 @@ metadata:
   icon: https://orales-one-market.aamsellem.workers.dev/icons/stratadscoderone.png
   description: "DeepSeek-V4.1-Flash ISTA-DAS Coder on Olares One with the Strata engine — 31 t/s, 128K context"
   appid: stratadscoderone
-  title: Strata DeepSeek V41 Coder One
-  version: '1.0.1'
+  title: DeepSeek V4.1 Coder
+  version: '1.0.2'
   categories:
-    - LLM Chat
     - Coding
 entrances:
   - name: stratadscoderone
@@ -24,8 +23,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '1.0.0'
+  versionName: '1.0.2'
   upgradeDescription: |
+    v1.0.2: store tidy only (new title and category); the app itself is unchanged.
     v1.0.1: for long answers that ended in "network error" after a few minutes. Two checks could restart a busy
     engine in the middle of a generation, losing the answer and the conversation: the health probe (now a plain
     port check) and the container's own watchdog (now 5 minutes without an answer, not 30 seconds). The engine also takes 18 CPU threads

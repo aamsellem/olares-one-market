@@ -1,5 +1,5 @@
 metadata:
-  title: Nemotron Diffusion 14B One
+  title: Nemotron Diffusion 14B
   description: "NVIDIA Nemotron-Labs-Diffusion 14B — tri-mode (AR + parallel diffusion + self-spec) — first public diffusion LLM on consumer Blackwell"
 
 spec:

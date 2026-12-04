@@ -1,5 +1,5 @@
 metadata:
-  title: Qwen3 Coder 30B-A3B One
+  title: Qwen3 Coder 30B-A3B
   description: "Qwen3 Coder 30B-A3B via llama.cpp — coding agent optimized for Olares One"
 
 spec:

@@ -1,6 +1,6 @@
 metadata:
   description: "Gemma 4 E4B (Vision + Audio) via vLLM — optimized for Olares One"
-  title: Gemma 4 E4B Voice One
+  title: Gemma 4 E4B vLLM
 spec:
   fullDescription: |
     Google Gemma 4 E4B (8B params, 4.5B effective) with native audio + vision input + MTP speculative decoding — served via vLLM, optimized for Olares One.

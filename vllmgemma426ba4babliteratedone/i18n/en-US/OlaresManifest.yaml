@@ -1,5 +1,5 @@
 metadata:
-  title: Gemma 4 26B Abliterated One
+  title: Gemma 4 26B Abliterated
   description: "Gemma 4 26B-A4B abliterated + MTP via vLLM v0.21 — 240+ t/s @ 128K, no guardrails, vision + tool calling on Olares One"
 spec:
   fullDescription: |
