@@ -63,20 +63,28 @@ data:
 
 
     def server_args(raw: str) -> list[str]:
-        """ENGINE_ARGS as `basalt serve` takes them. Model Console reads the context window from --context and the
-        requests served at once from --parallel; the server calls the first one --max-context."""
-        out, slots = [], 1
+        """ENGINE_ARGS as `basalt serve` takes them: --context is the server's --max-context. The engine makes its
+        request slots from the KV pool and --max-running caps them; --parallel, gone from the engine, is read as
+        --max-running (1 is the default single stream and is dropped)."""
+        out = []
         args = shlex.split(raw)
+        skip = False
         for i, arg in enumerate(args):
+            if skip:
+                skip = False
+                continue
             flag, eq, value = arg.partition("=")
             if flag in MANAGED:
                 sys.exit(f"[basalt] {flag}: set by the app, not by ENGINE_ARGS")
+            if flag == "--slot-full-context":
+                continue                           # every slot of the pool reaches the whole --max-context
             if flag == "--parallel":
                 given = value if eq else args[i + 1] if i + 1 < len(args) else ""
-                slots = int(given) if given.isdigit() else slots
+                skip = not eq
+                if given.isdigit() and int(given) > 1 and "--max-running" not in args:
+                    out += ["--max-running", given]
+                continue
             out.append("--max-context" + eq + value if flag == "--context" else arg)
-        if slots > 1 and "--slot-full-context" not in out:
-            out.append("--slot-full-context")      # every request keeps the window the card announces
         if not any(a.partition("=")[0] == "--crash-resume" for a in out):
             # an engine that dies mid-answer is restarted and the answer goes on after what was written, instead of
             # ending the client's request with an error
@@ -87,9 +95,10 @@ data:
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
-    NEW_DEFAULT = "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
+    NEW_DEFAULT = "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
     MIGRATED_DEFAULTS = {
-        "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic": NEW_DEFAULT,   # 1.0.0
+        "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic": NEW_DEFAULT,              # 1.0.0
+        "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram": NEW_DEFAULT,  # 1.0.1
     }
 
 

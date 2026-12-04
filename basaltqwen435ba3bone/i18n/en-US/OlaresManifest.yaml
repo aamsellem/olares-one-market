@@ -1,9 +1,13 @@
 metadata:
   title: Qwen4 35B A3B One
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 280 t/s, up to 351 on structured output, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 283 t/s, up to 355 on structured output, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert
+    size, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260
+    on prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and
+    1.0.1 default engine arguments move to the new default; arguments you changed are kept.
     v1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares
     One) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on
     conversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the
@@ -31,9 +35,10 @@ spec:
     Console; saving restarts the engine.
 
     Measured on the Olares One (2026-12-04, int8 KV cache, drafting on):
-    - decode: 280 t/s on conversation, 345-351 t/s on structured output, 245-255 t/s on prose (basalt-bench, two
-      runs); Basalt with the n-gram table on the disk: 266-271, 334-342, 230-245
-    - tried and not kept: the DFlash 2 drafter (216 / 215 / 162 t/s), drafting depths 4, 6 and 12 (8 stays best)
+    - decode: 283 t/s on conversation, 352-355 t/s on structured output, 259-260 t/s on prose (basalt-bench, two
+      runs); Basalt with the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)
+    - tried and not kept: the DFlash 2 drafter (555 t/s on structured output, but 268 on conversation and 214 on
+      prose), drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
     - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
     - 1M-token context on the card: 23.2 GB of GPU memory at most
     - a 200K-token prompt read in 26 s then 158 t/s; a 700K-token prompt read in 135 s then 113 t/s; three codes

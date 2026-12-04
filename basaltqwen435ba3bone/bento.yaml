@@ -4,8 +4,8 @@ family: qwen
 size_label: "35B-A3B"
 badge: anaelith
 hero:
-  value: "280 t/s"
-  label: "Qwen 4 MoE chat, 351 on structured output"
+  value: "283 t/s"
+  label: "Qwen 4 MoE chat, 355 on structured output"
 specs:
   - { label: "context", value: "1M", sub: "113 t/s at 700K" }
   - { label: "prompt", value: "8K t/s", sub: "262K read in 37 s" }
