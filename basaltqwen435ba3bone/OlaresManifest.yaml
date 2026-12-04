@@ -12,7 +12,7 @@ metadata:
   description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.7'
+  version: '1.0.8'
   categories:
     - Chat & Agents
   tags:
@@ -42,8 +42,15 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.6.2-anaelith.12'
+  versionName: '0.6.2-anaelith.13'
   upgradeDescription: |
+    v1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one
+    reuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send
+    the same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of
+    1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while
+    short answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for
+    tool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you
+    changed are kept (you can remove --expert-cache 10200).
     v1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts
     out of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept
     in RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a
@@ -102,8 +109,10 @@ spec:
     - tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
     - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
     - 1M-token context on the card: 23.2 GB of GPU memory at most
-    - a 200K-token prompt read in 26 s then 207 t/s; a 700K-token prompt read in 149 s then 142 t/s; three codes
+    - a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s; three codes
       hidden at 10, 50 and 90 % of the text found both times
+    - a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the
+      first time)
     - tool calling: two parallel calls and the round trip with their results; images described in about half a second
 
     Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page
@@ -198,8 +207,8 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --expert-cache 10200"
-    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. --expert-cache 10200 keeps 40 rarely used experts in RAM so that long conversations stay fast (remove it for 2-3 % more speed on short ones). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+    default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
     type: string

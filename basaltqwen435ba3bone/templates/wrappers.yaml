@@ -96,11 +96,11 @@ data:
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
-    NEW_DEFAULT = "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --expert-cache 10200"
+    NEW_DEFAULT = "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
     MIGRATED_DEFAULTS = {
         "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic": NEW_DEFAULT,              # 1.0.0
         "--context 1048576 --parallel 1 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram": NEW_DEFAULT,  # 1.0.1
-        "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram": NEW_DEFAULT,               # 1.0.2 to 1.0.6
+        "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --expert-cache 10200": NEW_DEFAULT,  # 1.0.7
     }
 
 
