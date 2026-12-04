@@ -12,6 +12,7 @@ ARG BASALT_ARCHIVE=basalt-v0.6.0-anaelith.8-linux-x64.tar.gz
 ARG BASALT_SHA256=d4b45abf0561bf74c180400364671cc2961ad67a838def4678612c36634f9917
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 LANG=C.UTF-8
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates curl \
+    libavformat60 libavcodec60 libavutil58 libswscale7 libswresample4 \
     && rm -rf /var/lib/apt/lists/*
 RUN --mount=type=bind,source=${BASALT_ARCHIVE},target=/tmp/basalt.tar.gz \
     echo "${BASALT_SHA256}  /tmp/basalt.tar.gz" | sha256sum -c - \
