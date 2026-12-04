@@ -9,10 +9,10 @@ workloadReplicas:
 metadata:
   name: basaltqwen435ba3bone
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen435ba3bone.png
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 470 t/s on code and 496 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.5'
+  version: '1.0.6'
   categories:
     - Chat & Agents
   tags:
@@ -42,8 +42,13 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.6.2-anaelith.11'
+  versionName: '0.6.2-anaelith.12'
   upgradeDescription: |
+    v1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its
+    candidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing
+    code (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level
+    with the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5
+    (42.3 GiB) is removed from the shared Hugging Face folder at the next start.
     v1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of
     aurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on
     JSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add
@@ -75,7 +80,7 @@ spec:
     (`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter
     (RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one
     of them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head
-    instead, which is faster on conversation in languages other than English.
+    instead.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
     status and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on
@@ -83,9 +88,9 @@ spec:
     Console; saving restarts the engine.
 
     Measured on the Olares One (2026-12-04, int8 KV cache, drafting on):
-    - decode, 1,500-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 470 /
-      372 t/s, a JSON array 496 / 357, an English explanation 335 / 302, a pytest file 330-342 / 305-320, a trip plan
-      in French 214 / 251
+    - decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /
+      353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French
+      249 / 251
     - basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with
       the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)
     - tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
@@ -188,7 +193,7 @@ envs:
     editable: true
     applyOnChange: true
     default: "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
-    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2 (faster on chat in French), --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
     type: string

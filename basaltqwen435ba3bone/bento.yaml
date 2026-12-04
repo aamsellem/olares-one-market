@@ -4,8 +4,8 @@ family: qwen
 size_label: "35B-A3B"
 badge: anaelith
 hero:
-  value: "470 t/s"
-  label: "Code with DFlash 2 drafting, 496 on JSON"
+  value: "518 t/s"
+  label: "Code with DFlash 2 drafting, 542 on JSON"
 specs:
   - { label: "context", value: "1M", sub: "113 t/s at 700K" }
   - { label: "prompt", value: "8K t/s", sub: "262K read in 37 s" }

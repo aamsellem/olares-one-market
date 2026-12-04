@@ -41,9 +41,54 @@ spec:
           volumeMounts:
             - mountPath: /data
               name: data
+        # An upgrade to another revision of the pack downloads it whole; the earlier revision (about 45 GB) would stay in
+        # the shared Hugging Face cache. Once the revision MODEL_SOURCE pins is complete, this removes the repository's
+        # other snapshots and the blobs no snapshot points to any more. Only this pack's repository is touched.
+        - name: prune-old-pack
+          image: "docker.io/beclab/aboveos-busybox:1.37.0"
+          command:
+            - sh
+            - -c
+            - |
+              set -u
+              set -- $MODEL_SOURCE
+              repo=${1#hf://}; shift
+              rev=""; inc=""
+              while [ $# -gt 1 ]; do
+                case "$1" in --revision) rev=$2 ;; --include) inc=$2 ;; esac
+                shift
+              done
+              case "$repo" in */*) ;; *) exit 0 ;; esac
+              dir="/cache/hf/hub/models--$(echo "$repo" | sed 's#/#--#')"
+              [ -n "$rev" ] && [ -n "$inc" ] && [ -e "$dir/snapshots/$rev/$inc" ] || { echo "[prune] nothing to do"; exit 0; }
+              for s in "$dir"/snapshots/*; do
+                [ "$(basename "$s")" = "$rev" ] && continue
+                rm -rf "$s" && echo "[prune] removed revision $(basename "$s" | cut -c1-8)"
+              done
+              keep=$(for l in "$dir/snapshots/$rev"/*; do readlink "$l" | sed 's#.*/##'; done)
+              for b in "$dir"/blobs/*; do
+                [ -f "$b" ] || continue
+                n=$(basename "$b")
+                case "$n" in *.incomplete) continue ;; esac
+                echo "$keep" | grep -qx "$n" && continue
+                kb=$(du -k "$b" | cut -f1)
+                rm -f "$b" && echo "[prune] removed blob $(echo "$n" | cut -c1-12) ($((kb / 1048576)) GiB)"
+              done
+              exit 0
+          env:
+            - name: MODEL_SOURCE
+              value: {{ $oe.MODEL_SOURCE | default "" | quote }}
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+          volumeMounts:
+            - mountPath: /cache/hf/hub
+              name: hf-cache
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.11-cuda13"
+          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.12-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:

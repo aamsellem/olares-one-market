@@ -44,10 +44,10 @@ function isoNanos(d: Date = new Date()): string {
 // The Discover page (the sidebar's "All" entry): banners, our picks, then the newest apps — the official source's layout.
 const BASE_URL = 'https://orales-one-market.aamsellem.workers.dev';
 const DISCOVER_BANNERS = [
-  { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', art: 'qwen4', title: 'Qwen4 at 470 t/s',
+  { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', art: 'qwen4', title: 'Qwen4 at 518 t/s',
     des: 'Qwen4-35B-A3B on anaelith: DFlash 2 drafting, a 1M-token context on the 24 GB GPU, images and video',
     body: 'The newest Qwen model runs whole on the Olares One: every expert on the GPU, a 1M-token window, tools, images and video. '
-      + 'It writes code at about 470 tokens a second and JSON at about 500, and Olares Router hands it to every app on your Olares.' },
+      + 'It writes code at about 520 tokens a second and JSON at about 540, and Olares Router hands it to every app on your Olares.' },
   { id: 'topic_dsh', group: 'GET STARTED', app: 'deepseekharnessone', art: 'dsh', title: 'Your Own Coding Agent',
     des: 'DeepSeek Harness in your browser, on your local models through Olares Router',
     body: 'DeepSeek\'s open-source coding agent works in your browser on the models of your Olares: it reads and writes your '
@@ -58,7 +58,7 @@ const DISCOVER_BANNERS = [
       + 'and upscaling, all on your own GPU.' },
 ];
 // Raise when the banners or picks change: the v2 probe's taxonomy time follows it.
-const DISCOVER_STAMP = Date.parse('2026-12-04T18:30:00Z');
+const DISCOVER_STAMP = Date.parse('2026-12-04T19:30:00Z');
 const DISCOVER_PICKS = ['basaltqwen435ba3bone', 'basaltqwen38one', 'basaltqwen3827bone', 'basaltinkling2one',
   'deepseekharnessone', 'lfm3omnione'];
 
