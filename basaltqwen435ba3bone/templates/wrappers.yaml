@@ -43,6 +43,7 @@ data:
     import os
     import shlex
     import sys
+    import time
     from pathlib import Path
 
     ROOT = Path(os.environ.get("BASALT_ROOT", "/opt/basalt"))
@@ -111,8 +112,35 @@ data:
         return raw
 
 
+    def wanted() -> tuple[str, str]:
+        """The file MODEL_SOURCE asks for (its --include) and the revision it pins (--revision), '' for either it names none."""
+        args = shlex.split(os.environ.get("MODEL_SOURCE", ""))
+        def opt(flag: str) -> str:
+            return args[args.index(flag) + 1] if flag in args[:-1] else ""
+        return Path(opt("--include")).name, opt("--revision")
+
+
+    def current_pack() -> Path:
+        """The pack Model Console handed over. After an upgrade to another file or another revision of it, the run directory
+        still names the previous one until Model Console has the new one: wait for the file and revision MODEL_SOURCE asks
+        for (the snapshot directory of the Hugging Face cache is named after the revision)."""
+        (want, rev), waited = wanted(), 0
+        while True:
+            try:
+                pack = Path((RUN_DIR / "model_path").read_text().strip())
+            except OSError:
+                pack = Path(os.environ["MODEL_PATH"])
+            if (not want or pack.name == want) and (not rev or pack.parent.name == rev) and pack.is_file():
+                return pack
+            if waited % 60 == 0:
+                print(f"[basalt] waiting for {want or 'the pack'} at revision {rev[:8] or 'any'} "
+                      f"(Model Console hands over {pack.parent.name[:8]}/{pack.name})", flush=True)
+            time.sleep(5)
+            waited += 5
+
+
     def main() -> None:
-        pack = Path(os.environ["MODEL_PATH"])
+        pack = current_pack()
         if not pack.is_file():
             sys.exit(f"[basalt] {pack}: not a file; MODEL_SOURCE has to name one .basalt pack")
         command = [str(ROOT / "bin/basalt"), "serve", str(pack), "--host", "0.0.0.0",

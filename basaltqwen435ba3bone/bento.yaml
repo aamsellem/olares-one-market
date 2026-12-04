@@ -4,8 +4,8 @@ family: qwen
 size_label: "35B-A3B"
 badge: anaelith
 hero:
-  value: "283 t/s"
-  label: "Qwen 4 MoE chat, 355 on structured output"
+  value: "470 t/s"
+  label: "Code with DFlash 2 drafting, 496 on JSON"
 specs:
   - { label: "context", value: "1M", sub: "113 t/s at 700K" }
   - { label: "prompt", value: "8K t/s", sub: "262K read in 37 s" }
@@ -13,5 +13,5 @@ capabilities:
   tool_calling: true
   vision:       true
   audio:        false
-  mtp:          { enabled: true }
-stack: "anaelith 0.6.2 (Basalt fork) · Qwen4-35B-A3B NVFP4 · Olares Router"
+  mtp:          { enabled: true, title: "DFlash 2", label: "block drafter" }
+stack: "anaelith 0.6.2 (Basalt fork) · Qwen4-35B-A3B NVFP4 + DFlash 2 · Olares Router"

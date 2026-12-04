@@ -62,6 +62,8 @@ spec:
               value: /data/home
             - name: MODEL_NAME
               value: {{ $oe.MODEL_NAME | default "" | quote }}
+            - name: MODEL_SOURCE
+              value: {{ $oe.MODEL_SOURCE | default "" | quote }}
             - name: ENGINE_ARGS
               value: {{ $oe.ENGINE_ARGS | default "" | quote }}
             - name: CUDA_DEVICE_MEMORY_LIMIT_0

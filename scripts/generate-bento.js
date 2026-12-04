@@ -131,7 +131,7 @@ function buildBento(b, name) {
   const vramSpec = (b.specs || []).find((s) => /vram|memory/i.test(s.label)) || null
   const cap = b.capabilities || {}
   const mtp = cap.mtp && (cap.mtp.enabled !== false)
-    ? { on: true, label: cap.mtp.accept ? `${cap.mtp.accept}% accept` : 'enabled' }
+    ? { on: true, label: cap.mtp.label || (cap.mtp.accept ? `${cap.mtp.accept}% accept` : 'enabled'), title: cap.mtp.title }
     : { on: false, label: null }
   const stackLine = b.stack || ''
   const title = b.title || name
@@ -425,7 +425,7 @@ function buildBento(b, name) {
             style: { display: 'flex', gap: GAP, flex: 1 },
             children: [
               capCell('Tool calling', !!cap.tool_calling, cap.tool_calling ? 'BFCL-class agent' : null, 'tool'),
-              capCell('MTP draft', mtp.on, mtp.label, 'bolt'),
+              capCell(mtp.title || 'MTP draft', mtp.on, mtp.label, 'bolt'),
               capCell('Vision', !!cap.vision, cap.vision ? 'image input' : null, 'eye'),
               capCell('Audio', !!cap.audio, cap.audio ? 'audio input' : null, 'audio'),
             ],

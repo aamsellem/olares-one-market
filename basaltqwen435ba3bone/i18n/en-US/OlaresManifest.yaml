@@ -1,9 +1,14 @@
 metadata:
   title: Anaelith Qwen4 35B-A3B
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 283 t/s, up to 355 on structured output, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 470 t/s on code and 496 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of
+    aurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on
+    JSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add
+    `--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder
+    (models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.
     v1.0.3: store tidy only (new title and category); the app itself is unchanged.
     v1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert
     size, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260
@@ -23,12 +28,14 @@ spec:
     3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a
     native 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.
 
-    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 42.3 GiB) converted from RadixArk's NVFP4
+    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 43.0 GiB) converted from RadixArk's NVFP4
     checkpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,
     measured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory
     at start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes
-    (`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). The MTP drafter guesses tokens ahead and the model checks every one of them,
-    so drafting never changes the answer.
+    (`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter
+    (RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one
+    of them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head
+    instead, which is faster on conversation in languages other than English.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its
     status and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on
@@ -36,10 +43,12 @@ spec:
     Console; saving restarts the engine.
 
     Measured on the Olares One (2026-12-04, int8 KV cache, drafting on):
-    - decode: 283 t/s on conversation, 352-355 t/s on structured output, 259-260 t/s on prose (basalt-bench, two
-      runs); Basalt with the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)
-    - tried and not kept: the DFlash 2 drafter (555 t/s on structured output, but 268 on conversation and 214 on
-      prose), drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
+    - decode, 1,500-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 470 /
+      372 t/s, a JSON array 496 / 357, an English explanation 335 / 302, a pytest file 330-342 / 305-320, a trip plan
+      in French 214 / 251
+    - basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with
+      the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)
+    - tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
     - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
     - 1M-token context on the card: 23.2 GB of GPU memory at most
     - a 200K-token prompt read in 26 s then 158 t/s; a 700K-token prompt read in 135 s then 113 t/s; three codes
@@ -51,5 +60,5 @@ spec:
     /v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay
     internal to your Olares.
 
-    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (42.3 GiB) into the shared
+    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (43.0 GiB) into the shared
     Hugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.
