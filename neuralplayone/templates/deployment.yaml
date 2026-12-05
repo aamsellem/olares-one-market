@@ -19,6 +19,10 @@ spec:
     metadata:
       labels:
         io.kompose.service: neuralplayone
+      annotations:
+        # Remote Play's ctrl connection on TCP 9295 starts as HTTP and turns into a binary stream: the
+        # linkerd sidecar would proxy and rewrite it, and the PS5 answers 403. Keep it out of the mesh.
+        config.linkerd.io/skip-outbound-ports: "9295"
     spec:
       initContainers:
         # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.

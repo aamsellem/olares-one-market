@@ -16,5 +16,6 @@ spec:
     应用不包含 DLSS 5 权重：首次启动时会从 NVIDIA 官方 RTX Remix 1.6.1 发行版（约 560 MB）中提取。
     界面支持中文、英文和法文，会根据浏览器语言自动切换。
   upgradeDescription: |
+    v0.1.3：修复点击“开始游玩”后出现的 “Ctrl failed to connect”。Olares 的网络代理改写了与 PS5 的控制连接（TCP 9295），导致主机拒绝连接。该端口现已绕过代理，视频、声音和 DLSS 5 会在几秒内开始。
     v0.1.2：修复点击“开始游玩”时出现的 “Unknown Session Request Error”。PS5 14.x 固件返回小写的 HTTP 头，libchiaki 之前无法识别。已在 PS5（固件 14.40）上测试：主机输出 60 帧/秒，DLSS 5 每帧 7.9 毫秒。应用内新增“连接手柄”指南（Mac、iPad、iPhone、Vision Pro、Windows 或 USB 连接 DualSense），并实时显示手柄检测状态。
     v0.1.1：界面支持英文、法文和中文，并根据浏览器语言自动切换；商店介绍新增中文和法文。
