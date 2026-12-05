@@ -182,20 +182,22 @@ function frame(type, payload) {
 }
 // Latency guard: a viewer whose socket backs up skips video until the next keyframe instead of
 // queueing seconds of stream (which shows up as input lag).
-const VIDEO_BACKLOG = 256 * 1024;
+// ~0.5 s at 15 Mb/s: one keyframe (150-300 KB) must not trip it, or skips and IDRs feed each other.
+const VIDEO_BACKLOG = 1024 * 1024;
 let lastIdr = 0;
 function requestIdr() {
   const now = Date.now();
-  if (now - lastIdr > 400) { lastIdr = now; toCore(3, Buffer.alloc(0)); }
+  if (now - lastIdr > 1000) { lastIdr = now; toCore(3, Buffer.alloc(0)); }
 }
 function broadcast(buf) {
   const isVideo = buf[0] === 1, key = isVideo && buf[5] === 1;
   for (const ws of viewers) {
     if (ws.readyState !== 1) continue;
     if (!isVideo) { if (ws.bufferedAmount < 2e6) ws.send(buf); continue; }
-    if (ws.needKey && !key) continue;
-    if (ws.bufferedAmount > VIDEO_BACKLOG) { ws.needKey = true; requestIdr(); continue; }
+    if (ws.needKey && !key) { ws.dropped++; continue; }
+    if (ws.bufferedAmount > VIDEO_BACKLOG) { ws.needKey = true; ws.dropped++; requestIdr(); continue; }
     ws.needKey = false;
+    ws.sent++;
     ws.send(buf);
   }
 }
@@ -249,6 +251,12 @@ const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1 << 16 });
 let idleTimer = null;
 wss.on('connection', (ws) => {
   ws.needKey = true;
+  ws.sent = 0; ws.dropped = 0;
+  ws.netTimer = setInterval(() => {  // per-viewer delivery stats, shown in the browser's stats line
+    if (ws.readyState !== 1) return;
+    ws.send(frame(4, Buffer.from(JSON.stringify({ viewer: { sent: ws.sent, dropped: ws.dropped, buffered: ws.bufferedAmount } }))));
+    ws.sent = 0; ws.dropped = 0;
+  }, 1000);
   viewers.add(ws);
   clearTimeout(idleTimer);
   ws.send(frame(4, Buffer.from(JSON.stringify({ hello: publicState() }))));
@@ -276,6 +284,7 @@ wss.on('connection', (ws) => {
     }
   });
   ws.on('close', () => {
+    clearInterval(ws.netTimer);
     viewers.delete(ws);
     if (!viewers.size) idleTimer = setTimeout(stopSession, 60000); // keep the session through a reload
   });

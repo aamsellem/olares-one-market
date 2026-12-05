@@ -133,7 +133,7 @@ function connect(source) {
   ws.onclose = () => { overlay(true, t('ws.closed'), t('ws.closedHint')); };
 }
 
-let received = 0, shown = 0, lastAsk = 0;
+let received = 0, shown = 0, lastAsk = 0, skipped = 0, viewerNet = null;
 function askIdr() { const n = performance.now(); if (n - lastAsk > 500) { lastAsk = n; wsSend(JSON.stringify({ type: 'idr' })); } }
 function onVideo(p, view) {
   const key = p[0] === 1;
@@ -141,7 +141,7 @@ function onVideo(p, view) {
   if (needKey && !key) return;  // (re)start only on a keyframe
   if (!decoder || decoder.state === 'closed') decoder = newDecoder();
   if (!decoder) return;
-  if (decoder.decodeQueueSize > 2 && !key) { needKey = true; askIdr(); return; } // behind: skip to the next keyframe
+  if (decoder.decodeQueueSize > 8 && !key) { needKey = true; skipped++; askIdr(); return; } // far behind: skip to the next keyframe
   needKey = false;
   received++;
   try {
@@ -152,11 +152,15 @@ function onVideo(p, view) {
 
 function onStatus(s) {
   if (s.hello) { if (s.hello.settings) applySettingsUi(s.hello.settings); return; }
+  if (s.viewer) { viewerNet = s.viewer; return; }
   if (s.stats) {
     const st = s.stats;
     $('stats').hidden = false;
     $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown })
-      + ` · 🎮 ${st.inputs ?? 0}/s` + (st.buttons ? ' ●' : '');
+      + ` · 🎮 ${st.inputs ?? 0}/s` + (st.buttons ? ' ●' : '')
+      + (viewerNet ? ` · net ${viewerNet.sent}/${viewerNet.sent + viewerNet.dropped}${viewerNet.buffered > 65536 ? ' ' + Math.round(viewerNet.buffered / 1024) + 'K' : ''}` : '')
+      + (skipped ? ` · skip ${skipped}` : '');
+    skipped = 0;
     shown = 0;
     return;
   }
