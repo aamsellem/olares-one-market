@@ -1,0 +1,19 @@
+metadata:
+  title: Neural Play One
+  description: "Joue à ta PS5 dans le navigateur, avec le rendu neuronal DLSS 5 sur le flux"
+
+spec:
+  fullDescription: |
+    Joue à ta PS5 depuis n'importe quel navigateur de ton réseau, avec le rendu neuronal NVIDIA DLSS 5 appliqué au flux par l'Olares One.
+
+    - L'Olares One se connecte à ta PS5 avec le protocole de lecture à distance (libchiaki, de chiaki-ng).
+    - Chaque image passe par le rendu neuronal DLSS 5 sur la RTX 5090M (environ 8 ms par image en 1080p), puis par NVENC.
+    - Le navigateur affiche le flux avec WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) et renvoie ta manette à la PS5.
+
+    DLSS 5 travaille sur l'image finale. Avec un flux propre, il change beaucoup la peau, les cheveux et la lumière : les visages ont l'air photographiés. Il peut aussi réécrire la direction artistique. Le réglage conseillé est intensité ×2 avec le style 1, et un interrupteur ramène l'image d'origine.
+
+    Configuration (une fois) : l'IP de la PS5, une connexion au PlayStation Network et le code à 8 chiffres affiché par la PS5.
+    Les poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).
+    L'interface est en anglais, français et chinois, et suit la langue du navigateur.
+  upgradeDescription: |
+    v0.1.1 : interface en anglais, français et chinois, choisie selon la langue du navigateur ; fiche du store en chinois et en français.

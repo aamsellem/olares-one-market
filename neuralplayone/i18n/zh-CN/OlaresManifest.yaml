@@ -1,0 +1,19 @@
+metadata:
+  title: Neural Play One
+  description: "在浏览器中畅玩你的 PS5，串流画面实时经过 DLSS 5 神经渲染"
+
+spec:
+  fullDescription: |
+    在家中网络里的任何浏览器上畅玩你的 PS5，Olares One 会对串流画面实时应用 NVIDIA DLSS 5 神经渲染。
+
+    - Olares One 通过遥控游玩协议连接你的 PS5（基于 chiaki-ng 的 libchiaki）。
+    - 每一帧都在 RTX 5090M 上经过 DLSS 5 神经渲染（1080p 每帧约 8 毫秒），再由 NVENC 编码。
+    - 浏览器通过 WebCodecs 播放画面（Chrome、Edge、Safari、Apple Vision Pro），并把你的手柄操作传回 PS5。
+
+    DLSS 5 只处理最终画面。在清晰的串流中，它会大幅改变皮肤、头发和光照，人物看起来就像照片；它也可能改变原作的美术风格。推荐使用强度 ×2 搭配风格 1，一键即可切回原始画面。
+
+    首次设置：PS5 的 IP 地址、登录 PlayStation Network，以及 PS5 上显示的 8 位配对码。
+    应用不包含 DLSS 5 权重：首次启动时会从 NVIDIA 官方 RTX Remix 1.6.1 发行版（约 560 MB）中提取。
+    界面支持中文、英文和法文，会根据浏览器语言自动切换。
+  upgradeDescription: |
+    v0.1.1：界面支持英文、法文和中文，并根据浏览器语言自动切换；商店介绍新增中文和法文。

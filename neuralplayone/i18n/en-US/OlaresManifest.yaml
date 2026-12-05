@@ -13,4 +13,5 @@ spec:
     DLSS 5 works on the final image only. With a clean stream it changes skin, hair and lighting a lot; it can also rewrite the art direction. Intensity ×2 with style 1 is recommended, and one switch turns it off.
 
     Setup once: the PS5 IP address, a PlayStation Network sign-in, and the 8-digit pairing code from the PS5.
+    The interface comes in English, French and Chinese and follows your browser's language.
     The DLSS 5 weights are not shipped: on first start the app extracts them from NVIDIA's official RTX Remix 1.6.1 release (about 560 MB).

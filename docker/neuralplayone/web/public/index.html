@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -82,26 +82,26 @@
 </header>
 <main>
   <section id="setup" class="card" hidden>
-    <h2>Associer ta PS5</h2>
-    <p>Une seule fois. Les clés restent sur ton Olares One.</p>
+    <h2 data-i18n="setup.title"></h2>
+    <p data-i18n="setup.lead"></p>
     <div class="step" id="s1"><div class="num">1</div><div>
-      <b>Adresse IP de la PS5</b>
-      <p>Paramètres → Réseau → Afficher l'état de la connexion. La PS5 doit être allumée ou en mode repos.</p>
+      <b data-i18n="s1.title"></b>
+      <p data-i18n="s1.help"></p>
       <div class="row"><input id="host" type="text" placeholder="192.168.1.50" inputmode="decimal">
-        <button class="btn" id="probe">Tester</button></div>
+        <button class="btn" id="probe" data-i18n="s1.btn"></button></div>
       <div class="msg" id="m1"></div></div></div>
     <div class="step" id="s2"><div class="num">2</div><div>
-      <b>Compte PlayStation Network</b>
-      <p>Connecte-toi chez Sony. Tu arrives sur une page blanche « redirect » : copie son adresse complète et colle-la ici.</p>
-      <div class="row"><button class="btn blue" id="psn">Se connecter à PSN</button></div>
+      <b data-i18n="s2.title"></b>
+      <p data-i18n="s2.help"></p>
+      <div class="row"><button class="btn blue" id="psn" data-i18n="s2.btn"></button></div>
       <div class="row" style="margin-top:8px"><input id="code" type="text" placeholder="https://remoteplay.dl.playstation.net/remoteplay/redirect?code=…">
-        <button class="btn" id="sendcode">Valider</button></div>
+        <button class="btn" id="sendcode" data-i18n="s2.send"></button></div>
       <div class="msg" id="m2"></div></div></div>
     <div class="step" id="s3"><div class="num">3</div><div>
-      <b>Code d'association</b>
-      <p>Sur la PS5 : Paramètres → Système → Lecture à distance → Associer un appareil. Entre le code à 8 chiffres.</p>
+      <b data-i18n="s3.title"></b>
+      <p data-i18n="s3.help"></p>
       <div class="row"><input id="pin" type="text" placeholder="12345678" inputmode="numeric" maxlength="9">
-        <button class="btn primary" id="register">Associer</button></div>
+        <button class="btn primary" id="register" data-i18n="s3.btn"></button></div>
       <div class="msg" id="m3"></div></div></div>
   </section>
 
@@ -111,30 +111,31 @@
       <div id="badge" class="badge">DLSS 5</div>
       <div id="stats" class="stats" hidden></div>
       <div id="overlay" class="overlay"><div>
-        <div id="otitle" style="font-size:18px;font-weight:600;margin-bottom:6px">PS5 prête</div>
-        <div id="osub" class="msg" style="margin-bottom:14px">Branche ta manette sur cet appareil, puis lance.</div>
+        <div id="otitle" style="font-size:18px;font-weight:600;margin-bottom:6px" data-i18n="ov.ready"></div>
+        <div id="osub" class="msg" style="margin-bottom:14px" data-i18n="ov.hint"></div>
         <div class="row" style="justify-content:center">
-          <button class="btn primary" id="start">Jouer</button>
-          <button class="btn" id="wake">Réveiller la PS5</button>
-          <button class="btn" id="demo" hidden>Démo vidéo</button>
+          <button class="btn primary" id="start" data-i18n="btn.play"></button>
+          <button class="btn" id="wake" data-i18n="btn.wake"></button>
+          <button class="btn" id="demo" hidden data-i18n="btn.demo"></button>
         </div></div></div>
     </div>
     <div class="bar">
       <label class="switch"><input id="nr" type="checkbox" checked><span class="track"></span><b>DLSS 5</b></label>
-      <span class="lbl">Intensité</span>
+      <span class="lbl" data-i18n="bar.intensity"></span>
       <input id="intensity" type="range" min="1" max="2.5" step="0.25" value="2"><span id="ival" class="lbl">×2</span>
-      <span class="lbl">Style</span>
-      <span class="seg" id="style"><button data-v="0">Aucun</button><button data-v="1">1</button><button data-v="2">2</button></span>
+      <span class="lbl" data-i18n="bar.style"></span>
+      <span class="seg" id="style"><button data-v="0" data-i18n="bar.none"></button><button data-v="1">1</button><button data-v="2">2</button></span>
       <span class="spacer"></span>
-      <span id="pad" class="pad">Pas de manette</span>
-      <button class="btn" id="ps" title="Bouton PS">PS</button>
-      <button class="btn" id="fs">Plein écran</button>
-      <button class="btn" id="stop">Arrêter</button>
+      <span id="pad" class="pad" data-i18n="pad.none"></span>
+      <button class="btn" id="ps" data-i18n-title="btn.ps">PS</button>
+      <button class="btn" id="fs" data-i18n="btn.fs"></button>
+      <button class="btn" id="stop" data-i18n="btn.stop"></button>
     </div>
-    <p class="msg" style="margin-top:10px">Clavier : flèches = croix directionnelle, Entrée = ✕, Échap = ○, Z/Q/S/D = stick gauche.
-      <a href="#" id="forget" style="color:var(--muted)">Oublier la PS5</a></p>
+    <p class="msg" style="margin-top:10px"><span data-i18n="keys.hint"></span>
+      <a href="#" id="forget" style="color:var(--muted)" data-i18n="forget.link"></a></p>
   </section>
 </main>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

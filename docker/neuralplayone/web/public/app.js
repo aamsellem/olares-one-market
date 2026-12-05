@@ -9,7 +9,7 @@ const pill = (text, cls = '') => { const el = $('pill'); el.textContent = text; 
 let state = {};
 async function refresh() {
   state = await api('/api/state');
-  if (state.error) return pill('serveur injoignable', 'err');
+  if (state.error) return pill(t('pill.unreachable'), 'err');
   $('host').value ||= state.host;
   $('s1').classList.toggle('done', !!state.host);
   $('s2').classList.toggle('done', state.hasAccount);
@@ -19,36 +19,36 @@ async function refresh() {
   $('demo').hidden = !state.testVideo;
   $('start').hidden = !state.paired;
   $('wake').hidden = !state.paired;
-  if (state.paired) $('otitle').textContent = state.nickname || 'PS5 associée';
-  else if (state.testVideo) { $('otitle').textContent = 'Démo'; $('osub').textContent = 'Associe ta PS5 plus haut, ou lance la vidéo de test.'; }
+  if (state.paired) $('otitle').textContent = state.nickname || t('ov.paired');
+  else if (state.testVideo) { $('otitle').textContent = t('ov.demo'); $('osub').textContent = t('ov.demoHint'); }
   applySettingsUi(state.settings);
-  pill(state.paired ? (state.nickname || 'PS5 associée') : 'PS5 non associée', state.paired ? 'ok' : '');
+  pill(state.paired ? (state.nickname || t('pill.paired')) : t('pill.unpaired'), state.paired ? 'ok' : '');
 }
 
 // ---------- pairing ----------
 $('probe').onclick = async () => {
-  msg('m1', 'Recherche…');
+  msg('m1', t('probe.searching'));
   const r = await api('/api/probe', { host: $('host').value.trim() });
-  if (r.error) return msg('m1', r.error, 'err');
-  if (r.state === 'unreachable') return msg('m1', 'Pas de réponse. Vérifie l’IP et que la PS5 est allumée ou en repos.', 'err');
-  msg('m1', `${r.name || 'PS5'} trouvée (${r.state === 'standby' ? 'en repos' : 'allumée'}).`, 'ok');
+  if (r.error) return msg('m1', te(r.error), 'err');
+  if (r.state === 'unreachable') return msg('m1', t('probe.none'), 'err');
+  msg('m1', t('probe.found', { name: r.name || 'PS5', state: t(r.state === 'standby' ? 'probe.standby' : 'probe.on') }), 'ok');
   refresh();
 };
 $('psn').onclick = async () => { const r = await api('/api/psn/login-url'); window.open(r.url, '_blank', 'noopener'); };
 $('sendcode').onclick = async () => {
-  msg('m2', 'Vérification…');
+  msg('m2', t('psn.checking'));
   const r = await api('/api/psn/code', { code: $('code').value });
-  r.ok ? (msg('m2', 'Compte PSN lié.', 'ok'), refresh()) : msg('m2', r.error, 'err');
+  r.ok ? (msg('m2', t('psn.ok'), 'ok'), refresh()) : msg('m2', te(r.error), 'err');
 };
 $('register').onclick = async () => {
-  msg('m3', 'Association… (jusqu’à 30 s)');
+  msg('m3', t('reg.busy'));
   $('register').disabled = true;
   const r = await api('/api/register', { host: $('host').value.trim(), pin: $('pin').value });
   $('register').disabled = false;
-  r.ok ? (msg('m3', `Associée à ${r.nickname || 'la PS5'}.`, 'ok'), refresh()) : msg('m3', r.error, 'err');
+  r.ok ? (msg('m3', t('reg.ok', { name: r.nickname || 'PS5' }), 'ok'), refresh()) : msg('m3', te(r.error), 'err');
 };
-$('forget').onclick = async (e) => { e.preventDefault(); if (confirm('Oublier la PS5 et le compte PSN ?')) { await api('/api/forget', {}); location.reload(); } };
-$('wake').onclick = async () => { $('osub').textContent = 'Réveil envoyé, attends ~20 s puis lance.'; await api('/api/wake', {}); };
+$('forget').onclick = async (e) => { e.preventDefault(); if (confirm(t('forget.confirm'))) { await api('/api/forget', {}); location.reload(); } };
+$('wake').onclick = async () => { $('osub').textContent = t('wake.sent'); await api('/api/wake', {}); };
 
 // ---------- settings ----------
 let settings = { nr: true, intensity: 2, style: 1 };
@@ -59,7 +59,7 @@ function applySettingsUi(s) {
   $('intensity').value = s.intensity;
   $('ival').textContent = '×' + s.intensity;
   for (const b of $('style').children) b.classList.toggle('on', Number(b.dataset.v) === s.style);
-  $('badge').textContent = s.nr ? `DLSS 5 ×${s.intensity}${s.style ? ' · style ' + s.style : ''}` : 'Original';
+  $('badge').textContent = s.nr ? `DLSS 5 ×${s.intensity}${s.style ? ' · ' + t('bar.style').toLowerCase() + ' ' + s.style : ''}` : t('badge.original');
   $('badge').classList.toggle('off', !s.nr);
 }
 function pushSettings(patch) {
@@ -85,7 +85,7 @@ function overlay(show, title, sub) {
 }
 
 function newDecoder() {
-  if (!('VideoDecoder' in window)) { overlay(true, 'Navigateur non compatible', 'Il faut WebCodecs : Chrome, Edge ou Safari récent.'); return null; }
+  if (!('VideoDecoder' in window)) { overlay(true, t('browser.title'), t('browser.hint')); return null; }
   const d = new VideoDecoder({
     output: (frame) => {
       if (canvas.width !== frame.displayWidth) { canvas.width = frame.displayWidth; canvas.height = frame.displayHeight; }
@@ -115,7 +115,7 @@ function connect(source) {
     else if (type === 3) onAudio(p);
     else if (type === 4) onStatus(JSON.parse(new TextDecoder().decode(p)));
   };
-  ws.onclose = () => { overlay(true, 'Déconnecté', 'Relance quand tu veux.'); };
+  ws.onclose = () => { overlay(true, t('ws.closed'), t('ws.closedHint')); };
 }
 
 let received = 0, shown = 0;
@@ -139,16 +139,16 @@ function onStatus(s) {
   if (s.stats) {
     const st = s.stats;
     $('stats').hidden = false;
-    $('stats').textContent = `${st.fps_out.toFixed(0)} i/s · NR ${st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off'} · écran ${shown} i/s`;
+    $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown });
     shown = 0;
     return;
   }
-  if (s.session === 'starting') overlay(true, 'Connexion…', s.source === 'file' ? 'Vidéo de test' : 'Connexion à la PS5');
-  if (s.session === 'connected') overlay(true, 'Connectée', 'Premières images…');
-  if (s.session === 'quit') overlay(true, 'Session terminée', s.detail || s.reason || '');
-  if (s.session === 'ended') { overlay(true, 'Session terminée', ''); decoder = null; }
-  if (s.nr === 'error') $('badge').textContent = 'DLSS 5 indisponible';
-  if (s.error) overlay(true, 'Erreur', s.error);
+  if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
+  if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
+  if (s.session === 'quit') overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  if (s.session === 'ended') { overlay(true, t('sess.ended'), ''); decoder = null; }
+  if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
+  if (s.error) overlay(true, t('err.title'), te(s.error));
 }
 
 // ---------- audio (Opus from the PS5, decoded in the browser) ----------
@@ -209,7 +209,7 @@ function readInput() {
   if (k('KeyW') || k('KeyZ')) ly = -32767; if (k('KeyS')) ly = 32767;
   if (k('KeyA') || k('KeyQ')) lx = -32767; if (k('KeyD')) lx = 32767;
   if (performance.now() < psPulse) buttons |= B.PS;
-  $('pad').textContent = name ? '🎮 ' + name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : 'Pas de manette';
+  $('pad').textContent = name ? '🎮 ' + name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : t('pad.none');
   $('pad').classList.toggle('on', !!name);
   return { buttons, l2, r2, lx, ly, rx, ry };
 }
@@ -232,7 +232,7 @@ requestAnimationFrame(inputLoop);
 function begin(source) {
   // The AudioContext must be created and resumed inside this click.
   try { audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 }; audio.ctx.resume(); } catch {}
-  overlay(true, 'Connexion…', '');
+  overlay(true, t('sess.connecting'), '');
   decoder = null;
   connect(source);
 }
@@ -244,6 +244,7 @@ $('fs').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
   else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
 };
-document.addEventListener('fullscreenchange', () => { $('fs').textContent = document.fullscreenElement ? 'Quitter' : 'Plein écran'; });
+document.addEventListener('fullscreenchange', () => { $('fs').textContent = t(document.fullscreenElement ? 'btn.fsExit' : 'btn.fs'); });
 
+applyI18n();
 refresh();

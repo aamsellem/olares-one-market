@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.0'
+  version: '0.1.1'
   categories:
     - Games
 entrances:
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '0.1.0'
+  versionName: '0.1.1'
   upgradeDescription: |
+    v0.1.1: the interface comes in English, French and Chinese and follows the browser's language; the store listing adds Chinese and French.
     v0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).
 
   fullDescription: |
@@ -52,12 +53,17 @@ spec:
     Controller
     - Plug or pair a DualSense with the device that shows the stream (Mac, PC, iPad, Vision Pro); the browser forwards it to the PS5.
 
+    Languages
+    - The interface comes in English, French and Chinese and follows your browser's language.
+
   developer: aamsellem
   website: https://github.com/streetpea/chiaki-ng
   sourceCode: https://github.com/AirDryingFish/opendlss-nr-client
   submitter: aamsellem
   locale:
     - en-US
+    - zh-CN
+    - fr-FR
   license:
     - text: AGPL-3.0 (libchiaki)
       url: https://github.com/streetpea/chiaki-ng/blob/main/COPYING
