@@ -1,0 +1,23 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: neural
+size_label: "1080p"
+badge: fp8
+hero:
+  value: "7.9 ms"
+  label: "neural rendering per 1080p frame"
+  sub: "on the RTX 5090M"
+specs:
+  - { label: "stream", value: "1080p60", sub: "H.264 NVENC" }
+  - { label: "vram", value: "~1.5 GB" }
+capabilities:
+  tool_calling: false
+  vision:       true
+  audio:        true
+  mtp:          { enabled: false }
+stack: "libchiaki · DLSS 5 NR (native Vulkan) · WebCodecs"
+# Hand-made artwork replaces the generated bento (docker/neuralplayone/promo/).
+custom_bento: true
+custom_icon: true
+promote_images:
+  - neuralplayone-promo-2.png

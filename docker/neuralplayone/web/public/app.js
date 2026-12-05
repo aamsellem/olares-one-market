@@ -1,0 +1,249 @@
+'use strict';
+const $ = (id) => document.getElementById(id);
+const api = (path, body) =>
+  fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {})
+    .then((r) => r.json()).catch((e) => ({ error: String(e) }));
+const msg = (id, text, cls = '') => { const el = $(id); el.textContent = text || ''; el.className = 'msg ' + cls; };
+const pill = (text, cls = '') => { const el = $('pill'); el.textContent = text; el.className = 'pill ' + cls; };
+
+let state = {};
+async function refresh() {
+  state = await api('/api/state');
+  if (state.error) return pill('serveur injoignable', 'err');
+  $('host').value ||= state.host;
+  $('s1').classList.toggle('done', !!state.host);
+  $('s2').classList.toggle('done', state.hasAccount);
+  $('s3').classList.toggle('done', state.paired);
+  $('setup').hidden = state.paired;
+  $('play').hidden = !state.paired && !state.testVideo;
+  $('demo').hidden = !state.testVideo;
+  $('start').hidden = !state.paired;
+  $('wake').hidden = !state.paired;
+  if (state.paired) $('otitle').textContent = state.nickname || 'PS5 associée';
+  else if (state.testVideo) { $('otitle').textContent = 'Démo'; $('osub').textContent = 'Associe ta PS5 plus haut, ou lance la vidéo de test.'; }
+  applySettingsUi(state.settings);
+  pill(state.paired ? (state.nickname || 'PS5 associée') : 'PS5 non associée', state.paired ? 'ok' : '');
+}
+
+// ---------- pairing ----------
+$('probe').onclick = async () => {
+  msg('m1', 'Recherche…');
+  const r = await api('/api/probe', { host: $('host').value.trim() });
+  if (r.error) return msg('m1', r.error, 'err');
+  if (r.state === 'unreachable') return msg('m1', 'Pas de réponse. Vérifie l’IP et que la PS5 est allumée ou en repos.', 'err');
+  msg('m1', `${r.name || 'PS5'} trouvée (${r.state === 'standby' ? 'en repos' : 'allumée'}).`, 'ok');
+  refresh();
+};
+$('psn').onclick = async () => { const r = await api('/api/psn/login-url'); window.open(r.url, '_blank', 'noopener'); };
+$('sendcode').onclick = async () => {
+  msg('m2', 'Vérification…');
+  const r = await api('/api/psn/code', { code: $('code').value });
+  r.ok ? (msg('m2', 'Compte PSN lié.', 'ok'), refresh()) : msg('m2', r.error, 'err');
+};
+$('register').onclick = async () => {
+  msg('m3', 'Association… (jusqu’à 30 s)');
+  $('register').disabled = true;
+  const r = await api('/api/register', { host: $('host').value.trim(), pin: $('pin').value });
+  $('register').disabled = false;
+  r.ok ? (msg('m3', `Associée à ${r.nickname || 'la PS5'}.`, 'ok'), refresh()) : msg('m3', r.error, 'err');
+};
+$('forget').onclick = async (e) => { e.preventDefault(); if (confirm('Oublier la PS5 et le compte PSN ?')) { await api('/api/forget', {}); location.reload(); } };
+$('wake').onclick = async () => { $('osub').textContent = 'Réveil envoyé, attends ~20 s puis lance.'; await api('/api/wake', {}); };
+
+// ---------- settings ----------
+let settings = { nr: true, intensity: 2, style: 1 };
+function applySettingsUi(s) {
+  if (!s) return;
+  settings = s;
+  $('nr').checked = s.nr;
+  $('intensity').value = s.intensity;
+  $('ival').textContent = '×' + s.intensity;
+  for (const b of $('style').children) b.classList.toggle('on', Number(b.dataset.v) === s.style);
+  $('badge').textContent = s.nr ? `DLSS 5 ×${s.intensity}${s.style ? ' · style ' + s.style : ''}` : 'Original';
+  $('badge').classList.toggle('off', !s.nr);
+}
+function pushSettings(patch) {
+  Object.assign(settings, patch);
+  applySettingsUi(settings);
+  wsSend(JSON.stringify({ type: 'settings', ...settings }));
+}
+$('nr').onchange = () => pushSettings({ nr: $('nr').checked });
+$('intensity').oninput = () => { $('ival').textContent = '×' + $('intensity').value; };
+$('intensity').onchange = () => pushSettings({ intensity: Number($('intensity').value) });
+$('style').onclick = (e) => { if (e.target.dataset.v) pushSettings({ style: Number(e.target.dataset.v) }); };
+
+// ---------- stream ----------
+const canvas = $('screen');
+const ctx2d = canvas.getContext('2d', { alpha: false, desynchronized: true });
+let ws = null, decoder = null, needKey = true, audio = null;
+const wsSend = (d) => ws && ws.readyState === 1 && ws.send(d);
+
+function overlay(show, title, sub) {
+  $('overlay').classList.toggle('hidden', !show);
+  if (title) $('otitle').textContent = title;
+  if (sub !== undefined) $('osub').textContent = sub;
+}
+
+function newDecoder() {
+  if (!('VideoDecoder' in window)) { overlay(true, 'Navigateur non compatible', 'Il faut WebCodecs : Chrome, Edge ou Safari récent.'); return null; }
+  const d = new VideoDecoder({
+    output: (frame) => {
+      if (canvas.width !== frame.displayWidth) { canvas.width = frame.displayWidth; canvas.height = frame.displayHeight; }
+      ctx2d.drawImage(frame, 0, 0);
+      frame.close();
+      shown++;
+    },
+    error: (e) => { console.warn('decoder', e); needKey = true; decoder = null; wsSend(JSON.stringify({ type: 'idr' })); },
+  });
+  d.configure({ codec: 'avc1.64002A', optimizeForLatency: true, hardwareAcceleration: 'prefer-hardware' });
+  needKey = true;
+  return d;
+}
+
+function connect(source) {
+  if (ws) ws.close();
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + location.pathname.replace(/[^/]*$/, '') + 'ws');
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => ws.send(JSON.stringify({ type: 'start', source }));
+  ws.onmessage = (ev) => {
+    if (typeof ev.data === 'string') return;
+    const b = new Uint8Array(ev.data);
+    const type = b[0], view = new DataView(ev.data);
+    const len = view.getUint32(1, true), p = b.subarray(5, 5 + len);
+    if (type === 1) onVideo(p, view);
+    else if (type === 2) onAudioHeader(JSON.parse(new TextDecoder().decode(p)));
+    else if (type === 3) onAudio(p);
+    else if (type === 4) onStatus(JSON.parse(new TextDecoder().decode(p)));
+  };
+  ws.onclose = () => { overlay(true, 'Déconnecté', 'Relance quand tu veux.'); };
+}
+
+let received = 0, shown = 0;
+function onVideo(p, view) {
+  const key = p[0] === 1;
+  const pts = Number(view.getBigUint64(6, true));
+  if (!decoder || decoder.state === 'closed') decoder = newDecoder();
+  if (!decoder) return;
+  if (needKey && !key) return;
+  if (decoder.decodeQueueSize > 4 && !key) return; // the screen is behind: wait for a keyframe
+  needKey = false;
+  received++;
+  try {
+    decoder.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: pts, data: p.subarray(9) }));
+  } catch (e) { needKey = true; wsSend(JSON.stringify({ type: 'idr' })); }
+  if (received === 1) overlay(false);
+}
+
+function onStatus(s) {
+  if (s.hello) { if (s.hello.settings) applySettingsUi(s.hello.settings); return; }
+  if (s.stats) {
+    const st = s.stats;
+    $('stats').hidden = false;
+    $('stats').textContent = `${st.fps_out.toFixed(0)} i/s · NR ${st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off'} · écran ${shown} i/s`;
+    shown = 0;
+    return;
+  }
+  if (s.session === 'starting') overlay(true, 'Connexion…', s.source === 'file' ? 'Vidéo de test' : 'Connexion à la PS5');
+  if (s.session === 'connected') overlay(true, 'Connectée', 'Premières images…');
+  if (s.session === 'quit') overlay(true, 'Session terminée', s.detail || s.reason || '');
+  if (s.session === 'ended') { overlay(true, 'Session terminée', ''); decoder = null; }
+  if (s.nr === 'error') $('badge').textContent = 'DLSS 5 indisponible';
+  if (s.error) overlay(true, 'Erreur', s.error);
+}
+
+// ---------- audio (Opus from the PS5, decoded in the browser) ----------
+function onAudioHeader(h) {
+  if (!('AudioDecoder' in window)) return;
+  audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 };
+  audio.dec?.close?.();
+  audio.dec = new AudioDecoder({
+    output: (data) => {
+      const a = audio.ctx, n = data.numberOfFrames, ch = data.numberOfChannels;
+      const buf = a.createBuffer(ch, n, data.sampleRate);
+      for (let c = 0; c < ch; c++) data.copyTo(buf.getChannelData(c), { planeIndex: c, format: 'f32-planar' });
+      data.close();
+      const now = a.currentTime;
+      if (audio.at < now + 0.02 || audio.at > now + 0.25) audio.at = now + 0.05; // resync on drift
+      const src = a.createBufferSource();
+      src.buffer = buf; src.connect(a.destination); src.start(audio.at);
+      audio.at += buf.duration;
+    },
+    error: (e) => console.warn('audio', e),
+  });
+  audio.dec.configure({ codec: 'opus', sampleRate: h.rate, numberOfChannels: h.channels });
+  audio.ts = 0;
+}
+function onAudio(p) {
+  if (!audio?.dec || audio.dec.state !== 'configured') return;
+  audio.dec.decode(new EncodedAudioChunk({ type: 'key', timestamp: audio.ts, data: p }));
+  audio.ts += 10000;
+}
+
+// ---------- controller ----------
+const B = { CROSS: 1, MOON: 2, BOX: 4, PYRAMID: 8, LEFT: 16, RIGHT: 32, UP: 64, DOWN: 128, L1: 256, R1: 512,
+  L3: 1024, R3: 2048, OPTIONS: 4096, SHARE: 8192, TOUCHPAD: 16384, PS: 32768 };
+const padMap = [B.CROSS, B.MOON, B.BOX, B.PYRAMID, B.L1, B.R1, 0, 0, B.SHARE, B.OPTIONS, B.L3, B.R3, B.UP, B.DOWN, B.LEFT, B.RIGHT, B.PS, B.TOUCHPAD];
+const keys = new Set();
+let psPulse = 0, lastSent = '', lastAt = 0;
+addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') { keys.add(e.code); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); } });
+addEventListener('keyup', (e) => keys.delete(e.code));
+$('ps').onclick = () => { psPulse = performance.now() + 150; };
+
+function readInput() {
+  let buttons = 0, l2 = 0, r2 = 0, lx = 0, ly = 0, rx = 0, ry = 0, name = '';
+  for (const g of navigator.getGamepads ? navigator.getGamepads() : []) {
+    if (!g || !g.connected) continue;
+    name = g.id;
+    g.buttons.forEach((b, i) => { if (b.pressed && padMap[i]) buttons |= padMap[i]; });
+    l2 = Math.max(l2, Math.round((g.buttons[6]?.value || 0) * 255));
+    r2 = Math.max(r2, Math.round((g.buttons[7]?.value || 0) * 255));
+    const ax = (i) => { const v = g.axes[i] || 0; return Math.abs(v) < 0.08 ? 0 : Math.round(v * 32767); };
+    lx = ax(0); ly = ax(1); rx = ax(2); ry = ax(3);
+    break;
+  }
+  const k = (c) => keys.has(c);
+  if (k('ArrowUp')) buttons |= B.UP; if (k('ArrowDown')) buttons |= B.DOWN;
+  if (k('ArrowLeft')) buttons |= B.LEFT; if (k('ArrowRight')) buttons |= B.RIGHT;
+  if (k('Enter')) buttons |= B.CROSS; if (k('Escape') || k('Backspace')) buttons |= B.MOON;
+  if (k('KeyE')) buttons |= B.PYRAMID; if (k('KeyR')) buttons |= B.BOX; if (k('KeyO')) buttons |= B.OPTIONS;
+  if (k('KeyW') || k('KeyZ')) ly = -32767; if (k('KeyS')) ly = 32767;
+  if (k('KeyA') || k('KeyQ')) lx = -32767; if (k('KeyD')) lx = 32767;
+  if (performance.now() < psPulse) buttons |= B.PS;
+  $('pad').textContent = name ? '🎮 ' + name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : 'Pas de manette';
+  $('pad').classList.toggle('on', !!name);
+  return { buttons, l2, r2, lx, ly, rx, ry };
+}
+function inputLoop() {
+  const s = readInput();
+  const sig = Object.values(s).join(',');
+  const now = performance.now();
+  if (sig !== lastSent || now - lastAt > 200) {
+    const b = new ArrayBuffer(15), v = new DataView(b);
+    v.setUint8(0, 1); v.setUint32(1, s.buttons, true); v.setUint8(5, s.l2); v.setUint8(6, s.r2);
+    v.setInt16(7, s.lx, true); v.setInt16(9, s.ly, true); v.setInt16(11, s.rx, true); v.setInt16(13, s.ry, true);
+    wsSend(b);
+    lastSent = sig; lastAt = now;
+  }
+  requestAnimationFrame(inputLoop);
+}
+requestAnimationFrame(inputLoop);
+
+// ---------- buttons ----------
+function begin(source) {
+  // The AudioContext must be created and resumed inside this click.
+  try { audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 }; audio.ctx.resume(); } catch {}
+  overlay(true, 'Connexion…', '');
+  decoder = null;
+  connect(source);
+}
+$('start').onclick = () => begin('ps5');
+$('demo').onclick = () => begin('file');
+$('stop').onclick = () => { wsSend(JSON.stringify({ type: 'stop' })); };
+$('fs').onclick = () => {
+  const el = $('play');
+  if (document.fullscreenElement) document.exitFullscreen();
+  else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+};
+document.addEventListener('fullscreenchange', () => { $('fs').textContent = document.fullscreenElement ? 'Quitter' : 'Plein écran'; });
+
+refresh();

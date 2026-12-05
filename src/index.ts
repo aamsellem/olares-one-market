@@ -44,6 +44,11 @@ function isoNanos(d: Date = new Date()): string {
 // The Discover page (the sidebar's "All" entry): banners, our picks, then the newest apps — the official source's layout.
 const BASE_URL = 'https://orales-one-market.aamsellem.workers.dev';
 const DISCOVER_BANNERS = [
+  { id: 'topic_neuralplay', group: 'NEW · GAMES', app: 'neuralplayone', art: 'neuralplay', title: 'Your PS5, Neural-Rendered',
+    des: 'Neural Play One: NVIDIA DLSS 5 on every frame of your PS5 stream, played in your browser',
+    body: 'The Olares One connects to your PS5 and runs NVIDIA DLSS 5 neural rendering on every frame, in about 8 ms on the RTX 5090M. '
+      + 'Skin, hair and light come out like a photograph, and the stream plays in any browser on your network: Mac, PC, iPad, Vision Pro. '
+      + 'One switch brings the original image back.' },
   { id: 'topic_qwen4', group: 'FEATURED MODEL', app: 'basaltqwen435ba3bone', art: 'qwen4', title: 'Qwen4 at 518 t/s',
     des: 'Qwen4-35B-A3B on anaelith: DFlash 2 drafting, a 1M-token context on the 24 GB GPU, images and video',
     body: 'The newest Qwen model runs whole on the Olares One: every expert on the GPU, a 1M-token window, tools, images and video. '
@@ -58,8 +63,8 @@ const DISCOVER_BANNERS = [
       + 'and upscaling, all on your own GPU.' },
 ];
 // Raise when the banners or picks change: the v2 probe's taxonomy time follows it.
-const DISCOVER_STAMP = Date.parse('2026-12-04T19:30:00Z');
-const DISCOVER_PICKS = ['basaltqwen435ba3bone', 'basaltqwen38one', 'basaltqwen3827bone', 'basaltinkling2one',
+const DISCOVER_STAMP = Date.parse('2026-12-05T15:30:00Z');
+const DISCOVER_PICKS = ['neuralplayone', 'basaltqwen435ba3bone', 'basaltqwen38one', 'basaltqwen3827bone', 'basaltinkling2one',
   'deepseekharnessone', 'lfm3omnione'];
 
 // A banner's images: its own artwork in public/discover (cover 2560x1600, detail 1200x1600) or the app's bento.

@@ -1,6 +1,6 @@
 {
-  "hash": "deac9ad863e4fec76f216f8b478b33d1",
-  "generated_at": 1796482359115,
+  "hash": "9c115075fdb84cfdfbbf20c417dbb8da",
+  "generated_at": 1796483864604,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,23 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
-    },
-    "42658313": {
-      "id": "42658313",
-      "name": "remoteplayone",
-      "version": "0.1.0",
-      "category": "Experimental",
-      "categories": [
-        "Experimental"
-      ],
-      "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream",
-      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/remoteplayone.png",
-      "screenshots": null,
-      "tags": null,
-      "metadata": null,
-      "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -54,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -70,7 +54,7 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -89,7 +73,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -108,7 +92,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -127,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -146,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -165,7 +149,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -184,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -203,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -222,7 +206,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -241,7 +225,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -260,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -279,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -298,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -317,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -336,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -355,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -374,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -393,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -412,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -431,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -450,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -469,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -488,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -507,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -526,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -545,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -564,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -583,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -602,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -621,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -640,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -659,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -678,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -697,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -716,7 +700,26 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
+    },
+    "313be4b0": {
+      "id": "313be4b0",
+      "name": "neuralplayone",
+      "version": "0.1.0",
+      "category": "Games",
+      "categories": [
+        "Games"
+      ],
+      "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png",
+      "screenshots": null,
+      "tags": [
+        "neural",
+        "fp8"
+      ],
+      "metadata": null,
+      "source": 1,
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -735,7 +738,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -754,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -773,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -792,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -811,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -830,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -849,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -868,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -887,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -906,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -925,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -944,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -963,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -982,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -1001,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1020,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1039,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1058,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1077,7 +1080,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     }
   },
   "details": {
@@ -1196,7 +1199,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1206,135 +1209,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
-    },
-    "42658313": {
-      "id": "42658313",
-      "name": "remoteplayone",
-      "cfgType": "app",
-      "apiVersion": "v3",
-      "accelerator": [
-        {
-          "mode": "nvidia",
-          "supportMultiCard": false,
-          "supportMultiNodes": false,
-          "requiredCpu": "2",
-          "limitedCpu": "8",
-          "requiredMemory": "2Gi",
-          "limitedMemory": "8Gi",
-          "requiredDisk": "2Gi",
-          "limitedDisk": "4Gi",
-          "requiredGPUMemory": "3Gi",
-          "limitedGPUMemory": "3Gi"
-        }
-      ],
-      "envs": [],
-      "chartName": "remoteplayone-0.1.0.tgz",
-      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/remoteplayone.png",
-      "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream",
-      "appID": "42658313",
-      "title": "Remote Play One",
-      "version": "0.1.0",
-      "categories": [
-        "Experimental"
-      ],
-      "versionName": "0.1.0",
-      "fullDescription": "Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.\n\nHow it works\n- The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).\n- Each frame goes through DLSS 5 neural rendering (NR) on the RTX 5090M: about 8 ms per 1080p frame, then NVENC.\n- The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back to the PS5.\n\nWhat DLSS 5 does here\n- It works on the final image only, without the game's depth or motion data.\n- With a clean stream it changes skin, hair and lighting a lot: faces look photographed. Style 1 is the most photographic.\n- It can rewrite the art direction (hair colour, some clothes) and adds a little temporal noise. Intensity ×2 with style 1 is the recommended setting, and one switch turns it off.\n\nSetup (once)\n1. The PS5 IP address (the PS5 must be on the same network, on or in rest mode).\n2. Sign in to PlayStation Network (to read your account id, as the official Remote Play app does).\n3. The 8-digit pairing code from the PS5: Settings, System, Remote Play, Pair Device.\n\nWeights\n- The DLSS 5 NR weights are not shipped. On first start the app downloads NVIDIA's official RTX Remix 1.6.1 release (about 560 MB) and extracts them on your device.\n\nController\n- Plug or pair a DualSense with the device that shows the stream (Mac, PC, iPad, Vision Pro); the browser forwards it to the PS5.\n",
-      "upgradeDescription": "v0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).\n",
-      "promoteImage": [
-        "https://orales-one-market.aamsellem.workers.dev/screenshots/remoteplayone-bento.png"
-      ],
-      "promoteVideo": "",
-      "subCategory": "",
-      "locale": [
-        "en-US"
-      ],
-      "developer": "aamsellem",
-      "requiredMemory": "0",
-      "requiredDisk": "0",
-      "supportClient": {},
-      "supportArch": [
-        "amd64"
-      ],
-      "requiredGPU": "0",
-      "requiredCPU": "0",
-      "rating": 0,
-      "target": "",
-      "permission": {
-        "appData": true
-      },
-      "entrances": [
-        {
-          "name": "remoteplayone",
-          "host": "remoteplayone",
-          "port": 8080,
-          "title": "Remote Play One",
-          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/remoteplayone.png",
-          "authLevel": "internal",
-          "invisible": false,
-          "openMethod": "window",
-          "disablePreload": false
-        }
-      ],
-      "middleware": null,
-      "options": {
-        "apiTimeout": 0,
-        "dependencies": [
-          {
-            "name": "olares",
-            "version": ">=1.12.6-0",
-            "type": "system"
-          }
-        ]
-      },
-      "submitter": "aamsellem",
-      "doc": "",
-      "website": "https://github.com/streetpea/chiaki-ng",
-      "featuredImage": "https://orales-one-market.aamsellem.workers.dev/screenshots/remoteplayone-bento.png",
-      "sourceCode": "https://github.com/AirDryingFish/opendlss-nr-client",
-      "license": [
-        {
-          "text": "AGPL-3.0 (libchiaki)",
-          "url": "https://github.com/streetpea/chiaki-ng/blob/main/COPYING"
-        },
-        {
-          "text": "MIT (opendlss-nr-client)",
-          "url": "https://github.com/AirDryingFish/opendlss-nr-client"
-        }
-      ],
-      "legal": null,
-      "i18n": {
-        "en-US": {
-          "metadata": {
-            "title": "Remote Play One",
-            "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
-          },
-          "entrances": null,
-          "spec": {
-            "fullDescription": "Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.\n\n- The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).\n- Each frame goes through DLSS 5 neural rendering on the RTX 5090M (about 8 ms per 1080p frame), then NVENC.\n- The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back.\n\nDLSS 5 works on the final image only. With a clean stream it changes skin, hair and lighting a lot; it can also rewrite the art direction. Intensity ×2 with style 1 is recommended, and one switch turns it off.\n\nSetup once: the PS5 IP address, a PlayStation Network sign-in, and the 8-digit pairing code from the PS5.\nThe DLSS 5 weights are not shipped: on first start the app extracts them from NVIDIA's official RTX Remix 1.6.1 release (about 560 MB).\n",
-            "upgradeDescription": ""
-          }
-        }
-      },
-      "namespace": "",
-      "onlyAdmin": false,
-      "lastCommitHash": "",
-      "createTime": 0,
-      "updateTime": 0,
-      "count": null,
-      "versionHistory": [
-        {
-          "appName": "remoteplayone",
-          "version": "0.1.0",
-          "versionName": "0.1.0",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
-          "upgradeDescription": ""
-        }
-      ],
-      "screenshots": null,
-      "tags": null,
-      "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1468,7 +1343,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1478,7 +1353,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1637,14 +1512,14 @@
           "appName": "aerisstudio",
           "version": "0.4.49",
           "versionName": "0.4.49",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -1885,7 +1760,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1895,7 +1770,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -2136,7 +2011,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2146,7 +2021,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2387,7 +2262,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2397,7 +2272,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -2638,7 +2513,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2648,7 +2523,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -2889,7 +2764,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2899,7 +2774,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -3140,7 +3015,7 @@
           "appName": "basaltqwen435ba3bone",
           "version": "1.0.10",
           "versionName": "0.6.2-anaelith.16",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3150,7 +3025,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3391,7 +3266,7 @@
           "appName": "basaltqwen4uncensoredone",
           "version": "1.0.0",
           "versionName": "0.6.2-anaelith.13",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3401,7 +3276,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -3518,7 +3393,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3528,7 +3403,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -3693,7 +3568,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.14",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3703,7 +3578,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -3820,7 +3695,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3830,7 +3705,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -3964,7 +3839,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3974,7 +3849,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -4091,7 +3966,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4101,7 +3976,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -4218,7 +4093,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4228,7 +4103,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -4366,7 +4241,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4376,7 +4251,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -4502,7 +4377,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4512,7 +4387,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -4638,7 +4513,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4648,7 +4523,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -4774,7 +4649,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4784,7 +4659,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -4910,7 +4785,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4920,7 +4795,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -5050,7 +4925,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5060,7 +4935,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5181,7 +5056,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5191,7 +5066,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -5308,7 +5183,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5318,7 +5193,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -5602,7 +5477,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5612,7 +5487,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -5729,7 +5604,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5739,7 +5614,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -5856,7 +5731,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5866,7 +5741,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -5992,7 +5867,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6002,7 +5877,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -6128,7 +6003,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6138,7 +6013,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -6264,7 +6139,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6274,7 +6149,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -6400,7 +6275,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6410,7 +6285,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -6536,7 +6411,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6546,7 +6421,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -6672,7 +6547,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6682,7 +6557,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -6808,7 +6683,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6818,7 +6693,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -6935,7 +6810,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6945,7 +6820,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -7071,7 +6946,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7081,7 +6956,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -7215,7 +7090,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7225,7 +7100,139 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
+    },
+    "313be4b0": {
+      "id": "313be4b0",
+      "name": "neuralplayone",
+      "cfgType": "app",
+      "apiVersion": "v3",
+      "accelerator": [
+        {
+          "mode": "nvidia",
+          "supportMultiCard": false,
+          "supportMultiNodes": false,
+          "requiredCpu": "2",
+          "limitedCpu": "8",
+          "requiredMemory": "2Gi",
+          "limitedMemory": "8Gi",
+          "requiredDisk": "2Gi",
+          "limitedDisk": "4Gi",
+          "requiredGPUMemory": "3Gi",
+          "limitedGPUMemory": "3Gi"
+        }
+      ],
+      "envs": [],
+      "chartName": "neuralplayone-0.1.0.tgz",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png",
+      "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream",
+      "appID": "313be4b0",
+      "title": "Neural Play One",
+      "version": "0.1.0",
+      "categories": [
+        "Games"
+      ],
+      "versionName": "0.1.0",
+      "fullDescription": "Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.\n\nHow it works\n- The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).\n- Each frame goes through DLSS 5 neural rendering (NR) on the RTX 5090M: about 8 ms per 1080p frame, then NVENC.\n- The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back to the PS5.\n\nWhat DLSS 5 does here\n- It works on the final image only, without the game's depth or motion data.\n- With a clean stream it changes skin, hair and lighting a lot: faces look photographed. Style 1 is the most photographic.\n- It can rewrite the art direction (hair colour, some clothes) and adds a little temporal noise. Intensity ×2 with style 1 is the recommended setting, and one switch turns it off.\n\nSetup (once)\n1. The PS5 IP address (the PS5 must be on the same network, on or in rest mode).\n2. Sign in to PlayStation Network (to read your account id, as the official Remote Play app does).\n3. The 8-digit pairing code from the PS5: Settings, System, Remote Play, Pair Device.\n\nWeights\n- The DLSS 5 NR weights are not shipped. On first start the app downloads NVIDIA's official RTX Remix 1.6.1 release (about 560 MB) and extracts them on your device.\n\nController\n- Plug or pair a DualSense with the device that shows the stream (Mac, PC, iPad, Vision Pro); the browser forwards it to the PS5.\n",
+      "upgradeDescription": "v0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).\n",
+      "promoteImage": [
+        "https://orales-one-market.aamsellem.workers.dev/screenshots/neuralplayone-bento.png",
+        "https://orales-one-market.aamsellem.workers.dev/screenshots/neuralplayone-promo-2.png"
+      ],
+      "promoteVideo": "",
+      "subCategory": "",
+      "locale": [
+        "en-US"
+      ],
+      "developer": "aamsellem",
+      "requiredMemory": "0",
+      "requiredDisk": "0",
+      "supportClient": {},
+      "supportArch": [
+        "amd64"
+      ],
+      "requiredGPU": "0",
+      "requiredCPU": "0",
+      "rating": 0,
+      "target": "",
+      "permission": {
+        "appData": true
+      },
+      "entrances": [
+        {
+          "name": "neuralplayone",
+          "host": "neuralplayone",
+          "port": 8080,
+          "title": "Neural Play One",
+          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png",
+          "authLevel": "internal",
+          "invisible": false,
+          "openMethod": "window",
+          "disablePreload": false
+        }
+      ],
+      "middleware": null,
+      "options": {
+        "apiTimeout": 0,
+        "dependencies": [
+          {
+            "name": "olares",
+            "version": ">=1.12.6-0",
+            "type": "system"
+          }
+        ]
+      },
+      "submitter": "aamsellem",
+      "doc": "",
+      "website": "https://github.com/streetpea/chiaki-ng",
+      "featuredImage": "https://orales-one-market.aamsellem.workers.dev/screenshots/neuralplayone-bento.png",
+      "sourceCode": "https://github.com/AirDryingFish/opendlss-nr-client",
+      "license": [
+        {
+          "text": "AGPL-3.0 (libchiaki)",
+          "url": "https://github.com/streetpea/chiaki-ng/blob/main/COPYING"
+        },
+        {
+          "text": "MIT (opendlss-nr-client)",
+          "url": "https://github.com/AirDryingFish/opendlss-nr-client"
+        }
+      ],
+      "legal": null,
+      "i18n": {
+        "en-US": {
+          "metadata": {
+            "title": "Neural Play One",
+            "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
+          },
+          "entrances": null,
+          "spec": {
+            "fullDescription": "Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.\n\n- The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).\n- Each frame goes through DLSS 5 neural rendering on the RTX 5090M (about 8 ms per 1080p frame), then NVENC.\n- The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back.\n\nDLSS 5 works on the final image only. With a clean stream it changes skin, hair and lighting a lot; it can also rewrite the art direction. Intensity ×2 with style 1 is recommended, and one switch turns it off.\n\nSetup once: the PS5 IP address, a PlayStation Network sign-in, and the 8-digit pairing code from the PS5.\nThe DLSS 5 weights are not shipped: on first start the app extracts them from NVIDIA's official RTX Remix 1.6.1 release (about 560 MB).\n",
+            "upgradeDescription": ""
+          }
+        }
+      },
+      "namespace": "",
+      "onlyAdmin": false,
+      "lastCommitHash": "",
+      "createTime": 0,
+      "updateTime": 0,
+      "count": null,
+      "versionHistory": [
+        {
+          "appName": "neuralplayone",
+          "version": "0.1.0",
+          "versionName": "0.1.0",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
+          "upgradeDescription": ""
+        }
+      ],
+      "screenshots": null,
+      "tags": [
+        "neural",
+        "fp8"
+      ],
+      "metadata": null,
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -7342,7 +7349,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7352,7 +7359,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -7469,7 +7476,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7479,7 +7486,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -7596,7 +7603,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7606,7 +7613,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -7723,7 +7730,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7733,7 +7740,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -7859,7 +7866,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7869,7 +7876,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -7986,7 +7993,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7996,7 +8003,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -8113,7 +8120,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8123,7 +8130,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -8249,7 +8256,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8259,7 +8266,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -8406,7 +8413,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8416,7 +8423,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -8546,7 +8553,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8556,7 +8563,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -8690,7 +8697,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8700,7 +8707,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -8834,7 +8841,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8844,7 +8851,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -8978,7 +8985,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8988,7 +8995,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -9105,7 +9112,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9115,7 +9122,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -9232,7 +9239,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9242,7 +9249,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -9368,7 +9375,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9378,7 +9385,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -9495,7 +9502,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9505,7 +9512,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -9622,7 +9629,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9632,7 +9639,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -9749,7 +9756,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-05T14:52:39.115000000Z",
+          "mergedAt": "2026-12-05T15:17:44.604000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9759,11 +9766,11 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-05T14:52:39.115000000Z"
+      "updated_at": "2026-12-05T15:17:44.604000000Z"
     }
   },
   "latest": [
-    "remoteplayone",
+    "neuralplayone",
     "aerisstudio",
     "basaltqwen4uncensoredone",
     "lfm3omnione",
@@ -9823,7 +9830,7 @@
   ],
   "tops": [
     {
-      "appId": "remoteplayone",
+      "appId": "neuralplayone",
       "rank": 1
     },
     {
@@ -10057,6 +10064,7 @@
     "Light Models",
     "Voice & Audio",
     "Creative",
+    "Games",
     "Uncensored",
     "Experimental",
     "Archive"

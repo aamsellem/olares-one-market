@@ -40,6 +40,7 @@ const FAMILY = {
   flux:     { brand: '#111114', deep: '#000000', light: '#EDEDEF', tintBg: '#DCDCDF', mono: 'F', name: 'FLUX' },
   ace:      { brand: '#00B2D6', deep: '#0089A8', light: '#DDF5FB', tintBg: '#C7EDF6', mono: 'A', name: 'ACE-Step' },
   liquid:   { brand: '#6C4FE0', deep: '#4A2FB8', light: '#F0ECFF', tintBg: '#E4DCFF', mono: 'L', name: 'Liquid' },
+  neural:   { brand: '#3B2BB8', deep: '#24166E', light: '#ECEAFF', tintBg: '#DCF5F2', mono: 'N', name: 'Neural Play' },
   other:    { brand: '#5A5A66', deep: '#3A3A45', light: '#ECECF0', tintBg: '#DCDCE3', mono: '·', name: '' },
 }
 
@@ -450,6 +451,7 @@ async function renderApp(appDir, appName) {
   const bentoPath = join(appDir, 'bento.yaml')
   const block = existsSync(bentoPath) ? yaml.load(readFileSync(bentoPath, 'utf8')) : mf && mf.metadata && mf.metadata.bento
   if (!mf || !mf.metadata || !block) return { skipped: true, reason: 'no bento block' }
+  if (block.custom_bento) return { skipped: true, reason: 'custom artwork (custom_bento: true)' }
   const bento = { ...block, title: mf.metadata.title || block.title }
   const tree = buildBento(bento, appName)
   const svg = await satori(tree, { width: W, height: H, fonts: FONTS })

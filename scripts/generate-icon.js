@@ -33,6 +33,7 @@ const FAMILY = {
   ace:      { primary: '#00C2FF', secondary: '#5BE0FF', mono: 'A' },
   hermes:   { primary: '#1A0F2E', secondary: '#5B3B92', mono: 'H' },
   liquid:   { primary: '#6C4FE0', secondary: '#A08CFF', mono: 'L' },
+  neural:   { primary: '#24166E', secondary: '#00B8A9', mono: 'N' },
   other:    { primary: '#888888', secondary: '#BBBBBB', mono: '·' },
 }
 
@@ -124,6 +125,7 @@ async function renderApp(appDir, appName) {
   const mf = loadManifest(appDir)
   const b = existsSync(bentoPath) ? yaml.load(readFileSync(bentoPath, 'utf8')) : mf?.metadata?.bento
   if (!b) return { skipped: true, reason: 'no bento' }
+  if (b.custom_icon) return { skipped: true, reason: 'custom artwork (custom_icon: true)' }
   const tree = buildIcon(b, appName)
   const svg = await satori(tree, { width: SIZE, height: SIZE, fonts: FONTS })
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: SIZE } }).render().asPng()

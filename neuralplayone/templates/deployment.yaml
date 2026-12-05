@@ -1,0 +1,104 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: neuralplayone
+  name: neuralplayone
+  namespace: "{{ .Release.Namespace }}"
+  annotations:
+    applications.app.bytetrade.io/gpu-inject: "true"
+spec:
+  replicas: {{ .Values.workloads.neuralplayone.replicaCount }}
+  selector:
+    matchLabels:
+      io.kompose.service: neuralplayone
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: neuralplayone
+    spec:
+      initContainers:
+        # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.
+        - name: fetch-model
+          image: "docker.io/aamsellem/neuralplayone:0.1.0"
+          command: ["/opt/rpnr/fetch-model.sh"]
+          env:
+            - name: NR_MODEL_DIR
+              value: /models/nr
+          volumeMounts:
+            - mountPath: /models
+              name: models
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2Gi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+      containers:
+        - name: neuralplayone
+          image: "docker.io/aamsellem/neuralplayone:0.1.0"
+          env:
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: all
+            - name: NR_MODEL_DIR
+              value: /models/nr
+            - name: DATA_DIR
+              value: /data
+            - name: PS5_BITRATE
+              value: "30000"
+            - name: PS5_FPS
+              value: "60"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /api/state
+              port: 8080
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/state
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            limits:
+              cpu: "8"
+              memory: 8Gi
+            requests:
+              cpu: "2"
+              memory: 2Gi
+          volumeMounts:
+            - mountPath: /models
+              name: models
+            - mountPath: /data
+              name: data
+      volumes:
+        - name: models
+          hostPath:
+            path: "{{ .Values.userspace.appData }}/neuralplayone/models"
+            type: DirectoryOrCreate
+        - name: data
+          hostPath:
+            path: "{{ .Values.userspace.appData }}/neuralplayone/data"
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: neuralplayone
+  name: neuralplayone
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: web
+      port: 8080
+      targetPort: 8080
+  selector:
+    io.kompose.service: neuralplayone

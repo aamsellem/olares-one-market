@@ -116,6 +116,8 @@ function scanApps() {
     const bento = fs.existsSync(bentoPath) ? yaml.load(fs.readFileSync(bentoPath, 'utf8')) : (meta.bento || null);
     const baseUrl = 'https://orales-one-market.aamsellem.workers.dev';
     const bentoUrl = `${baseUrl}/screenshots/${appName}-bento.png`;
+    // bento.yaml may list extra carousel images (files in public/screenshots/)
+    const extraPromos = (bento && Array.isArray(bento.promote_images) ? bento.promote_images : []).map((f) => `${baseUrl}/screenshots/${f}`);
     const tagList = bento ? [bento.family, ...(bento.badge ? [bento.badge] : [])].filter(Boolean) : null;
 
     // Olares Studio sidebar filter:
@@ -163,7 +165,7 @@ function scanApps() {
       versionName: spec.versionName || chart.appVersion || meta.version || '',
       fullDescription: spec.fullDescription || meta.description || '',
       upgradeDescription: spec.upgradeDescription || '',
-      promoteImage: spec.promoteImage || [bentoUrl],
+      promoteImage: spec.promoteImage || [bentoUrl, ...extraPromos],
       promoteVideo: spec.promoteVideo || '',
       subCategory: spec.subCategory || '',
       locale: Object.keys(i18n).length > 0
@@ -292,7 +294,7 @@ for (const [id, app] of Object.entries(apps)) {
 
 // Sidebar order: the store's own categories first, Archive (superseded apps, still installable) last; any other name
 // after them, alphabetically.
-const CATEGORY_ORDER = ['Chat & Agents', 'Coding', 'Light Models', 'Voice & Audio', 'Creative', 'Uncensored', 'Experimental', 'Archive'];
+const CATEGORY_ORDER = ['Chat & Agents', 'Coding', 'Light Models', 'Voice & Audio', 'Creative', 'Games', 'Uncensored', 'Experimental', 'Archive'];
 const rank = (c) => (CATEGORY_ORDER.includes(c) ? CATEGORY_ORDER.indexOf(c) : CATEGORY_ORDER.length - 0.5);
 const allCategories = Array.from(categorySet).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 

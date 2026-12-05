@@ -1,0 +1,255 @@
+// Neural Play One web server: pairing API, PSN login, and a WebSocket relay to rpnr-core.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn, execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const PORT = Number(process.env.PORT || 8080);
+const CORE = process.env.RPNR_CORE || '/opt/rpnr/bin/rpnr-core';
+const DATA = process.env.DATA_DIR || '/data';
+const CONFIG = path.join(DATA, 'config.json');
+const TEST_VIDEO = process.env.TEST_VIDEO || '';
+const PUBLIC = path.join(here, 'public');
+
+// PSN OAuth of the official Remote Play app (as chiaki-ng uses it).
+const PSN = {
+  clientId: 'ba495a24-818c-472b-b12d-ff231c1b5745',
+  clientSecret: 'mvaiZkRsAsI1IBkY',
+  redirect: 'https://remoteplay.dl.playstation.net/remoteplay/redirect',
+  scope: 'psn:clientapp referenceDataService:countryConfig.read pushNotification:webSocket.desktop.connect sessionManager:remotePlaySession.system.update',
+  token: 'https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/token',
+};
+const loginUrl = () =>
+  'https://auth.api.sonyentertainmentnetwork.com/2.0/oauth/authorize?service_entity=urn:service-entity:psn&response_type=code' +
+  `&client_id=${PSN.clientId}&redirect_uri=${encodeURIComponent(PSN.redirect)}&scope=${encodeURIComponent(PSN.scope)}` +
+  '&request_locale=en_US&ui=pr&service_logo=ps&layout_type=popup&smcid=remoteplay&prompt=always&PlatformPrivacyWs1=minimal&';
+
+function loadConfig() {
+  try { return JSON.parse(fs.readFileSync(CONFIG, 'utf8')); } catch { return {}; }
+}
+function saveConfig(c) {
+  fs.mkdirSync(DATA, { recursive: true });
+  fs.writeFileSync(CONFIG + '.tmp', JSON.stringify(c, null, 2));
+  fs.renameSync(CONFIG + '.tmp', CONFIG);
+}
+let config = loadConfig();
+config.settings ||= { nr: true, intensity: 2, style: 1 };
+
+const runCore = (args, timeout = 40000) =>
+  new Promise((resolve) => {
+    execFile(CORE, args, { timeout }, (err, stdout, stderr) => {
+      const line = stdout.trim().split('\n').pop() || '';
+      let json = {};
+      try { json = JSON.parse(line); } catch { json = { error: (stderr || String(err || 'no output')).trim().slice(-300) }; }
+      resolve(json);
+    });
+  });
+
+const validIp = (s) => typeof s === 'string' && /^(\d{1,3}\.){3}\d{1,3}$/.test(s);
+
+async function readBody(req) {
+  let s = '';
+  for await (const chunk of req) { s += chunk; if (s.length > 1e5) break; }
+  try { return JSON.parse(s || '{}'); } catch { return {}; }
+}
+function send(res, code, obj) {
+  res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+  res.end(JSON.stringify(obj));
+}
+function publicState() {
+  return {
+    host: config.host || '',
+    nickname: config.nickname || '',
+    hasAccount: !!config.accountId,
+    paired: !!(config.registKey && config.rpKey),
+    settings: config.settings,
+    testVideo: !!TEST_VIDEO,
+    streaming: !!session,
+  };
+}
+
+async function api(req, res, url) {
+  const body = req.method === 'POST' ? await readBody(req) : {};
+  switch (url.pathname) {
+    case '/api/state':
+      return send(res, 200, publicState());
+    case '/api/psn/login-url':
+      return send(res, 200, { url: loginUrl() });
+    case '/api/psn/code': {
+      // The user pastes the redirect URL (or just the code) they land on after signing in.
+      let code = String(body.code || '').trim();
+      const m = code.match(/[?&]code=([^&\s]+)/);
+      if (m) code = decodeURIComponent(m[1]);
+      if (!code) return send(res, 400, { error: 'missing code' });
+      const basic = 'Basic ' + Buffer.from(`${PSN.clientId}:${PSN.clientSecret}`).toString('base64');
+      const tok = await fetch(PSN.token, {
+        method: 'POST',
+        headers: { authorization: basic, 'content-type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=authorization_code&code=${encodeURIComponent(code)}&scope=${encodeURIComponent(PSN.scope)}&redirect_uri=${encodeURIComponent(PSN.redirect)}&`,
+      }).then((r) => r.json()).catch((e) => ({ error: String(e) }));
+      if (!tok.access_token) return send(res, 400, { error: tok.error_description || tok.error || 'PSN refused the code' });
+      const info = await fetch(`${PSN.token}/${tok.access_token}`, { headers: { authorization: basic } })
+        .then((r) => r.json()).catch((e) => ({ error: String(e) }));
+      if (!info.user_id) return send(res, 400, { error: 'no PSN user id' });
+      const buf = Buffer.alloc(8);
+      buf.writeBigUInt64LE(BigInt(info.user_id));
+      config.accountId = buf.toString('base64');
+      saveConfig(config);
+      return send(res, 200, { ok: true });
+    }
+    case '/api/account': {
+      // Manual entry: the base64 account id that chiaki-ng or other tools show.
+      const id = String(body.accountId || '').trim();
+      if (Buffer.from(id, 'base64').length !== 8) return send(res, 400, { error: 'expected a base64 id of 8 bytes' });
+      config.accountId = id;
+      saveConfig(config);
+      return send(res, 200, { ok: true });
+    }
+    case '/api/probe': {
+      const host = body.host || config.host;
+      if (!validIp(host)) return send(res, 400, { error: 'enter the PS5 IP address' });
+      const r = await runCore(['probe', host], 8000);
+      if (r.state && r.state !== 'unreachable') { config.host = host; saveConfig(config); }
+      return send(res, 200, r);
+    }
+    case '/api/register': {
+      const host = body.host || config.host;
+      const pin = String(body.pin || '').replace(/\D/g, '');
+      if (!validIp(host)) return send(res, 400, { error: 'enter the PS5 IP address' });
+      if (!config.accountId) return send(res, 400, { error: 'sign in to PSN first' });
+      if (pin.length !== 8) return send(res, 400, { error: 'the PIN has 8 digits' });
+      const r = await runCore(['regist', host, config.accountId, pin], 40000);
+      if (r.regist_key) {
+        Object.assign(config, { host, registKey: r.regist_key, rpKey: r.rp_key, nickname: r.nickname, mac: r.mac });
+        saveConfig(config);
+      }
+      return send(res, r.regist_key ? 200 : 400, r.regist_key ? { ok: true, nickname: r.nickname } : r);
+    }
+    case '/api/wake': {
+      if (!config.registKey) return send(res, 400, { error: 'pair the PS5 first' });
+      const r = await new Promise((ok) => execFile(CORE, ['wake', config.host, config.registKey], (e) => ok(!e)));
+      return send(res, 200, { ok: r });
+    }
+    case '/api/forget': {
+      config = { settings: config.settings };
+      saveConfig(config);
+      return send(res, 200, { ok: true });
+    }
+  }
+  send(res, 404, { error: 'not found' });
+}
+
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname.startsWith('/api/')) {
+    try { return await api(req, res, url); } catch (e) { return send(res, 500, { error: String(e) }); }
+  }
+  const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  const file = path.normalize(path.join(PUBLIC, rel));
+  if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    res.writeHead(404); return res.end('not found');
+  }
+  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
+  fs.createReadStream(file).pipe(res);
+});
+
+// ---------- streaming session: one rpnr-core shared by all viewers ----------
+let session = null; // { proc, audioHeader, lastKey: [frames since keyframe] }
+const viewers = new Set();
+
+function frame(type, payload) {
+  const head = Buffer.alloc(5);
+  head[0] = type;
+  head.writeUInt32LE(payload.length, 1);
+  return Buffer.concat([head, payload]);
+}
+function broadcast(buf) {
+  for (const ws of viewers) if (ws.readyState === 1 && ws.bufferedAmount < 8e6) ws.send(buf);
+}
+function toCore(type, payload) {
+  const p = session?.proc;
+  if (p && p.exitCode === null && p.stdin.writable && !p.stdin.destroyed) p.stdin.write(frame(type, payload));
+}
+
+function startSession(source) {
+  if (session) return;
+  let args;
+  if (source === 'file' && TEST_VIDEO) args = ['file', TEST_VIDEO];
+  else if (config.registKey) args = ['stream', config.host, config.registKey, config.rpKey, config.accountId];
+  else return broadcast(frame(4, Buffer.from(JSON.stringify({ error: 'pair the PS5 first' }))));
+  const s = config.settings;
+  const proc = spawn(CORE, args, {
+    env: { ...process.env, NR_ENABLED: s.nr ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style) },
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+  session = { proc, audioHeader: null, source };
+  let pending = Buffer.alloc(0);
+  proc.stdout.on('data', (chunk) => {
+    pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
+    while (pending.length >= 5) {
+      const len = pending.readUInt32LE(1);
+      if (pending.length < 5 + len) break;
+      const msg = pending.subarray(0, 5 + len);
+      pending = pending.subarray(5 + len);
+      if (msg[0] === 2) session && (session.audioHeader = Buffer.from(msg));
+      if (msg[0] === 4) console.log('[core]', msg.subarray(5).toString());
+      broadcast(Buffer.from(msg));
+    }
+  });
+  proc.stdin.on('error', () => {}); // the core may exit while input is in flight
+  proc.stderr.on('data', (d) => process.stderr.write(d));
+  proc.on('exit', (code) => {
+    console.log('[core] exited', code);
+    if (session?.proc === proc) session = null;
+    broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'ended', code }))));
+  });
+  broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'starting', source: args[0] }))));
+}
+function stopSession() {
+  if (!session) return;
+  toCore(5, Buffer.alloc(0));
+  const p = session.proc;
+  setTimeout(() => p.exitCode === null && p.kill('SIGTERM'), 3000);
+}
+
+const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1 << 16 });
+let idleTimer = null;
+wss.on('connection', (ws) => {
+  viewers.add(ws);
+  clearTimeout(idleTimer);
+  ws.send(frame(4, Buffer.from(JSON.stringify({ hello: publicState() }))));
+  if (session?.audioHeader) ws.send(session.audioHeader);
+  if (session) toCore(3, Buffer.alloc(0)); // a fresh keyframe for the new viewer
+  ws.on('message', (data, isBinary) => {
+    if (isBinary) {
+      const b = Buffer.from(data);
+      if (b[0] === 1 && b.length === 15) toCore(1, b.subarray(1)); // controller state
+      return;
+    }
+    let m;
+    try { m = JSON.parse(String(data)); } catch { return; }
+    if (m.type === 'start') startSession(m.source);
+    else if (m.type === 'stop') stopSession();
+    else if (m.type === 'idr') toCore(3, Buffer.alloc(0));
+    else if (m.type === 'home') toCore(4, Buffer.alloc(0));
+    else if (m.type === 'settings') {
+      const s = config.settings;
+      if (typeof m.nr === 'boolean') s.nr = m.nr;
+      if (Number.isFinite(m.intensity)) s.intensity = Math.min(3, Math.max(0.5, m.intensity));
+      if ([0, 1, 2].includes(m.style)) s.style = m.style;
+      saveConfig(config);
+      toCore(2, Buffer.from(JSON.stringify(s)));
+    }
+  });
+  ws.on('close', () => {
+    viewers.delete(ws);
+    if (!viewers.size) idleTimer = setTimeout(stopSession, 60000); // keep the session through a reload
+  });
+});
+
+process.on('uncaughtException', (e) => console.error('[server]', e));
+server.listen(PORT, () => console.log(`Neural Play One on :${PORT}`));

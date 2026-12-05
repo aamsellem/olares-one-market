@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 800px; overflow: hidden; background: #05060a; color: #fff; font-family: Inter, system-ui, sans-serif; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: .28em; color: #34e0c8; }
+.one { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.12); font-size: 11px; font-weight: 800; letter-spacing: .2em; color: #fff; margin-left: 10px; vertical-align: middle; }
+.tag { position: absolute; white-space: nowrap; z-index: 3; top: 18px; font-size: 11px; font-weight: 800; letter-spacing: .22em; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); }
+.tag.tnr { color: #34e0c8; }
+.tag.og { color: #c9ced8; }

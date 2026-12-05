@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  .copy { position: absolute; left: 0; top: 0; width: 470px; height: 800px; padding: 70px 30px 48px 52px; display: flex; flex-direction: column; }
+  h1 { font-size: 46px; line-height: 1.02; font-weight: 900; letter-spacing: -0.035em; margin: 22px 0 20px; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #34e0c8, #8a6bff); -webkit-background-clip: text; color: transparent; }
+  .sub { font-size: 17px; line-height: 1.5; color: #b7bfcc; }
+  .stats { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  .stat { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid #1d2333; padding-top: 10px; }
+  .stat b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; min-width: 128px; }
+  .stat span { font-size: 13px; color: #8c95a6; }
+  .panel { position: absolute; top: 0; width: 365px; height: 800px; overflow: hidden; }
+  .panel img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .p1 { left: 470px; } .p2 { left: 835px; }
+  .seam { position: absolute; left: 834px; top: 0; width: 2px; height: 800px; background: linear-gradient(#34e0c8, #7b5cff); box-shadow: 0 0 22px #34e0c8; }
+  .lab { position: absolute; bottom: 26px; font-size: 13px; font-weight: 800; letter-spacing: .24em; padding: 8px 12px; border-radius: 8px; background: rgba(0,0,0,.6); }
+  .glow { position: absolute; left: -160px; top: -160px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(123,92,255,.28), transparent 65%); }
+</style></head><body>
+<div class="glow"></div>
+<div class="copy">
+  <div class="kicker">NEURAL PLAY <span class="one">ONE</span></div>
+  <h1>Your PS5.<br><em>Neural&#8209;rendered.</em></h1>
+  <p class="sub">NVIDIA DLSS 5 redraws every frame of your PS5 stream on the Olares One, live, then sends it to your browser.</p>
+  <div class="stats">
+    <div class="stat"><b>7.9 ms</b><span>DLSS 5 per 1080p frame</span></div>
+    <div class="stat"><b>1080p60</b><span>stream from the PS5</span></div>
+    <div class="stat"><b>Any browser</b><span>Mac, PC, iPad, Vision Pro</span></div>
+  </div>
+</div>
+<div class="panel p1"><img src="hg_orig.png"><div class="lab" style="left:20px;color:#c9ced8">ORIGINAL</div></div>
+<div class="panel p2"><img src="hg_nr.png"><div class="lab" style="right:20px;color:#34e0c8">DLSS 5 · LIVE</div></div>
+<div class="seam"></div>
+</body></html>

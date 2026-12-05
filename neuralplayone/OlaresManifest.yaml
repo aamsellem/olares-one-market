@@ -1,0 +1,88 @@
+---
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+
+workloadReplicas:
+  neuralplayone: 1
+
+metadata:
+  name: neuralplayone
+  icon: https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png
+  description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
+  appid: neuralplayone
+  title: Neural Play One
+  version: '0.1.0'
+  categories:
+    - Games
+entrances:
+  - name: neuralplayone
+    port: 8080
+    host: neuralplayone
+    title: Neural Play One
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png
+    openMethod: window
+    authLevel: internal
+spec:
+  versionName: '0.1.0'
+  upgradeDescription: |
+    v0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).
+
+  fullDescription: |
+    Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.
+
+    How it works
+    - The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).
+    - Each frame goes through DLSS 5 neural rendering (NR) on the RTX 5090M: about 8 ms per 1080p frame, then NVENC.
+    - The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back to the PS5.
+
+    What DLSS 5 does here
+    - It works on the final image only, without the game's depth or motion data.
+    - With a clean stream it changes skin, hair and lighting a lot: faces look photographed. Style 1 is the most photographic.
+    - It can rewrite the art direction (hair colour, some clothes) and adds a little temporal noise. Intensity ×2 with style 1 is the recommended setting, and one switch turns it off.
+
+    Setup (once)
+    1. The PS5 IP address (the PS5 must be on the same network, on or in rest mode).
+    2. Sign in to PlayStation Network (to read your account id, as the official Remote Play app does).
+    3. The 8-digit pairing code from the PS5: Settings, System, Remote Play, Pair Device.
+
+    Weights
+    - The DLSS 5 NR weights are not shipped. On first start the app downloads NVIDIA's official RTX Remix 1.6.1 release (about 560 MB) and extracts them on your device.
+
+    Controller
+    - Plug or pair a DualSense with the device that shows the stream (Mac, PC, iPad, Vision Pro); the browser forwards it to the PS5.
+
+  developer: aamsellem
+  website: https://github.com/streetpea/chiaki-ng
+  sourceCode: https://github.com/AirDryingFish/opendlss-nr-client
+  submitter: aamsellem
+  locale:
+    - en-US
+  license:
+    - text: AGPL-3.0 (libchiaki)
+      url: https://github.com/streetpea/chiaki-ng/blob/main/COPYING
+    - text: MIT (opendlss-nr-client)
+      url: https://github.com/AirDryingFish/opendlss-nr-client
+
+  supportArch:
+    - amd64
+  accelerator:
+    - mode: nvidia
+      supportMultiCard: false
+      supportMultiNodes: false
+      requiredCpu: "2"
+      limitedCpu: "8"
+      requiredMemory: 2Gi
+      limitedMemory: 8Gi
+      requiredDisk: 2Gi
+      limitedDisk: 4Gi
+      requiredGPUMemory: 3Gi
+      limitedGPUMemory: 3Gi
+permission:
+  appData: true
+options:
+  apiTimeout: 0
+  dependencies:
+    - name: olares
+      version: '>=1.12.6-0'
+      type: system

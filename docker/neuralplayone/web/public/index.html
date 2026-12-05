@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neural Play One</title>
+<style>
+  :root {
+    --bg: #07090d; --panel: #10141b; --line: #1e2530; --text: #e8edf4; --muted: #8a94a3;
+    --accent: #76b900; --accent2: #2f7cf6; --warn: #f5a524; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; letter-spacing: .02em; }
+  header h1 b { color: var(--accent); }
+  .pill { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--panel);
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .pill.ok { color: var(--accent); border-color: #2c4210; }
+  .pill.err { color: var(--bad); border-color: #4a1d1d; }
+  main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .card p { margin: 4px 0 12px; color: var(--muted); }
+  .step { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: 0; }
+  .num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #1a212c;
+    font-weight: 600; font-size: 13px; }
+  .step.done .num { background: var(--accent); color: #000; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type=text] { background: #0b0f15; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; min-width: 0; flex: 1 1 180px; }
+  .btn { background: #1a212c; border: 1px solid var(--line); border-radius: 9px; padding: 9px 14px; cursor: pointer; }
+  .btn:hover { border-color: #334052; }
+  .btn.primary { background: var(--accent); color: #0a0f02; border-color: transparent; font-weight: 600; }
+  .btn.blue { background: var(--accent2); border-color: transparent; color: #fff; font-weight: 600; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .msg { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+  .msg.err { color: var(--bad); } .msg.ok { color: var(--accent); }
+  #player { position: relative; background: #000; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9;
+    border: 1px solid var(--line); }
+  canvas { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px;
+    background: radial-gradient(ellipse at center, rgba(7,9,13,.55), rgba(7,9,13,.9)); }
+  .overlay.hidden { display: none; }
+  .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    padding: 4px 9px; border-radius: 6px; background: rgba(0,0,0,.6); color: var(--accent); pointer-events: none; }
+  .badge.off { color: var(--muted); }
+  .stats { position: absolute; top: 12px; right: 12px; font: 12px ui-monospace, Menlo, monospace; color: #cfd6df;
+    background: rgba(0,0,0,.55); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  #play:fullscreen { background: #000; display: flex; flex-direction: column; }
+  #play:fullscreen #player { flex: 1; border-radius: 0; border: 0; aspect-ratio: auto; }
+  #play:fullscreen .bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; opacity: .15;
+    transition: opacity .2s; margin: 0; width: max-content; max-width: calc(100vw - 32px); }
+  #play:fullscreen .bar:hover { opacity: 1; }
+  #play:fullscreen > p { display: none; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .switch input { display: none; }
+  .track { width: 38px; height: 22px; border-radius: 99px; background: #2a3341; position: relative; transition: background .15s; }
+  .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transition: transform .15s; }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track::after { transform: translateX(16px); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { background: transparent; border: 0; padding: 7px 11px; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: #1f2835; color: var(--text); }
+  .lbl { color: var(--muted); font-size: 13px; }
+  input[type=range] { accent-color: var(--accent); width: 130px; }
+  .spacer { flex: 1; }
+  .pad { font-size: 12px; color: var(--muted); }
+  .pad.on { color: var(--accent); }
+  @media (max-width: 640px) { main { padding: 10px; } .bar { gap: 10px; } input[type=range] { width: 100px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Neural Play <b>One</b></h1>
+  <span id="pill" class="pill">…</span>
+</header>
+<main>
+  <section id="setup" class="card" hidden>
+    <h2>Associer ta PS5</h2>
+    <p>Une seule fois. Les clés restent sur ton Olares One.</p>
+    <div class="step" id="s1"><div class="num">1</div><div>
+      <b>Adresse IP de la PS5</b>
+      <p>Paramètres → Réseau → Afficher l'état de la connexion. La PS5 doit être allumée ou en mode repos.</p>
+      <div class="row"><input id="host" type="text" placeholder="192.168.1.50" inputmode="decimal">
+        <button class="btn" id="probe">Tester</button></div>
+      <div class="msg" id="m1"></div></div></div>
+    <div class="step" id="s2"><div class="num">2</div><div>
+      <b>Compte PlayStation Network</b>
+      <p>Connecte-toi chez Sony. Tu arrives sur une page blanche « redirect » : copie son adresse complète et colle-la ici.</p>
+      <div class="row"><button class="btn blue" id="psn">Se connecter à PSN</button></div>
+      <div class="row" style="margin-top:8px"><input id="code" type="text" placeholder="https://remoteplay.dl.playstation.net/remoteplay/redirect?code=…">
+        <button class="btn" id="sendcode">Valider</button></div>
+      <div class="msg" id="m2"></div></div></div>
+    <div class="step" id="s3"><div class="num">3</div><div>
+      <b>Code d'association</b>
+      <p>Sur la PS5 : Paramètres → Système → Lecture à distance → Associer un appareil. Entre le code à 8 chiffres.</p>
+      <div class="row"><input id="pin" type="text" placeholder="12345678" inputmode="numeric" maxlength="9">
+        <button class="btn primary" id="register">Associer</button></div>
+      <div class="msg" id="m3"></div></div></div>
+  </section>
+
+  <section id="play" hidden>
+    <div id="player">
+      <canvas id="screen" width="1920" height="1080"></canvas>
+      <div id="badge" class="badge">DLSS 5</div>
+      <div id="stats" class="stats" hidden></div>
+      <div id="overlay" class="overlay"><div>
+        <div id="otitle" style="font-size:18px;font-weight:600;margin-bottom:6px">PS5 prête</div>
+        <div id="osub" class="msg" style="margin-bottom:14px">Branche ta manette sur cet appareil, puis lance.</div>
+        <div class="row" style="justify-content:center">
+          <button class="btn primary" id="start">Jouer</button>
+          <button class="btn" id="wake">Réveiller la PS5</button>
+          <button class="btn" id="demo" hidden>Démo vidéo</button>
+        </div></div></div>
+    </div>
+    <div class="bar">
+      <label class="switch"><input id="nr" type="checkbox" checked><span class="track"></span><b>DLSS 5</b></label>
+      <span class="lbl">Intensité</span>
+      <input id="intensity" type="range" min="1" max="2.5" step="0.25" value="2"><span id="ival" class="lbl">×2</span>
+      <span class="lbl">Style</span>
+      <span class="seg" id="style"><button data-v="0">Aucun</button><button data-v="1">1</button><button data-v="2">2</button></span>
+      <span class="spacer"></span>
+      <span id="pad" class="pad">Pas de manette</span>
+      <button class="btn" id="ps" title="Bouton PS">PS</button>
+      <button class="btn" id="fs">Plein écran</button>
+      <button class="btn" id="stop">Arrêter</button>
+    </div>
+    <p class="msg" style="margin-top:10px">Clavier : flèches = croix directionnelle, Entrée = ✕, Échap = ○, Z/Q/S/D = stick gauche.
+      <a href="#" id="forget" style="color:var(--muted)">Oublier la PS5</a></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
