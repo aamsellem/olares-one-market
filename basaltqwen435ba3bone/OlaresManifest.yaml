@@ -9,10 +9,10 @@ workloadReplicas:
 metadata:
   name: basaltqwen435ba3bone
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen435ba3bone.png
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.8'
+  version: '1.0.9'
   categories:
     - Chat & Agents
   tags:
@@ -42,8 +42,15 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.6.2-anaelith.13'
+  versionName: '0.6.2-anaelith.15'
   upgradeDescription: |
+    v1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an
+    int8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the
+    previous revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850
+    t/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.
+    Long conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).
+    Short answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).
+    Basalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.
     v1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one
     reuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send
     the same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of
@@ -86,7 +93,7 @@ spec:
     3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a
     native 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.
 
-    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 43.0 GiB) converted from RadixArk's NVFP4
+    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 44.3 GiB) converted from RadixArk's NVFP4
     checkpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,
     measured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory
     at start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes
@@ -107,9 +114,9 @@ spec:
     - basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with
       the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)
     - tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16
-    - prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K
+    - prompt read (1.0.9, anaelith 0.6.2-anaelith.15): 14,850 t/s at 16K tokens, 14,400 at 64K (8,700 and 8,400 with 1.0.8)
     - 1M-token context on the card: 23.2 GB of GPU memory at most
-    - a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s; three codes
+    - 1.0.9 after a 64K-token prompt: 227 t/s; after 200K: 209 t/s (1.0.8: a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s); three codes
       hidden at 10, 50 and 90 % of the text found both times
     - a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the
       first time)
@@ -120,7 +127,7 @@ spec:
     /v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay
     internal to your Olares.
 
-    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (43.0 GiB) into the shared
+    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (44.3 GiB) into the shared
     Hugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.
 
   developer: aamsellem
@@ -167,7 +174,7 @@ envs:
     type: string
     editable: false
     applyOnChange: false
-    default: "hf://aurel92/Qwen4-35B-A3B-Basalt --revision 3b7fc1762826fa16083b788e6ca675edd24d6efb --include Qwen4-35B-A3B-NVFP4.basalt"
+    default: "hf://aurel92/Qwen4-35B-A3B-Basalt --revision 15029be72eb5cdbab2d9539bb43e86755e5bab76 --include Qwen4-35B-A3B-NVFP4.basalt"
     description: "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository."
   - envName: MODEL_NAME
     required: true

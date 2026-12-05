@@ -88,7 +88,7 @@ spec:
               name: hf-cache
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.13-cuda13"
+          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.15-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:
@@ -111,6 +111,10 @@ spec:
               value: {{ $oe.MODEL_SOURCE | default "" | quote }}
             - name: ENGINE_ARGS
               value: {{ $oe.ENGINE_ARGS | default "" | quote }}
+            # The pack holds the dense projections twice (Q6_K / Q8_0 and int8): the prompt reads the int8 copy on tensor
+            # cores, decode keeps the Q6_K blocks, faster on this card's 896 GB/s than the int8 rows.
+            - name: BASALT_I8_DECODE
+              value: "0"
             - name: CUDA_DEVICE_MEMORY_LIMIT_0
               value: "30000m"
           ports:

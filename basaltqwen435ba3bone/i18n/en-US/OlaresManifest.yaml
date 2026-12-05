@@ -1,9 +1,16 @@
 metadata:
   title: Anaelith Qwen4 35B-A3B
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an
+    int8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the
+    previous revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850
+    t/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.
+    Long conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).
+    Short answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).
+    Basalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.
     v1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one
     reuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send
     the same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of

@@ -1,6 +1,6 @@
 {
-  "hash": "03aff8581a57b052fb0ff2c142cdb49f",
-  "generated_at": 1796425825288,
+  "hash": "04275fbbd023ad7336fed044a233c9de",
+  "generated_at": 1796480194925,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -54,7 +54,7 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -73,7 +73,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -92,7 +92,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -111,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -130,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -149,17 +149,17 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
       "name": "basaltqwen435ba3bone",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "category": "Chat & Agents",
       "categories": [
         "Chat & Agents"
       ],
-      "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router",
+      "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen435ba3bone.png",
       "screenshots": null,
       "tags": [
@@ -168,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -187,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -206,7 +206,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -225,7 +225,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -244,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -263,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -282,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -301,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -320,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -339,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -358,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -377,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -396,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -415,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -434,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -453,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -472,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -491,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -510,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -529,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -548,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -567,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -586,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -605,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -624,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -643,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -662,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -681,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -700,7 +700,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -719,7 +719,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -738,7 +738,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -757,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -776,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -795,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -814,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -833,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -852,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -871,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -890,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -909,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -928,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -947,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -966,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -985,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1004,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1023,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1042,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1061,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     }
   },
   "details": {
@@ -1180,7 +1180,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1190,7 +1190,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1324,7 +1324,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1334,7 +1334,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1493,14 +1493,14 @@
           "appName": "aerisstudio",
           "version": "0.4.49",
           "versionName": "0.4.49",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -1741,7 +1741,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1751,7 +1751,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -1992,7 +1992,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2002,7 +2002,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2243,7 +2243,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2253,7 +2253,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -2494,7 +2494,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2504,7 +2504,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -2745,7 +2745,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2755,7 +2755,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -2784,7 +2784,7 @@
           "type": "string",
           "editable": false,
           "applyOnChange": false,
-          "default": "hf://aurel92/Qwen4-35B-A3B-Basalt --revision 3b7fc1762826fa16083b788e6ca675edd24d6efb --include Qwen4-35B-A3B-NVFP4.basalt",
+          "default": "hf://aurel92/Qwen4-35B-A3B-Basalt --revision 15029be72eb5cdbab2d9539bb43e86755e5bab76 --include Qwen4-35B-A3B-NVFP4.basalt",
           "description": "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository."
         },
         {
@@ -2882,18 +2882,18 @@
           }
         }
       ],
-      "chartName": "basaltqwen435ba3bone-1.0.8.tgz",
+      "chartName": "basaltqwen435ba3bone-1.0.9.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen435ba3bone.png",
-      "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router",
+      "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router",
       "appID": "3aaa1ee0",
       "title": "Anaelith Qwen4 35B-A3B",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "categories": [
         "Chat & Agents"
       ],
-      "versionName": "0.6.2-anaelith.13",
-      "fullDescription": "Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the\nanaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support\n(jesdga95/basalt#1263) merged in. A mixture of experts with\n3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a\nnative 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.\n\nThe model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 43.0 GiB) converted from RadixArk's NVFP4\ncheckpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,\nmeasured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory\nat start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes\n(`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter\n(RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one\nof them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head\ninstead.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its\nstatus and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model\nConsole; saving restarts the engine.\n\nMeasured on the Olares One (2026-12-04, int8 KV cache, drafting on):\n- decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /\n  353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French\n  249 / 251\n- basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with\n  the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)\n- tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16\n- prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K\n- 1M-token context on the card: 23.2 GB of GPU memory at most\n- a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s; three codes\n  hidden at 10, 50 and 90 % of the text found both times\n- a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the\n  first time)\n- tool calling: two parallel calls and the round trip with their results; images described in about half a second\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page\n(web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without\n/v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first. The first start downloads the model (43.0 GiB) into the shared\nHugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.\n",
-      "upgradeDescription": "v1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n",
+      "versionName": "0.6.2-anaelith.15",
+      "fullDescription": "Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the\nanaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support\n(jesdga95/basalt#1263) merged in. A mixture of experts with\n3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a\nnative 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.\n\nThe model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 44.3 GiB) converted from RadixArk's NVFP4\ncheckpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,\nmeasured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory\nat start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes\n(`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter\n(RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one\nof them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head\ninstead.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its\nstatus and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model\nConsole; saving restarts the engine.\n\nMeasured on the Olares One (2026-12-04, int8 KV cache, drafting on):\n- decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /\n  353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French\n  249 / 251\n- basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with\n  the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)\n- tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16\n- prompt read (1.0.9, anaelith 0.6.2-anaelith.15): 14,850 t/s at 16K tokens, 14,400 at 64K (8,700 and 8,400 with 1.0.8)\n- 1M-token context on the card: 23.2 GB of GPU memory at most\n- 1.0.9 after a 64K-token prompt: 227 t/s; after 200K: 209 t/s (1.0.8: a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s); three codes\n  hidden at 10, 50 and 90 % of the text found both times\n- a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the\n  first time)\n- tool calling: two parallel calls and the round trip with their results; images described in about half a second\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page\n(web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without\n/v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first. The first start downloads the model (44.3 GiB) into the shared\nHugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.\n",
+      "upgradeDescription": "v1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/basaltqwen435ba3bone-bento.png"
       ],
@@ -2976,12 +2976,12 @@
         "en-US": {
           "metadata": {
             "title": "Anaelith Qwen4 35B-A3B",
-            "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 518 t/s on code and 542 on JSON with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+            "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
           },
           "entrances": null,
           "spec": {
             "fullDescription": "Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the\nanaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support\n(jesdga95/basalt#1263) merged in. A mixture of experts with\n3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a\nnative 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.\n\nThe model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 43.0 GiB) converted from RadixArk's NVFP4\ncheckpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,\nmeasured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory\nat start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes\n(`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter\n(RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one\nof them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head\ninstead.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its\nstatus and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model\nConsole; saving restarts the engine.\n\nMeasured on the Olares One (2026-12-04, int8 KV cache, drafting on):\n- decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /\n  353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French\n  249 / 251\n- basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with\n  the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)\n- tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16\n- prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K\n- 1M-token context on the card: 23.2 GB of GPU memory at most\n- a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s; three codes\n  hidden at 10, 50 and 90 % of the text found both times\n- a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the\n  first time)\n- tool calling: two parallel calls and the round trip with their results; images described in about half a second\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page\n(web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without\n/v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first. The first start downloads the model (43.0 GiB) into the shared\nHugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.\n",
-            "upgradeDescription": "v1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n"
+            "upgradeDescription": "v1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n"
           }
         }
       },
@@ -2994,9 +2994,9 @@
       "versionHistory": [
         {
           "appName": "basaltqwen435ba3bone",
-          "version": "1.0.8",
-          "versionName": "0.6.2-anaelith.13",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "version": "1.0.9",
+          "versionName": "0.6.2-anaelith.15",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3006,7 +3006,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3247,7 +3247,7 @@
           "appName": "basaltqwen4uncensoredone",
           "version": "1.0.0",
           "versionName": "0.6.2-anaelith.13",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3257,7 +3257,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -3374,7 +3374,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3384,7 +3384,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -3549,7 +3549,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.14",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3559,7 +3559,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -3676,7 +3676,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3686,7 +3686,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -3820,7 +3820,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3830,7 +3830,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -3947,7 +3947,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3957,7 +3957,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -4074,7 +4074,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4084,7 +4084,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -4222,7 +4222,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4232,7 +4232,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -4358,7 +4358,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4368,7 +4368,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -4494,7 +4494,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4504,7 +4504,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -4630,7 +4630,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4640,7 +4640,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -4766,7 +4766,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4776,7 +4776,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -4906,7 +4906,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4916,7 +4916,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5037,7 +5037,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5047,7 +5047,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -5164,7 +5164,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5174,7 +5174,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -5458,7 +5458,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5468,7 +5468,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -5585,7 +5585,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5595,7 +5595,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -5712,7 +5712,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5722,7 +5722,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -5848,7 +5848,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5858,7 +5858,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -5984,7 +5984,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5994,7 +5994,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -6120,7 +6120,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6130,7 +6130,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -6256,7 +6256,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6266,7 +6266,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -6392,7 +6392,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6402,7 +6402,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -6528,7 +6528,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6538,7 +6538,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -6664,7 +6664,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6674,7 +6674,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -6791,7 +6791,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6801,7 +6801,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -6927,7 +6927,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6937,7 +6937,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -7071,7 +7071,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7081,7 +7081,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -7198,7 +7198,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7208,7 +7208,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -7325,7 +7325,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7335,7 +7335,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -7452,7 +7452,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7462,7 +7462,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -7579,7 +7579,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7589,7 +7589,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -7715,7 +7715,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7725,7 +7725,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -7842,7 +7842,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7852,7 +7852,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -7969,7 +7969,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7979,7 +7979,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -8105,7 +8105,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8115,7 +8115,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -8262,7 +8262,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8272,7 +8272,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -8402,7 +8402,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8412,7 +8412,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -8546,7 +8546,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8556,7 +8556,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -8690,7 +8690,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8700,7 +8700,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -8834,7 +8834,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8844,7 +8844,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -8961,7 +8961,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8971,7 +8971,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -9088,7 +9088,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9098,7 +9098,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -9224,7 +9224,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9234,7 +9234,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -9351,7 +9351,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9361,7 +9361,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -9478,7 +9478,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9488,7 +9488,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -9605,7 +9605,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-04T23:10:25.288000000Z",
+          "mergedAt": "2026-12-05T14:16:34.925000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9615,7 +9615,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-04T23:10:25.288000000Z"
+      "updated_at": "2026-12-05T14:16:34.925000000Z"
     }
   },
   "latest": [
