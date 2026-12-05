@@ -76,6 +76,7 @@ $('style').onclick = (e) => { if (e.target.dataset.v) pushSettings({ style: Numb
 const canvas = $('screen');
 const ctx2d = canvas.getContext('2d', { alpha: false, desynchronized: true });
 let ws = null, decoder = null, needKey = true, audio = null;
+let decErrors = [], softDecode = false;  // repeated decoder errors (Safari): fall back to software decoding
 const wsSend = (d) => ws && ws.readyState === 1 && ws.send(d);
 
 function overlay(show, title, sub) {
@@ -93,11 +94,25 @@ function newDecoder() {
       frame.close();
       shown++;
     },
-    error: (e) => { console.warn('decoder', e); needKey = true; decoder = null; wsSend(JSON.stringify({ type: 'idr' })); },
+    error: (e) => {
+      console.warn('decoder', e);
+      const now = performance.now();
+      decErrors = decErrors.filter((t0) => now - t0 < 10000).concat(now);
+      if (decErrors.length >= 3) softDecode = true;
+      dropDecoder();
+      askIdr();
+    },
   });
-  d.configure({ codec: 'avc1.64002A', optimizeForLatency: true, hardwareAcceleration: 'prefer-hardware' });
+  d.configure({ codec: 'avc1.64002A', optimizeForLatency: true, hardwareAcceleration: softDecode ? 'prefer-software' : 'prefer-hardware' });
   needKey = true;
   return d;
+}
+
+// Always close a decoder before replacing it: an abandoned hardware decoder per error is what crashes Safari.
+function dropDecoder() {
+  if (decoder) { try { if (decoder.state !== 'closed') decoder.close(); } catch {} }
+  decoder = null;
+  needKey = true;
 }
 
 function connect(source) {
@@ -123,15 +138,15 @@ function askIdr() { const n = performance.now(); if (n - lastAsk > 500) { lastAs
 function onVideo(p, view) {
   const key = p[0] === 1;
   const pts = Number(view.getBigUint64(6, true));
+  if (needKey && !key) return;  // (re)start only on a keyframe
   if (!decoder || decoder.state === 'closed') decoder = newDecoder();
   if (!decoder) return;
-  if (needKey && !key) return;
   if (decoder.decodeQueueSize > 2 && !key) { needKey = true; askIdr(); return; } // behind: skip to the next keyframe
   needKey = false;
   received++;
   try {
     decoder.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: pts, data: p.subarray(9) }));
-  } catch (e) { needKey = true; wsSend(JSON.stringify({ type: 'idr' })); }
+  } catch (e) { dropDecoder(); askIdr(); }
   if (received === 1) overlay(false);
 }
 
@@ -148,7 +163,7 @@ function onStatus(s) {
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
   if (s.session === 'quit') overlay(true, t('sess.ended'), s.detail || s.reason || '');
-  if (s.session === 'ended') { overlay(true, t('sess.ended'), ''); decoder = null; }
+  if (s.session === 'ended') { overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
   if (s.error) overlay(true, t('err.title'), te(s.error));
 }
@@ -158,14 +173,21 @@ function onAudioHeader(h) {
   if (!('AudioDecoder' in window)) return;
   audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 };
   audio.dec?.close?.();
+  audio.pending = []; audio.pendingFrames = 0;
   audio.dec = new AudioDecoder({
     output: (data) => {
-      const a = audio.ctx, n = data.numberOfFrames, ch = data.numberOfChannels;
-      const buf = a.createBuffer(ch, n, data.sampleRate);
-      for (let c = 0; c < ch; c++) data.copyTo(buf.getChannelData(c), { planeIndex: c, format: 'f32-planar' });
+      const ch = data.numberOfChannels, n = data.numberOfFrames;
+      const planes = [];
+      for (let c = 0; c < ch; c++) { const p = new Float32Array(n); data.copyTo(p, { planeIndex: c, format: 'f32-planar' }); planes.push(p); }
+      const rate = data.sampleRate;
       data.close();
+      audio.pending.push(planes); audio.pendingFrames += n;
+      if (audio.pendingFrames < rate * 0.04) return;  // schedule ~40 ms at a time
+      const a = audio.ctx, buf = a.createBuffer(ch, audio.pendingFrames, rate);
+      for (let c = 0; c < ch; c++) { let o = 0; const dst = buf.getChannelData(c); for (const pl of audio.pending) { dst.set(pl[c], o); o += pl[c].length; } }
+      audio.pending = []; audio.pendingFrames = 0;
       const now = a.currentTime;
-      if (audio.at < now + 0.02 || audio.at > now + 0.25) audio.at = now + 0.05; // resync on drift
+      if (audio.at < now + 0.02 || audio.at > now + 0.3) audio.at = now + 0.06; // resync on drift
       const src = a.createBufferSource();
       src.buffer = buf; src.connect(a.destination); src.start(audio.at);
       audio.at += buf.duration;
@@ -238,7 +260,7 @@ function begin(source) {
   // The AudioContext must be created and resumed inside this click.
   try { audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 }; audio.ctx.resume(); } catch {}
   overlay(true, t('sess.connecting'), '');
-  decoder = null;
+  dropDecoder();
   connect(source);
 }
 $('start').onclick = () => begin('ps5');
@@ -255,5 +277,32 @@ $('fs').onclick = () => {
 };
 document.addEventListener('fullscreenchange', () => { $('fs').textContent = t(document.fullscreenElement ? 'btn.fsExit' : 'btn.fs'); });
 
+// ---------- relay detection: recommend the local address when we come through the Olares cloud ----------
+async function checkNetwork() {
+  const net = state.net;
+  const force = new URLSearchParams(location.search).get('net') === 'relay'; // diagnostics: always show the hint
+  if (!net || (!force && !location.hostname.endsWith('.olares.com'))) return;
+  try { if (!force && localStorage.getItem('npo.netDismissed') === location.hostname) return; } catch {}
+  const rtts = [];
+  for (let i = 0; i < 5; i++) {
+    const t0 = performance.now();
+    try { await fetch('api/ping', { cache: 'no-store' }); rtts.push(performance.now() - t0); } catch { return; }
+  }
+  rtts.sort((x, y) => x - y);
+  const rtt = Math.round(rtts[2]);
+  const relayed = force || !net.clientPrivate || rtt > 15;
+  if (!relayed) return;
+  $('netRtt').textContent = '(' + t('net.rtt', { ms: rtt }) + ')';
+  $('netLocal').textContent = net.localUrl; $('netLocal').href = net.localUrl;
+  $('netLocal').parentElement.hidden = !net.localUrl;
+  $('netHosts').textContent = net.hostsLine;
+  $('netHostsRow').hidden = !net.hostsLine;
+  $('net').hidden = false;
+}
+$('netCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('netHosts').textContent); $('netCopy').textContent = t('net.copied'); } catch {}
+};
+$('netDismiss').onclick = () => { $('net').hidden = true; try { localStorage.setItem('npo.netDismissed', location.hostname); } catch {} };
+
 applyI18n();
-refresh();
+refresh().then(checkNetwork);

@@ -59,6 +59,17 @@ function send(res, code, obj) {
   res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
   res.end(JSON.stringify(obj));
 }
+// Where the browser reaches us from: the Olares relay (internet) or the home network.
+const isPrivate = (ip) => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|::1$|fc|fd|fe80)/i.test(ip || '');
+function network(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const clientIp = (req.headers['x-real-ip'] || fwd[0] || req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
+  const localHost = host.endsWith('.olares.com') ? host.replace(/\.olares\.com$/, '.olares.local') : '';
+  return { clientIp, clientPrivate: isPrivate(clientIp), host, localUrl: localHost ? `https://${localHost}/` : '',
+    hostsLine: host && process.env.HOST_IP ? `${process.env.HOST_IP} ${host}` : '', hostIp: process.env.HOST_IP || '' };
+}
+
 function publicState() {
   return {
     host: config.host || '',
@@ -75,7 +86,9 @@ async function api(req, res, url) {
   const body = req.method === 'POST' ? await readBody(req) : {};
   switch (url.pathname) {
     case '/api/state':
-      return send(res, 200, publicState());
+      return send(res, 200, { ...publicState(), net: network(req) });
+    case '/api/ping':
+      return send(res, 200, { t: Date.now() });
     case '/api/psn/login-url':
       return send(res, 200, { url: loginUrl() });
     case '/api/psn/code': {

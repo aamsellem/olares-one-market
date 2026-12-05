@@ -83,6 +83,11 @@
   .padstate { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: #0b0f15; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .padstate.on { color: var(--accent); border-color: #2c4210; }
   button.pad { background: transparent; border: 1px dashed var(--line); border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+  .net { background: #1d1708; border: 1px solid #5a4410; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .net b { color: var(--warn); }
+  .net p { margin: 6px 0; color: #d6cfbf; font-size: 14px; }
+  .net code { display: inline-block; background: #0b0f15; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: 13px; word-break: break-all; }
+  .net a { color: #8fd3ff; word-break: break-all; }
   @media (max-width: 640px) { main { padding: 10px; } .bar { gap: 10px; } input[type=range] { width: 100px; } }
 </style>
 </head>
@@ -92,6 +97,15 @@
   <span id="pill" class="pill">…</span>
 </header>
 <main>
+  <section id="net" class="net" hidden>
+    <b data-i18n="net.title"></b> <span id="netRtt" class="lbl"></span>
+    <p data-i18n="net.why"></p>
+    <p><span data-i18n="net.local"></span><br><a id="netLocal" href="#"></a></p>
+    <p id="netHostsRow"><span data-i18n="net.hosts"></span><br><code id="netHosts"></code>
+      <button class="btn" id="netCopy" data-i18n="net.copy"></button></p>
+    <p class="lbl" data-i18n="net.browser"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="netDismiss" data-i18n="net.dismiss"></button></div>
+  </section>
   <section id="setup" class="card" hidden>
     <h2 data-i18n="setup.title"></h2>
     <p data-i18n="setup.lead"></p>
