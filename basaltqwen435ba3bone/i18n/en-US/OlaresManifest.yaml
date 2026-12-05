@@ -1,6 +1,6 @@
 metadata:
   title: Anaelith Qwen4 35B-A3B
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — prompts read at 14,800 t/s, 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
