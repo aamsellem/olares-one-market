@@ -88,7 +88,7 @@ spec:
               name: hf-cache
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.15-cuda13"
+          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.16-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:

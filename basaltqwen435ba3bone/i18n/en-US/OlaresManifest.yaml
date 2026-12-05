@@ -4,6 +4,11 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine
+    restart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch
+    merged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with
+    the app's settings: prompts read about 70 % faster than 1.0.8 (14,850 t/s at 16K tokens), code 2 % faster (453 t/s
+    over eight code prompts, 445 with 1.0.8), long conversations at the same speed (215 t/s after 64K, 185 after 200K).
     v1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an
     int8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the
     previous revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850
