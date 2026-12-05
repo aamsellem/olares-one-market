@@ -86,6 +86,8 @@ const I18N = {
     'sess.connected': 'Connected',
     'sess.firstFrames': 'First frames…',
     'sess.ended': 'Session ended',
+    'sess.retrying': 'Reconnecting… ({n}/{max})',
+    'sess.retryingHint': 'The PS5 is releasing the previous session.',
     'err.title': 'Error',
     'keys.hint': 'Keyboard: arrows = D-pad, Enter = ✕, Esc = ○, W/A/S/D = left stick.',
     err: {},
@@ -175,6 +177,8 @@ const I18N = {
     'sess.connected': 'Connectée',
     'sess.firstFrames': 'Premières images…',
     'sess.ended': 'Session terminée',
+    'sess.retrying': 'Reconnexion… ({n}/{max})',
+    'sess.retryingHint': 'La PS5 libère la session précédente.',
     'err.title': 'Erreur',
     'keys.hint': 'Clavier : flèches = croix directionnelle, Entrée = ✕, Échap = ○, Z/Q/S/D = stick gauche.',
     err: {
@@ -283,6 +287,8 @@ const I18N = {
     'sess.connected': '已连接',
     'sess.firstFrames': '正在接收画面…',
     'sess.ended': '会话已结束',
+    'sess.retrying': '正在重新连接…（{n}/{max}）',
+    'sess.retryingHint': 'PS5 正在释放上一个会话。',
     'err.title': '错误',
     'keys.hint': '键盘：方向键 = 十字键，Enter = ✕，Esc = ○，W/A/S/D = 左摇杆。',
     err: {

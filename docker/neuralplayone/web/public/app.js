@@ -166,7 +166,8 @@ function onStatus(s) {
   }
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
-  if (s.session === 'quit') overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  if (s.session === 'quit' && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  if (s.session === 'retrying') { overlay(true, t('sess.retrying', { n: s.attempt, max: s.max }), t('sess.retryingHint')); dropDecoder(); }
   if (s.session === 'ended') { overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
   if (s.error) overlay(true, t('err.title'), te(s.error));

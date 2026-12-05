@@ -25,12 +25,16 @@ RUN git clone -q https://github.com/AirDryingFish/opendlss-nr-client.git onr && 
 
 # libchiaki, pinned (AGPL-3.0). PS5 firmware 14.x answers with lower-case HTTP headers (rp-nonce,
 # rp-application-reason): match header names case-insensitively, or every session request fails as "unknown".
+# The UDP socket asked for a 100 KB receive buffer (the protocol window); ask for 4 MB and let the kernel
+# cap it at net.core.rmem_max (twice what it was on the One), so a keyframe burst is not dropped.
 ARG CHIAKI_COMMIT=43728af2
 RUN git clone -q --recursive https://github.com/streetpea/chiaki-ng.git chiaki && cd chiaki && git checkout -q ${CHIAKI_COMMIT} \
  && git submodule update -q --init --recursive \
  && for f in lib/src/session.c lib/src/ctrl.c lib/src/discovery.c lib/src/regist.c; do \
       sed -i 's/strcmp(header->key,/strcasecmp(header->key,/g' $f; \
       grep -q '#include <strings.h>' $f || sed -i '0,/#include/s//#include <strings.h>\n#include/' $f; done \
+ && sed -i 's/const int rcvbuf_val = takion->a_rwnd;/const int rcvbuf_val = 4 << 20;/' lib/src/takion.c \
+ && test $(grep -c 'rcvbuf_val = 4 << 20' lib/src/takion.c) = 2 \
  && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHIAKI_ENABLE_TESTS=OFF -DCHIAKI_ENABLE_CLI=OFF \
       -DCHIAKI_ENABLE_GUI=OFF -DCHIAKI_ENABLE_STEAM_SHORTCUT=OFF -DCHIAKI_GUI_ENABLE_SDL_GAMECONTROLLER=OFF \
       -DCHIAKI_ENABLE_STEAMDECK_NATIVE=OFF -DCHIAKI_ENABLE_SETSU=OFF -DCHIAKI_ENABLE_RUDP=OFF \
@@ -46,7 +50,7 @@ RUN O=/src/onr C=/src/chiaki B=/src/chiaki/build \
       $O/src/vk_context.cpp $O/src/kernels.cpp $O/src/nr_graph.cpp $O/src/nr_model.cpp $O/src/reference.cpp /tmp/volk.o \
       $B/lib/libchiaki.a $B/third-party/nanopb/libprotobuf-nanopb.a $B/third-party/libjerasure.a $B/third-party/libgf_complete.a \
       $(ls $B/third-party/curl/lib/libcurl.a 2>/dev/null) \
-      -lavformat -lavcodec -lswscale -lavutil -lssl -lcrypto -lopus -ljson-c -lminiupnpc -levent -lnghttp2 -lz -ldl -lpthread \
+      -lavformat -lavcodec -lswscale -lavutil -lssl -lcrypto -lopus -ljson-c -lminiupnpc -levent -lnghttp2 -lz -ldl -lpthread -rdynamic \
       -o /src/rpnr-core \
  && mkdir -p /out/bin /out/data /out/model-scripts \
  && cp /src/rpnr-core /out/bin/ && cp -r $O/build/shaders $O/build/ptx /out/ && cp -r $O/build/data/shaders /out/data/ \

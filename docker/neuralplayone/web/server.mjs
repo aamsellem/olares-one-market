@@ -206,8 +206,14 @@ function toCore(type, payload) {
   if (p && p.exitCode === null && p.stdin.writable && !p.stdin.destroyed) p.stdin.write(frame(type, payload));
 }
 
+// The core crashing, or the PS5 still holding the previous session for a few seconds ("Remote Play
+// on Console is already in use"), restarts the session on its own while someone is watching.
+const RETRY_MAX = 15;
+let retries = 0, retryTimer = null, stopping = false;
 function startSession(source) {
   if (session) return;
+  clearTimeout(retryTimer);
+  stopping = false;
   let args;
   if (source === 'file' && TEST_VIDEO) args = ['file', TEST_VIDEO];
   else if (config.registKey) args = ['stream', config.host, config.registKey, config.rpKey, config.accountId];
@@ -227,7 +233,12 @@ function startSession(source) {
       const msg = pending.subarray(0, 5 + len);
       pending = pending.subarray(5 + len);
       if (msg[0] === 2) session && (session.audioHeader = Buffer.from(msg));
-      if (msg[0] === 4) console.log('[core]', msg.subarray(5).toString());
+      if (msg[0] === 4) {
+        const text = msg.subarray(5).toString();
+        console.log('[core]', text);
+        if (session && text.includes('"session":"quit"')) session.quitReason = text;
+        if (text.includes('"session":"connected"')) retries = 0;
+      }
       broadcast(Buffer.from(msg));
     }
   });
@@ -235,12 +246,25 @@ function startSession(source) {
   proc.stderr.on('data', (d) => process.stderr.write(d));
   proc.on('exit', (code) => {
     console.log('[core] exited', code);
+    const quit = session?.proc === proc ? session.quitReason || '' : '';
     if (session?.proc === proc) session = null;
+    const retry = !stopping && viewers.size && retries < RETRY_MAX && source !== 'file'
+      && (code !== 0 || /already in use|Stream Connection/i.test(quit));
+    if (retry) {
+      retries++;
+      broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'retrying', attempt: retries, max: RETRY_MAX }))));
+      retryTimer = setTimeout(() => startSession(source), 3000);
+      return;
+    }
+    retries = 0;
     broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'ended', code }))));
   });
   broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'starting', source: args[0] }))));
 }
 function stopSession() {
+  stopping = true;
+  clearTimeout(retryTimer);
+  retries = 0;
   if (!session) return;
   toCore(5, Buffer.alloc(0));
   const p = session.proc;

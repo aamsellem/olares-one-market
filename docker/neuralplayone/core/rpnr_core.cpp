@@ -30,6 +30,8 @@ extern "C" {
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <execinfo.h>
+#include <csignal>
 #include <unistd.h>
 
 #include <atomic>
@@ -54,14 +56,53 @@ using Clock = std::chrono::steady_clock;
 constexpr uint32_t W = 1920, H = 1080;
 
 // ---------- framed stdout / stdin ----------
+// Messages go through a queue drained by one writer thread: libchiaki calls the audio callback on the
+// thread that reads the PS5's UDP socket, and a blocking pipe write there (behind a 300 KB keyframe)
+// let the socket's 200 KB receive buffer overflow, which showed up as lost frames and stutter.
 std::mutex outMutex;
+std::condition_variable outCv;
+std::deque<std::vector<uint8_t>> outQueue;
+size_t outBytes = 0;
+bool outDropVideo = false;
+void writerLoop() {
+  for (;;) {
+    std::vector<uint8_t> msg;
+    {
+      std::unique_lock<std::mutex> lock(outMutex);
+      outCv.wait(lock, [] { return !outQueue.empty(); });
+      msg.swap(outQueue.front());
+      outQueue.pop_front();
+      outBytes -= msg.size();
+    }
+    fwrite(msg.data(), 1, msg.size(), stdout);
+    fflush(stdout);
+    outCv.notify_all();
+  }
+}
 void emit(uint8_t type, const void* a, size_t na, const void* b = nullptr, size_t nb = 0) {
-  std::lock_guard<std::mutex> lock(outMutex);
+  static std::once_flag started;
+  std::call_once(started, [] { std::thread(writerLoop).detach(); });
   uint32_t len = uint32_t(na + nb);
+  std::vector<uint8_t> msg(5 + len);
   uint8_t head[5] = {type, uint8_t(len), uint8_t(len >> 8), uint8_t(len >> 16), uint8_t(len >> 24)};
-  fwrite(head, 1, 5, stdout);
-  if (na) fwrite(a, 1, na, stdout);
-  if (nb) fwrite(b, 1, nb, stdout);
+  std::memcpy(msg.data(), head, 5);
+  if (na) std::memcpy(msg.data() + 5, a, na);
+  if (nb) std::memcpy(msg.data() + 5 + na, b, nb);
+  std::lock_guard<std::mutex> lock(outMutex);
+  if (type == 1) {  // the reader stalled: skip video up to the next keyframe rather than queue it
+    const bool key = na && static_cast<const uint8_t*>(a)[0] == 1;
+    if (outBytes > (4u << 20)) outDropVideo = true;
+    if (outDropVideo && !key) return;
+    outDropVideo = false;
+  }
+  outBytes += msg.size();
+  outQueue.push_back(std::move(msg));
+  outCv.notify_all();
+}
+void flushOut() {  // before _exit: let the last status messages out (at most 1 s)
+  std::unique_lock<std::mutex> lock(outMutex);
+  outCv.wait_for(lock, std::chrono::seconds(1), [] { return outQueue.empty(); });
+  lock.unlock();
   fflush(stdout);
 }
 void status(const std::string& json) { emit(4, json.data(), json.size()); }
@@ -555,7 +596,7 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
   chiaki_session_join(&session);
   chiaki_session_fini(&session);
   pipeline.stop();
-  fflush(stdout);
+  flushOut();
   _exit(0);  // skip driver teardown at exit, which can hang
 }
 
@@ -599,7 +640,7 @@ int fileSource(const char* path) {
     std::this_thread::sleep_until(next);
   }
   pipeline.stop();
-  fflush(stdout);
+  flushOut();
   _exit(0);  // skip driver teardown at exit, which can hang
 }
 
@@ -610,6 +651,16 @@ int main(int argc, char** argv) {
     fprintf(stderr, "usage: rpnr-core probe|wake|regist|stream|file ...\n");
     return 2;
   }
+  { void* warm[2]; backtrace(warm, 2); }  // loads libgcc now, not inside a crashed malloc
+  for (int sig : {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL})
+    std::signal(sig, [](int sig) {  // a stack trace in the app log, then die with the same signal
+      static const char msg[] = "[rpnr] crash, stack:\n";
+      write(2, msg, sizeof msg - 1);
+      void* frames[64];
+      backtrace_symbols_fd(frames, backtrace(frames, 64), 2);
+      std::signal(sig, SIG_DFL);
+      raise(sig);
+    });
   chiaki_lib_init();
   setDirs();
   std::string mode = argv[1];
