@@ -72,6 +72,17 @@
   .spacer { flex: 1; }
   .pad { font-size: 12px; color: var(--muted); }
   .pad.on { color: var(--accent); }
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 0;
+    width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  .dlg { padding: 22px 24px; overflow: auto; }
+  .dlg h2 { margin: 0 0 8px; font-size: 18px; }
+  .dlg h3 { margin: 18px 0 6px; font-size: 14px; color: var(--accent); }
+  .dlg p, .dlg li { color: #c8d0db; margin: 4px 0; }
+  .dlg ul { margin: 6px 0; padding-left: 20px; }
+  .padstate { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: #0b0f15; border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .padstate.on { color: var(--accent); border-color: #2c4210; }
+  button.pad { background: transparent; border: 1px dashed var(--line); border-radius: 9px; padding: 7px 10px; cursor: pointer; }
   @media (max-width: 640px) { main { padding: 10px; } .bar { gap: 10px; } input[type=range] { width: 100px; } }
 </style>
 </head>
@@ -117,6 +128,7 @@
           <button class="btn primary" id="start" data-i18n="btn.play"></button>
           <button class="btn" id="wake" data-i18n="btn.wake"></button>
           <button class="btn" id="demo" hidden data-i18n="btn.demo"></button>
+          <button class="btn" id="padhelp" data-i18n="pad.help"></button>
         </div></div></div>
     </div>
     <div class="bar">
@@ -126,7 +138,7 @@
       <span class="lbl" data-i18n="bar.style"></span>
       <span class="seg" id="style"><button data-v="0" data-i18n="bar.none"></button><button data-v="1">1</button><button data-v="2">2</button></span>
       <span class="spacer"></span>
-      <span id="pad" class="pad" data-i18n="pad.none"></span>
+      <button id="pad" class="pad" data-i18n="pad.none"></button>
       <button class="btn" id="ps" data-i18n-title="btn.ps">PS</button>
       <button class="btn" id="fs" data-i18n="btn.fs"></button>
       <button class="btn" id="stop" data-i18n="btn.stop"></button>
@@ -135,6 +147,18 @@
       <a href="#" id="forget" style="color:var(--muted)" data-i18n="forget.link"></a></p>
   </section>
 </main>
+  <dialog id="padDialog"><div class="dlg">
+    <h2 data-i18n="pad.title"></h2>
+    <p data-i18n="pad.intro"></p>
+    <h3 data-i18n="pad.s1.t"></h3><p data-i18n="pad.s1.d"></p>
+    <h3 data-i18n="pad.s2.t"></h3>
+    <ul><li data-i18n="pad.mac"></li><li data-i18n="pad.apple"></li><li data-i18n="pad.win"></li><li data-i18n="pad.usb"></li></ul>
+    <h3 data-i18n="pad.s3.t"></h3><p data-i18n="pad.s3.d"></p>
+    <div id="padState" class="padstate" data-i18n="pad.waiting"></div>
+    <h3 data-i18n="pad.notes.t"></h3>
+    <ul><li data-i18n="pad.n1"></li><li data-i18n="pad.n2"></li><li data-i18n="pad.n3"></li></ul>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="padClose" data-i18n="pad.close"></button></div>
+  </div></dialog>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>

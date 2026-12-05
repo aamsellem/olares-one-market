@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.1'
+  version: '0.1.2'
   categories:
     - Games
 entrances:
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '0.1.1'
+  versionName: '0.1.2'
   upgradeDescription: |
+    v0.1.2: fixes "Unknown Session Request Error" when you press Play: PS5 firmware 14.x answers with lower-case HTTP headers, which libchiaki did not read. Tested on a PS5 (firmware 14.40): 60 fps from the console, DLSS 5 at 7.9 ms per frame. New "Connect a controller" guide in the app (DualSense on Mac, iPad, iPhone, Vision Pro, Windows or USB), with a live detection check.
     v0.1.1: the interface comes in English, French and Chinese and follows the browser's language; the store listing adds Chinese and French.
     v0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).
 

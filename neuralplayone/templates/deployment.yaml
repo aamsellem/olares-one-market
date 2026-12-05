@@ -23,7 +23,7 @@ spec:
       initContainers:
         # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.
         - name: fetch-model
-          image: "docker.io/aamsellem/neuralplayone:0.1.1"
+          image: "docker.io/aamsellem/neuralplayone:0.1.2"
           command: ["/opt/rpnr/fetch-model.sh"]
           env:
             - name: NR_MODEL_DIR
@@ -40,7 +40,7 @@ spec:
               memory: 256Mi
       containers:
         - name: neuralplayone
-          image: "docker.io/aamsellem/neuralplayone:0.1.1"
+          image: "docker.io/aamsellem/neuralplayone:0.1.2"
           env:
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: all

@@ -23,10 +23,14 @@ RUN git clone -q https://github.com/AirDryingFish/opendlss-nr-client.git onr && 
  && mkdir -p onr/tools && for n in Vulkan-Headers volk glslang; do ln -s /src/deps/$n onr/tools/$n; done \
  && cd onr && python3 scripts/linux/generate.py shaders && python3 scripts/linux/generate.py ptx
 
-# libchiaki, pinned (AGPL-3.0).
+# libchiaki, pinned (AGPL-3.0). PS5 firmware 14.x answers with lower-case HTTP headers (rp-nonce,
+# rp-application-reason): match header names case-insensitively, or every session request fails as "unknown".
 ARG CHIAKI_COMMIT=43728af2
 RUN git clone -q --recursive https://github.com/streetpea/chiaki-ng.git chiaki && cd chiaki && git checkout -q ${CHIAKI_COMMIT} \
  && git submodule update -q --init --recursive \
+ && for f in lib/src/session.c lib/src/ctrl.c lib/src/discovery.c lib/src/regist.c; do \
+      sed -i 's/strcmp(header->key,/strcasecmp(header->key,/g' $f; \
+      grep -q '#include <strings.h>' $f || sed -i '0,/#include/s//#include <strings.h>\n#include/' $f; done \
  && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHIAKI_ENABLE_TESTS=OFF -DCHIAKI_ENABLE_CLI=OFF \
       -DCHIAKI_ENABLE_GUI=OFF -DCHIAKI_ENABLE_STEAM_SHORTCUT=OFF -DCHIAKI_GUI_ENABLE_SDL_GAMECONTROLLER=OFF \
       -DCHIAKI_ENABLE_STEAMDECK_NATIVE=OFF -DCHIAKI_ENABLE_SETSU=OFF -DCHIAKI_ENABLE_RUDP=OFF \

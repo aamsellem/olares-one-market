@@ -209,8 +209,11 @@ function readInput() {
   if (k('KeyW') || k('KeyZ')) ly = -32767; if (k('KeyS')) ly = 32767;
   if (k('KeyA') || k('KeyQ')) lx = -32767; if (k('KeyD')) lx = 32767;
   if (performance.now() < psPulse) buttons |= B.PS;
-  $('pad').textContent = name ? '🎮 ' + name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : t('pad.none');
+  const short = name ? name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : '';
+  $('pad').textContent = name ? '🎮 ' + short : t('pad.none');
   $('pad').classList.toggle('on', !!name);
+  $('padState').textContent = name ? t('pad.detected', { name: short }) : t('pad.waiting');
+  $('padState').classList.toggle('on', !!name);
   return { buttons, l2, r2, lx, ly, rx, ry };
 }
 function inputLoop() {
@@ -237,6 +240,10 @@ function begin(source) {
   connect(source);
 }
 $('start').onclick = () => begin('ps5');
+const openPadHelp = () => $('padDialog').showModal();
+$('pad').onclick = openPadHelp;
+$('padhelp').onclick = openPadHelp;
+$('padClose').onclick = () => $('padDialog').close();
 $('demo').onclick = () => begin('file');
 $('stop').onclick = () => { wsSend(JSON.stringify({ type: 'stop' })); };
 $('fs').onclick = () => {
