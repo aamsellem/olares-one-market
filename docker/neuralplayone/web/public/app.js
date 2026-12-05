@@ -118,14 +118,15 @@ function connect(source) {
   ws.onclose = () => { overlay(true, t('ws.closed'), t('ws.closedHint')); };
 }
 
-let received = 0, shown = 0;
+let received = 0, shown = 0, lastAsk = 0;
+function askIdr() { const n = performance.now(); if (n - lastAsk > 500) { lastAsk = n; wsSend(JSON.stringify({ type: 'idr' })); } }
 function onVideo(p, view) {
   const key = p[0] === 1;
   const pts = Number(view.getBigUint64(6, true));
   if (!decoder || decoder.state === 'closed') decoder = newDecoder();
   if (!decoder) return;
   if (needKey && !key) return;
-  if (decoder.decodeQueueSize > 4 && !key) return; // the screen is behind: wait for a keyframe
+  if (decoder.decodeQueueSize > 2 && !key) { needKey = true; askIdr(); return; } // behind: skip to the next keyframe
   needKey = false;
   received++;
   try {
@@ -139,7 +140,8 @@ function onStatus(s) {
   if (s.stats) {
     const st = s.stats;
     $('stats').hidden = false;
-    $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown });
+    $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown })
+      + ` · 🎮 ${st.inputs ?? 0}/s` + (st.buttons ? ' ●' : '');
     shown = 0;
     return;
   }

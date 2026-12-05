@@ -102,7 +102,12 @@ void logCb(ChiakiLogLevel level, const char* msg, void*) {
   if (level & (CHIAKI_LOG_ERROR | CHIAKI_LOG_WARNING | CHIAKI_LOG_INFO)) fprintf(stderr, "[chiaki] %s\n", msg);
 }
 
+std::atomic<int> gInputs{0};
+std::atomic<uint32_t> gButtons{0};
+
 // ---------- pipeline: H.264/HEVC access units -> decode -> NR -> NVENC ----------
+// Two threads: the decoder keeps the newest picture in `latest`, the NR thread takes it, runs NR and
+// encodes. NVENC takes RGBA and converts on the GPU, so no CPU colour conversion on the hot path.
 struct Pipeline {
   std::string modelDir, kernelDir, shaderDir;
   std::atomic<bool> nrOn{true}, idr{false}, quit{false}, paramsDirty{true};
@@ -110,14 +115,18 @@ struct Pipeline {
   std::mutex m;
   std::condition_variable cv;
   std::deque<std::vector<uint8_t>> queue;
-  std::thread worker;
+  std::thread worker, nrThread;
+  std::mutex fm;
+  std::condition_variable fcv;
+  bool fresh = false;
+  std::vector<uint8_t> latest = std::vector<uint8_t>(size_t(W) * H * 4);
+  std::vector<uint8_t> work = std::vector<uint8_t>(size_t(W) * H * 4);
   std::unique_ptr<LiveNr> nr;
   std::string nrError;
 
   AVCodecContext* dec = nullptr;
   AVCodecContext* enc = nullptr;
   SwsContext* toRgba = nullptr;
-  SwsContext* toNv12 = nullptr;
   AVFrame* frame = av_frame_alloc();
   AVFrame* encFrame = av_frame_alloc();
   AVPacket* pkt = av_packet_alloc();
@@ -125,7 +134,8 @@ struct Pipeline {
   int64_t frameIndex = 0;
   int fps = 60;
   Clock::time_point statsAt = Clock::now();
-  int statsFrames = 0, statsDecoded = 0;
+  int statsFrames = 0;
+  std::atomic<int> statsDecoded{0};
   double statsNr = 0, statsTotal = 0;
 
   void start(AVCodecID codec, int fpsIn) {
@@ -138,6 +148,7 @@ struct Pipeline {
     if (avcodec_open2(dec, d, nullptr) < 0) throw std::runtime_error("decoder open failed");
     openEncoder();
     worker = std::thread([this] { run(); });
+    nrThread = std::thread([this] { nrLoop(); });
   }
 
   void openEncoder() {
@@ -146,12 +157,13 @@ struct Pipeline {
     enc = avcodec_alloc_context3(e);
     enc->width = W;
     enc->height = H;
-    enc->pix_fmt = AV_PIX_FMT_NV12;
+    enc->pix_fmt = AV_PIX_FMT_RGBA;  // NVENC converts to YUV on the GPU
     enc->time_base = AVRational{1, 1000000};
     enc->framerate = AVRational{fps, 1};
-    enc->bit_rate = 25'000'000;
-    enc->rc_max_rate = 30'000'000;
-    enc->rc_buffer_size = 25'000'000 / fps * 2;
+    const int64_t rate = int64_t(atoi(getenv("STREAM_MBPS") ? getenv("STREAM_MBPS") : "15")) * 1'000'000;
+    enc->bit_rate = rate;
+    enc->rc_max_rate = rate * 6 / 5;
+    enc->rc_buffer_size = int(rate / fps);  // one frame of VBV: no encoder-side queueing
     enc->gop_size = fps * 10;
     enc->max_b_frames = 0;
 #ifdef AV_PROFILE_H264_HIGH
@@ -166,11 +178,10 @@ struct Pipeline {
     av_opt_set(enc->priv_data, "delay", "0", 0);
     av_opt_set(enc->priv_data, "forced-idr", "1", 0);
     if (avcodec_open2(enc, e, nullptr) < 0) throw std::runtime_error("h264_nvenc open failed");
-    encFrame->format = AV_PIX_FMT_NV12;
+    encFrame->format = AV_PIX_FMT_RGBA;
     encFrame->width = W;
     encFrame->height = H;
     av_frame_get_buffer(encFrame, 32);
-    toNv12 = sws_getContext(W, H, AV_PIX_FMT_RGBA, W, H, AV_PIX_FMT_NV12, SWS_BILINEAR, nullptr, nullptr, nullptr);
   }
 
   void loadNr() {
@@ -194,11 +205,12 @@ struct Pipeline {
   void stop() {
     quit = true;
     cv.notify_all();
+    fcv.notify_all();
     if (worker.joinable()) worker.join();
+    if (nrThread.joinable()) nrThread.join();
   }
 
   void run() {
-    loadNr();
     while (!quit) {
       std::deque<std::vector<uint8_t>> batch;
       {
@@ -222,18 +234,37 @@ struct Pipeline {
           have = true;
         }
       }
-      if (have) processAndEncode();
+      if (have) {
+        std::lock_guard<std::mutex> lock(fm);
+        latest.swap(rgba);  // hand the newest picture to the NR thread; an unconsumed one is replaced
+        fresh = true;
+        fcv.notify_one();
+      }
     }
   }
 
-  void processAndEncode() {
+  void nrLoop() {
+    loadNr();
+    while (!quit) {
+      {
+        std::unique_lock<std::mutex> lock(fm);
+        fcv.wait(lock, [this] { return quit.load() || fresh; });
+        if (quit) break;
+        work.swap(latest);
+        fresh = false;
+      }
+      processAndEncode(work.data());
+    }
+  }
+
+  void processAndEncode(const uint8_t* src) {
     auto t0 = Clock::now();
-    const uint8_t* out = rgba.data();
+    const uint8_t* out = src;
     double nrMs = 0;
     if (nr && nrOn) {
       if (paramsDirty.exchange(false)) nr->setParams(intensity, style);
       try {
-        out = nr->process(rgba.data());
+        out = nr->process(src);
         nrMs = nr->gpuMs();
       } catch (const std::exception& ex) {
         fprintf(stderr, "[rpnr] NR failed: %s\n", ex.what());
@@ -244,9 +275,8 @@ struct Pipeline {
       nr->resetHistory();
     }
     av_frame_make_writable(encFrame);
-    const uint8_t* src[1] = {out};
-    int stride[1] = {int(W * 4)};
-    sws_scale(toNv12, src, stride, 0, H, encFrame->data, encFrame->linesize);
+    for (uint32_t y = 0; y < H; ++y)
+      std::memcpy(encFrame->data[0] + size_t(y) * encFrame->linesize[0], out + size_t(y) * W * 4, size_t(W) * 4);
     encFrame->pts = av_rescale_q(frameIndex++, AVRational{1, fps}, enc->time_base);
     encFrame->pict_type = idr.exchange(false) ? AV_PICTURE_TYPE_I : AV_PICTURE_TYPE_NONE;
     if (avcodec_send_frame(enc, encFrame) == 0) {
@@ -265,12 +295,12 @@ struct Pipeline {
     if (Clock::now() - statsAt > std::chrono::seconds(1)) {
       char s[256];
       double secs = std::chrono::duration<double>(Clock::now() - statsAt).count();
-      snprintf(s, sizeof s, "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s}}",
-               statsDecoded / secs, statsFrames / secs, statsFrames ? statsNr / statsFrames : 0.0,
-               statsFrames ? statsTotal / statsFrames : 0.0, (nr && nrOn) ? "true" : "false");
+      snprintf(s, sizeof s, "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"inputs\":%d,\"buttons\":%u}}",
+               statsDecoded.exchange(0) / secs, statsFrames / secs, statsFrames ? statsNr / statsFrames : 0.0,
+               statsFrames ? statsTotal / statsFrames : 0.0, (nr && nrOn) ? "true" : "false", gInputs.exchange(0), gButtons.load());
       status(s);
       statsAt = Clock::now();
-      statsFrames = statsDecoded = 0;
+      statsFrames = 0;
       statsNr = statsTotal = 0;
     }
   }
@@ -306,6 +336,7 @@ void readStdin(ChiakiSession* session) {
     if (len && fread(buf.data(), 1, len, stdin) != len) break;
     switch (head[0]) {
       case 1:
+        if (len >= 14) ++gInputs, gButtons = uint32_t(buf[0] | buf[1] << 8 | buf[2] << 16 | uint32_t(buf[3]) << 24);
         if (session && len >= 14) {
           ChiakiControllerState st;
           chiaki_controller_state_set_idle(&st);

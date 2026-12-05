@@ -167,8 +167,24 @@ function frame(type, payload) {
   head.writeUInt32LE(payload.length, 1);
   return Buffer.concat([head, payload]);
 }
+// Latency guard: a viewer whose socket backs up skips video until the next keyframe instead of
+// queueing seconds of stream (which shows up as input lag).
+const VIDEO_BACKLOG = 256 * 1024;
+let lastIdr = 0;
+function requestIdr() {
+  const now = Date.now();
+  if (now - lastIdr > 400) { lastIdr = now; toCore(3, Buffer.alloc(0)); }
+}
 function broadcast(buf) {
-  for (const ws of viewers) if (ws.readyState === 1 && ws.bufferedAmount < 8e6) ws.send(buf);
+  const isVideo = buf[0] === 1, key = isVideo && buf[5] === 1;
+  for (const ws of viewers) {
+    if (ws.readyState !== 1) continue;
+    if (!isVideo) { if (ws.bufferedAmount < 2e6) ws.send(buf); continue; }
+    if (ws.needKey && !key) continue;
+    if (ws.bufferedAmount > VIDEO_BACKLOG) { ws.needKey = true; requestIdr(); continue; }
+    ws.needKey = false;
+    ws.send(buf);
+  }
 }
 function toCore(type, payload) {
   const p = session?.proc;
@@ -219,6 +235,7 @@ function stopSession() {
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1 << 16 });
 let idleTimer = null;
 wss.on('connection', (ws) => {
+  ws.needKey = true;
   viewers.add(ws);
   clearTimeout(idleTimer);
   ws.send(frame(4, Buffer.from(JSON.stringify({ hello: publicState() }))));
@@ -234,7 +251,7 @@ wss.on('connection', (ws) => {
     try { m = JSON.parse(String(data)); } catch { return; }
     if (m.type === 'start') startSession(m.source);
     else if (m.type === 'stop') stopSession();
-    else if (m.type === 'idr') toCore(3, Buffer.alloc(0));
+    else if (m.type === 'idr') requestIdr();
     else if (m.type === 'home') toCore(4, Buffer.alloc(0));
     else if (m.type === 'settings') {
       const s = config.settings;
