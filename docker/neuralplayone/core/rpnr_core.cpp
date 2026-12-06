@@ -10,7 +10,7 @@
 //   out 1 video  [u8 keyframe][u64 pts_us][H.264 Annex B]
 //   out 2 audio header JSON, out 3 opus packet, out 4 status JSON
 //   in  1 controller [u32 buttons][u8 l2][u8 r2][i16 lx ly rx ry]
-//   in  2 settings JSON {"nr":bool,"intensity":f,"style":n}, in 3 request IDR, in 4 PS home, in 5 quit
+//   in  2 settings JSON {"nr":bool,"intensity":f,"style":n}, in 3 request IDR, in 4 PS home, in 5 quit, in 6 rest mode
 #include <chiaki/base64.h>
 #include <chiaki/controller.h>
 #include <chiaki/discovery.h>
@@ -398,6 +398,9 @@ void readStdin(ChiakiSession* session) {
         break;
       case 4:
         if (session) chiaki_session_go_home(session);
+        break;
+      case 6:  // rest mode: the PS5 ends the session and goes to sleep
+        if (session) chiaki_session_goto_bed(session);
         break;
       case 5: return;
     }

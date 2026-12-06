@@ -146,6 +146,12 @@ async function api(req, res, url) {
       const r = await new Promise((ok) => execFile(CORE, ['wake', config.host, config.registKey], (e) => ok(!e)));
       return send(res, 200, { ok: r });
     }
+    case '/api/rest': {  // rest mode goes through a Remote Play session: open one if needed, then ask the PS5 to sleep
+      if (!config.registKey) return send(res, 400, { error: 'pair the PS5 first' });
+      if (session && session.source !== 'file') { stopping = true; toCore(6, Buffer.alloc(0)); }
+      else if (!session) startSession('ps5', { rest: true });
+      return send(res, 200, { ok: true });
+    }
     case '/api/forget': {
       config = { settings: config.settings };
       saveConfig(config);
@@ -210,17 +216,17 @@ function toCore(type, payload) {
 // on Console is already in use"), restarts the session on its own while someone is watching.
 const RETRY_MAX = 15;
 let retries = 0, retryTimer = null, stopping = false;
-function startSession(source) {
+function startSession(source, opts = {}) {
   if (session) return;
   clearTimeout(retryTimer);
-  stopping = false;
+  stopping = !!opts.rest;
   let args;
   if (source === 'file' && TEST_VIDEO) args = ['file', TEST_VIDEO];
   else if (config.registKey) args = ['stream', config.host, config.registKey, config.rpKey, config.accountId];
   else return broadcast(frame(4, Buffer.from(JSON.stringify({ error: 'pair the PS5 first' }))));
   const s = config.settings;
   const proc = spawn(CORE, args, {
-    env: { ...process.env, NR_ENABLED: s.nr ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style) },
+    env: { ...process.env, NR_ENABLED: s.nr && !opts.rest ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style) },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
   session = { proc, audioHeader: null, source };
@@ -237,7 +243,13 @@ function startSession(source) {
         const text = msg.subarray(5).toString();
         console.log('[core]', text);
         if (session && text.includes('"session":"quit"')) session.quitReason = text;
-        if (text.includes('"session":"connected"')) retries = 0;
+        if (text.includes('"session":"connected"')) {
+          retries = 0;
+          if (opts.rest) {
+            setTimeout(() => toCore(6, Buffer.alloc(0)), 1000);
+            setTimeout(() => toCore(5, Buffer.alloc(0)), 8000);
+          }
+        }
       }
       broadcast(Buffer.from(msg));
     }

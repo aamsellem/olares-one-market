@@ -19,6 +19,7 @@ async function refresh() {
   $('demo').hidden = !state.testVideo;
   $('start').hidden = !state.paired;
   $('wake').hidden = !state.paired;
+  $('rest').hidden = $('restbar').hidden = !state.paired;
   if (state.paired) $('otitle').textContent = state.nickname || t('ov.paired');
   else if (state.testVideo) { $('otitle').textContent = t('ov.demo'); $('osub').textContent = t('ov.demoHint'); }
   applySettingsUi(state.settings);
@@ -49,6 +50,15 @@ $('register').onclick = async () => {
 };
 $('forget').onclick = async (e) => { e.preventDefault(); if (confirm(t('forget.confirm'))) { await api('/api/forget', {}); location.reload(); } };
 $('wake').onclick = async () => { $('osub').textContent = t('wake.sent'); await api('/api/wake', {}); };
+let resting = false;
+async function rest(ask) {
+  if (ask && !confirm(t('rest.confirm'))) return;
+  resting = true;
+  const r = await api('/api/rest', {});
+  r.ok ? overlay(true, t('rest.title'), t('rest.sent')) : overlay(true, t('err.title'), te(r.error));
+}
+$('rest').onclick = () => rest(false);
+$('restbar').onclick = () => rest(true);
 
 // ---------- settings ----------
 let settings = { nr: true, intensity: 2, style: 1 };
@@ -166,9 +176,9 @@ function onStatus(s) {
   }
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
-  if (s.session === 'quit' && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  if (s.session === 'quit' && !resting && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
   if (s.session === 'retrying') { overlay(true, t('sess.retrying', { n: s.attempt, max: s.max }), t('sess.retryingHint')); dropDecoder(); }
-  if (s.session === 'ended') { overlay(true, t('sess.ended'), ''); dropDecoder(); }
+  if (s.session === 'ended') { if (!resting) overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
   if (s.error) overlay(true, t('err.title'), te(s.error));
 }
@@ -264,6 +274,7 @@ requestAnimationFrame(inputLoop);
 function begin(source) {
   // The AudioContext must be created and resumed inside this click.
   try { audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 }; audio.ctx.resume(); } catch {}
+  resting = false;
   overlay(true, t('sess.connecting'), '');
   dropDecoder();
   connect(source);
