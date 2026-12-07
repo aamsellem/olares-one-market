@@ -27,7 +27,7 @@ spec:
       initContainers:
         # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.
         - name: fetch-model
-          image: "docker.io/aamsellem/neuralplayone:0.1.19"
+          image: "docker.io/aamsellem/neuralplayone:0.1.20"
           command: ["/opt/rpnr/fetch-model.sh"]
           env:
             - name: NR_MODEL_DIR
@@ -44,7 +44,7 @@ spec:
               memory: 256Mi
       containers:
         - name: neuralplayone
-          image: "docker.io/aamsellem/neuralplayone:0.1.19"
+          image: "docker.io/aamsellem/neuralplayone:0.1.20"
           env:
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: all
@@ -52,12 +52,12 @@ spec:
               value: /models/nr
             - name: DATA_DIR
               value: /data
-            - name: PS5_BITRATE
-              value: "20000"
+            - name: PS5_BITRATE  # the One's single Wi-Fi radio carries this in and STREAM_MBPS out
+              value: "15000"
             - name: PS5_FPS
               value: "60"
             - name: STREAM_MBPS
-              value: "15"
+              value: "10"
             - name: HOST_IP  # the One's LAN address, for the local-access hint
               valueFrom:
                 fieldRef:

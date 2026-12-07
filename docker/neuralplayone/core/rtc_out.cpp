@@ -3,6 +3,8 @@
 #include <rtc/rtc.hpp>
 
 #include <atomic>
+#include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <map>
@@ -32,6 +34,25 @@ std::function<void()> keyframeFn;
 std::atomic<int> live{0};  // peers with an open video track
 std::atomic<uint64_t> audioFrames{0};
 std::string publicIp, publicPort;
+
+// RTP timestamps follow the media's own clock (console frame index, Opus frame count) so they stay even, but
+// are pulled back to the wall clock whenever they drift away from it: frames the console never delivered
+// otherwise left the video clock behind the audio one, and the browser delayed playout further and further
+// to keep them in sync.
+const auto clockStart = std::chrono::steady_clock::now();
+double wallSeconds() { return std::chrono::duration<double>(std::chrono::steady_clock::now() - clockStart).count(); }
+struct Anchor {
+  std::mutex m;
+  bool set = false;
+  double offset = 0;
+  double stamp(double media, double tolerance) {
+    std::lock_guard<std::mutex> lock(m);
+    const double now = wallSeconds();
+    if (!set || std::abs(media + offset - now) > tolerance) offset = now - media, set = true;
+    return media + offset;
+  }
+};
+Anchor videoClock, audioClock;
 uint16_t localPort = 0;
 
 std::string jsonEscape(const std::string& s) {
@@ -155,8 +176,14 @@ void open(int id) {
     auto vdesc = rtc::Description::Video("video", rtc::Description::Direction::SendOnly);
     vdesc.addH264Codec(102, "profile-level-id=640034;packetization-mode=1;level-asymmetry-allowed=1");
     vdesc.addSSRC(vssrc, cname, msid, "video");
+    vdesc.addExtMap(rtc::Description::Entry::ExtMap(3, "http://www.webrtc.org/experiments/rtp-hdrext/playout-delay"));
     p->video = p->pc->addTrack(vdesc);
     auto vcfg = std::make_shared<rtc::RtpPacketizationConfig>(vssrc, cname, 102, rtc::H264RtpPacketizer::ClockRate);
+    // Playout delay extension: tells the browser to show frames within 0-60 ms instead of growing its jitter
+    // buffer on a lossy Wi-Fi link (what game streaming services send).
+    vcfg->playoutDelayId = 3;
+    vcfg->playoutDelayMin = 0;
+    vcfg->playoutDelayMax = 6;  // in 10 ms units
     auto vpack = std::make_shared<rtc::H264RtpPacketizer>(rtc::NalUnit::Separator::StartSequence, vcfg);
     vpack->addToChain(std::make_shared<rtc::RtcpSrReporter>(vcfg));
     vpack->addToChain(std::make_shared<rtc::RtcpNackResponder>(4096));  // ~2 s of packets at 20 Mb/s
@@ -238,7 +265,8 @@ void closeAll() {
   for (auto& p : snapshot()) drop(p->id);
 }
 
-void video(const uint8_t* data, size_t n, bool key, double seconds) {
+void video(const uint8_t* data, size_t n, bool key, double mediaSeconds) {
+  const double seconds = videoClock.stamp(mediaSeconds, 0.05);
   for (auto& p : snapshot()) {
     if (!p->video) continue;
     const auto now = std::chrono::steady_clock::now();
@@ -265,7 +293,7 @@ void video(const uint8_t* data, size_t n, bool key, double seconds) {
 
 void audio(const uint8_t* data, size_t n) {
   // Opus frames of 10 ms from the console: the RTP clock follows their count.
-  const double seconds = double(audioFrames++) * 0.01;
+  const double seconds = audioClock.stamp(double(audioFrames++) * 0.01, 0.1);
   if (live.load() <= 0) return;
   for (auto& p : snapshot()) {
     if (!p->audio || !p->audio->isOpen()) continue;
