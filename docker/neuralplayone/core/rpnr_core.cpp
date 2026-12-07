@@ -209,6 +209,8 @@ struct Pipeline {
   std::mutex fm;
   std::condition_variable fcv;
   std::deque<std::vector<uint8_t>> ready, pool;  // decoded pictures for NR, spare buffers
+  std::deque<int64_t> readyIndex;  // their place in the source sequence: the pts, so skipped frames leave gaps
+  int64_t decodedIndex = 0, workIndex = 0;
   std::vector<uint8_t> work = std::vector<uint8_t>(size_t(W) * H * 4);
   std::unique_ptr<LiveNr> nr;
   std::string nrError;
@@ -220,7 +222,6 @@ struct Pipeline {
   AVFrame* encFrame = av_frame_alloc();
   AVPacket* pkt = av_packet_alloc();
   std::vector<uint8_t> rgba = std::vector<uint8_t>(size_t(W) * H * 4);
-  int64_t frameIndex = 0;
   int fps = 60;
   Clock::time_point statsAt = Clock::now();
   int statsFrames = 0;
@@ -253,7 +254,9 @@ struct Pipeline {
     enc->bit_rate = rate;
     enc->rc_max_rate = rate * 6 / 5;
     enc->rc_buffer_size = int(rate / fps);  // one frame of VBV: no encoder-side queueing
-    enc->gop_size = fps * 10;
+    // Intra-refresh: the picture is refreshed in bands over half a second instead of by a 150-300 KB keyframe
+    // that clogs Wi-Fi for several frames. IDRs still come on request (new viewer, decoder restart).
+    enc->gop_size = fps / 2;
     enc->max_b_frames = 0;
 #ifdef AV_PROFILE_H264_HIGH
     enc->profile = AV_PROFILE_H264_HIGH;
@@ -266,6 +269,7 @@ struct Pipeline {
     av_opt_set(enc->priv_data, "zerolatency", "1", 0);
     av_opt_set(enc->priv_data, "delay", "0", 0);
     av_opt_set(enc->priv_data, "forced-idr", "1", 0);
+    if (av_opt_set(enc->priv_data, "intra-refresh", "1", 0) < 0) fprintf(stderr, "[rpnr] NVENC intra-refresh unavailable\n");
     if (avcodec_open2(enc, e, nullptr) < 0) throw std::runtime_error("h264_nvenc open failed");
     encFrame->format = AV_PIX_FMT_RGBA;
     encFrame->width = W;
@@ -367,8 +371,10 @@ struct Pipeline {
           if (ready.size() >= 2) {  // NR is further behind than a burst: drop the oldest
             pool.push_back(std::move(ready.front()));
             ready.pop_front();
+            readyIndex.pop_front();
           }
           ready.push_back(std::move(rgba));
+          readyIndex.push_back(decodedIndex++);
           if (!pool.empty()) {
             rgba = std::move(pool.back());
             pool.pop_back();
@@ -391,6 +397,8 @@ struct Pipeline {
         pool.push_back(std::move(work));
         work = std::move(ready.front());
         ready.pop_front();
+        workIndex = readyIndex.front();
+        readyIndex.pop_front();
       }
       processAndEncode(work.data());
     }
@@ -416,7 +424,8 @@ struct Pipeline {
     av_frame_make_writable(encFrame);
     for (uint32_t y = 0; y < H; ++y)
       std::memcpy(encFrame->data[0] + size_t(y) * encFrame->linesize[0], out + size_t(y) * W * 4, size_t(W) * 4);
-    encFrame->pts = av_rescale_q(frameIndex++, AVRational{1, fps}, enc->time_base);
+    // pts = the source frame's place at 60 fps, so the browser can show frames on a steady timeline.
+    encFrame->pts = av_rescale_q(workIndex, AVRational{1, fps}, enc->time_base);
     encFrame->pict_type = idr.exchange(false) ? AV_PICTURE_TYPE_I : AV_PICTURE_TYPE_NONE;
     if (avcodec_send_frame(enc, encFrame) == 0) {
       while (avcodec_receive_packet(enc, pkt) == 0) {

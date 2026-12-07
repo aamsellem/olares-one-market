@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.13'
+  version: '0.1.14'
   categories:
     - Games
 entrances:
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '0.1.13'
+  versionName: '0.1.14'
   upgradeDescription: |
+    v0.1.14: smoother picture: a Smooth switch (on by default, +20 ms) shows frames on the console's steady 60 fps timeline instead of when Wi-Fi delivers them, and DLSS output uses intra-refresh, so no more 150-300 KB keyframes clogging the network.
     v0.1.13: switching DLSS on or off no longer breaks the picture: the browser starts a new video decoder for the other stream.
     v0.1.12: DLSS no longer drops half the frames when Wi-Fi delivers them in pairs (two pictures wait for NR instead of one), and that no longer passes for a busy GPU (only the time per frame switches to the direct stream).
     v0.1.11: turning DLSS on during a session that began in the direct stream showed nothing (the decoder had never seen the console's SPS/PPS); it now gets them and restarts on the next keyframe.

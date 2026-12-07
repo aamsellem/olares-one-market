@@ -98,12 +98,7 @@ function overlay(show, title, sub) {
 function newDecoder() {
   if (!('VideoDecoder' in window)) { overlay(true, t('browser.title'), t('browser.hint')); return null; }
   const d = new VideoDecoder({
-    output: (frame) => {
-      if (canvas.width !== frame.displayWidth) { canvas.width = frame.displayWidth; canvas.height = frame.displayHeight; }
-      ctx2d.drawImage(frame, 0, 0);
-      frame.close();
-      shown++;
-    },
+    output: (frame) => (smooth ? enqueueFrame(frame) : drawFrame(frame)),
     error: (e) => {
       console.warn('decoder', e);
       const now = performance.now();
@@ -118,8 +113,55 @@ function newDecoder() {
   return d;
 }
 
+function drawFrame(frame) {
+  if (canvas.width !== frame.displayWidth) { canvas.width = frame.displayWidth; canvas.height = frame.displayHeight; }
+  ctx2d.drawImage(frame, 0, 0);
+  frame.close();
+  shown++;
+}
+
+// ---------- display pacing ----------
+// Wi-Fi delivers frames in bursts. With smoothing on, each frame is shown at its place on the console's steady
+// 60 fps timeline (its pts), PACE_MS after the earliest arrival seen over the last 2 s, instead of the moment it
+// was decoded. That costs PACE_MS of latency; off, frames are drawn as soon as they are decoded.
+const PACE_MS = 20;
+let smooth = true;
+try { smooth = localStorage.getItem('npo.smooth') !== '0'; } catch {}
+let paced = [], offsets = [];  // decoded frames waiting for their time; [arrival, arrival - pts] samples
+function paceReset() { for (const f of paced) f.close(); paced = []; offsets = []; }
+function enqueueFrame(frame) {
+  const now = performance.now(), off = now - frame.timestamp / 1000;
+  if (offsets.length && Math.abs(off - offsets[offsets.length - 1][1]) > 1000) paceReset(); // the timeline restarted
+  offsets.push([now, off]);
+  while (now - offsets[0][0] > 2000) offsets.shift();
+  paced.push(frame);
+  while (paced.length > 6) paced.shift().close();  // never more than ~100 ms behind
+}
+function paceTick() {
+  requestAnimationFrame(paceTick);
+  if (!paced.length) return;
+  let base = Infinity;
+  for (const o of offsets) base = Math.min(base, o[1]);
+  const now = performance.now();
+  let pick = -1;  // the newest frame that is due; older due ones are skipped
+  for (let i = 0; i < paced.length; i++) if (paced[i].timestamp / 1000 + base + PACE_MS <= now + 4) pick = i;
+  if (pick < 0) return;
+  for (let i = 0; i < pick; i++) paced[i].close();
+  const f = paced[pick];
+  paced = paced.slice(pick + 1);
+  drawFrame(f);
+}
+requestAnimationFrame(paceTick);
+$('smooth').checked = smooth;
+$('smooth').onchange = () => {
+  smooth = $('smooth').checked;
+  if (!smooth) for (const f of paced.splice(0)) drawFrame(f);
+  try { localStorage.setItem('npo.smooth', smooth ? '1' : '0'); } catch {}
+};
+
 // Always close a decoder before replacing it: an abandoned hardware decoder per error is what crashes Safari.
 function dropDecoder() {
+  paceReset();
   if (decoder) { try { if (decoder.state !== 'closed') decoder.close(); } catch {} }
   decoder = null;
   needKey = true;
