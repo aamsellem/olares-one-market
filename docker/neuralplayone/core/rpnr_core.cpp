@@ -185,8 +185,9 @@ uint32_t nalTypes(const uint8_t* p, size_t n) {
 std::atomic<uint32_t> gButtons{0};
 
 // ---------- pipeline: H.264/HEVC access units -> decode -> NR -> NVENC ----------
-// Two threads: the decoder keeps the newest picture in `latest`, the NR thread takes it, runs NR and
-// encodes. NVENC takes RGBA and converts on the GPU, so no CPU colour conversion on the hot path.
+// Two threads: the decoder queues pictures in `ready` (two at most, the oldest goes first), the NR thread
+// takes them, runs NR and encodes. Two, not one: Wi-Fi often delivers frames in pairs, and keeping only the
+// newest threw half of them away (30 fps out of 60 at 12 ms a frame); NR catches up a pair in a few frames. NVENC takes RGBA and converts on the GPU, so no CPU colour conversion on the hot path.
 struct Pipeline {
   std::string modelDir, kernelDir, shaderDir;
   std::atomic<bool> nrOn{true}, idr{false}, quit{false}, paramsDirty{true};
@@ -207,8 +208,7 @@ struct Pipeline {
   std::thread worker, nrThread;
   std::mutex fm;
   std::condition_variable fcv;
-  bool fresh = false;
-  std::vector<uint8_t> latest = std::vector<uint8_t>(size_t(W) * H * 4);
+  std::deque<std::vector<uint8_t>> ready, pool;  // decoded pictures for NR, spare buffers
   std::vector<uint8_t> work = std::vector<uint8_t>(size_t(W) * H * 4);
   std::unique_ptr<LiveNr> nr;
   std::string nrError;
@@ -349,8 +349,7 @@ struct Pipeline {
         cv.wait(lock, [this] { return quit || !queue.empty(); });
         batch.swap(queue);
       }
-      // Decode every access unit (references), but run NR and encode only the newest picture.
-      bool have = false;
+      // Decode every access unit (references); NR gets the newest two pictures.
       for (auto& au : batch) {
         pkt->data = au.data();
         pkt->size = int(au.size());
@@ -362,14 +361,20 @@ struct Pipeline {
           uint8_t* dst[1] = {rgba.data()};
           int stride[1] = {int(W * 4)};
           sws_scale(toRgba, frame->data, frame->linesize, 0, frame->height, dst, stride);
-          have = true;
+          std::lock_guard<std::mutex> lock(fm);
+          if (ready.size() >= 2) {  // NR is further behind than a burst: drop the oldest
+            pool.push_back(std::move(ready.front()));
+            ready.pop_front();
+          }
+          ready.push_back(std::move(rgba));
+          if (!pool.empty()) {
+            rgba = std::move(pool.back());
+            pool.pop_back();
+          } else {
+            rgba.assign(size_t(W) * H * 4, 0);
+          }
+          fcv.notify_one();
         }
-      }
-      if (have) {
-        std::lock_guard<std::mutex> lock(fm);
-        latest.swap(rgba);  // hand the newest picture to the NR thread; an unconsumed one is replaced
-        fresh = true;
-        fcv.notify_one();
       }
     }
   }
@@ -379,10 +384,11 @@ struct Pipeline {
     while (!quit) {
       {
         std::unique_lock<std::mutex> lock(fm);
-        fcv.wait(lock, [this] { return quit.load() || fresh; });
+        fcv.wait(lock, [this] { return quit.load() || !ready.empty(); });
         if (quit) break;
-        work.swap(latest);
-        fresh = false;
+        pool.push_back(std::move(work));
+        work = std::move(ready.front());
+        ready.pop_front();
       }
       processAndEncode(work.data());
     }
@@ -435,8 +441,9 @@ struct Pipeline {
     const double avgMs = statsFrames ? statsTotal / statsFrames : 0.0;
     int util = -1;
     if (!isDirect && nr && nrOn) {
-      // GPU contended: frames take far longer than NR itself, or most of them never come out.
-      const bool slow = fpsIn > 45 && (fpsOut < 0.75 * fpsIn || avgMs > 25);
+      // GPU contended: frames wait for the GPU, 25 ms and more instead of ~12.
+      // Only the time per frame tells: a low output rate alone also comes from Wi-Fi bursts.
+      const bool slow = fpsIn > 45 && avgMs > 25;
       slowSecs = slow ? slowSecs + 1 : 0;
       if (slowSecs >= 2) {
         autoDirect = true;
