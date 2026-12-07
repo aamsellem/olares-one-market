@@ -7,7 +7,7 @@
 //   rpnr-core file   <video>                        (same pipeline, a local video replaces the PS5)
 //
 // stream/file speak a framed protocol: [u8 type][u32 len LE][payload].
-//   out 1 video  [u8 keyframe][u64 pts_us][H.264 Annex B]
+//   out 1 video  [u8 keyframe][u64 pts_us][H.264 Annex B] (NVENC, or the console's own stream in direct mode)
 //   out 2 audio header JSON, out 3 opus packet, out 4 status JSON
 //   in  1 controller [u32 buttons][u8 l2][u8 r2][i16 lx ly rx ry]
 //   in  2 settings JSON {"nr":bool,"intensity":f,"style":n}, in 3 request IDR, in 4 PS home, in 5 quit, in 6 rest mode
@@ -28,6 +28,7 @@ extern "C" {
 }
 
 #include <arpa/inet.h>
+#include <dlfcn.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <execinfo.h>
@@ -144,6 +145,43 @@ void logCb(ChiakiLogLevel level, const char* msg, void*) {
 }
 
 std::atomic<int> gInputs{0};
+ChiakiSession* gSession = nullptr;  // set while streaming from the PS5, for keyframe requests
+
+// GPU load seen through NVML (dlopen, so the binary runs without it). Returns -1 when unavailable.
+int gpuUtilization() {
+  struct Util { unsigned gpu, memory; };
+  static void* h = nullptr;
+  static int (*init)() = nullptr;
+  static int (*getHandle)(unsigned, void**) = nullptr;
+  static int (*getUtil)(void*, Util*) = nullptr;
+  static void* dev = nullptr;
+  static bool tried = false;
+  if (!tried) {
+    tried = true;
+    h = dlopen("libnvidia-ml.so.1", RTLD_NOW);
+    if (h) {
+      init = (int (*)())dlsym(h, "nvmlInit_v2");
+      getHandle = (int (*)(unsigned, void**))dlsym(h, "nvmlDeviceGetHandleByIndex_v2");
+      getUtil = (int (*)(void*, Util*))dlsym(h, "nvmlDeviceGetUtilizationRates");
+      if (!init || !getHandle || !getUtil || init() != 0 || getHandle(0, &dev) != 0) dev = nullptr;
+    }
+  }
+  Util u{};
+  if (!dev || getUtil(dev, &u) != 0) return -1;
+  return int(u.gpu);
+}
+
+// Annex B access unit holds an IDR slice or an SPS.
+bool isKeyAu(const uint8_t* p, size_t n) {
+  for (size_t i = 0; i + 3 < n; ++i) {
+    if (p[i] == 0 && p[i + 1] == 0 && p[i + 2] == 1) {
+      int t = p[i + 3] & 0x1f;
+      if (t == 5 || t == 7) return true;
+      i += 2;
+    }
+  }
+  return false;
+}
 std::atomic<uint32_t> gButtons{0};
 
 // ---------- pipeline: H.264/HEVC access units -> decode -> NR -> NVENC ----------
@@ -152,6 +190,15 @@ std::atomic<uint32_t> gButtons{0};
 struct Pipeline {
   std::string modelDir, kernelDir, shaderDir;
   std::atomic<bool> nrOn{true}, idr{false}, quit{false}, paramsDirty{true};
+  // Direct mode: the console's own H.264 goes to the browser untouched, no GPU at all. Used when DLSS is
+  // off and, by itself, while another app keeps the GPU busy: Olares time-slices the GPU, NR then waits up
+  // to 600 ms for its turn and the frame rate collapses. DLSS comes back once the GPU has been quiet.
+  std::atomic<bool> autoDirect{false}, wasDirect{false};
+  bool directWaitKey = true;
+  int64_t directIndex = 0;
+  int slowSecs = 0, quietSecs = 0, directSecs = 0;
+  std::mutex statsM;
+  bool direct() const { return !nrOn || autoDirect; }
   std::atomic<float> intensity{2.f}, style{1.f};
   std::mutex m;
   std::condition_variable cv;
@@ -237,6 +284,29 @@ struct Pipeline {
   }
 
   void push(const uint8_t* buf, size_t n) {
+    if (direct()) {
+      if (!wasDirect.exchange(true)) {
+        directWaitKey = true;
+        if (gSession) chiaki_session_request_idr(gSession);
+      }
+      const bool key = isKeyAu(buf, n);
+      if (directWaitKey && !key) return;
+      directWaitKey = false;
+      uint8_t head[9];
+      head[0] = key ? 1 : 0;
+      uint64_t pts = uint64_t(directIndex++) * 1000000 / uint64_t(fps);
+      std::memcpy(head + 1, &pts, 8);
+      emit(1, head, 9, buf, n);
+      ++statsDecoded;
+      tickStats(0, 0, true);
+      return;
+    }
+    if (wasDirect.exchange(false)) {  // back to DLSS: the decoder restarts on a console keyframe
+      std::lock_guard<std::mutex> lock(m);
+      queue.clear();
+      idr = true;
+      if (gSession) chiaki_session_request_idr(gSession);
+    }
     std::lock_guard<std::mutex> lock(m);
     if (queue.size() > 120) queue.clear(), idr = true;  // hopelessly behind: start over from a keyframe
     queue.emplace_back(buf, buf + n);
@@ -322,6 +392,7 @@ struct Pipeline {
     encFrame->pict_type = idr.exchange(false) ? AV_PICTURE_TYPE_I : AV_PICTURE_TYPE_NONE;
     if (avcodec_send_frame(enc, encFrame) == 0) {
       while (avcodec_receive_packet(enc, pkt) == 0) {
+        if (direct()) { av_packet_unref(pkt); continue; }  // switched to direct while this frame waited for the GPU
         uint8_t head[9];
         head[0] = (pkt->flags & AV_PKT_FLAG_KEY) ? 1 : 0;
         uint64_t pts = uint64_t(pkt->pts);
@@ -330,24 +401,54 @@ struct Pipeline {
         av_packet_unref(pkt);
       }
     }
+    tickStats(nrMs, std::chrono::duration<double, std::milli>(Clock::now() - t0).count(), false);
+  }
+
+  void tickStats(double nrMs, double frameMs, bool isDirect) {
+    std::lock_guard<std::mutex> lock(statsM);
     ++statsFrames;
     statsNr += nrMs;
-    statsTotal += std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
-    if (Clock::now() - statsAt > std::chrono::seconds(1)) {
-      char s[256];
-      double secs = std::chrono::duration<double>(Clock::now() - statsAt).count();
-      snprintf(s, sizeof s, "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"inputs\":%d,\"buttons\":%u}}",
-               statsDecoded.exchange(0) / secs, statsFrames / secs, statsFrames ? statsNr / statsFrames : 0.0,
-               statsFrames ? statsTotal / statsFrames : 0.0, (nr && nrOn) ? "true" : "false", gInputs.exchange(0), gButtons.load());
-      status(s);
-      statsAt = Clock::now();
-      statsFrames = 0;
-      statsNr = statsTotal = 0;
+    statsTotal += frameMs;
+    if (Clock::now() - statsAt <= std::chrono::seconds(1)) return;
+    double secs = std::chrono::duration<double>(Clock::now() - statsAt).count();
+    const double fpsIn = statsDecoded.exchange(0) / secs, fpsOut = statsFrames / secs;
+    const double avgMs = statsFrames ? statsTotal / statsFrames : 0.0;
+    int util = -1;
+    if (!isDirect && nr && nrOn) {
+      // GPU contended: frames take far longer than NR itself, or most of them never come out.
+      const bool slow = fpsIn > 45 && (fpsOut < 0.75 * fpsIn || avgMs > 25);
+      slowSecs = slow ? slowSecs + 1 : 0;
+      if (slowSecs >= 2) {
+        autoDirect = true;
+        slowSecs = quietSecs = directSecs = 0;
+        fprintf(stderr, "[rpnr] GPU busy (%.0f fps out of %.0f, %.1f ms/frame): direct stream\n", fpsOut, fpsIn, avgMs);
+      }
+    } else if (isDirect && autoDirect) {
+      // In direct mode this app uses no GPU: any load is someone else's. Without NVML, retry after a minute.
+      ++directSecs;
+      util = gpuUtilization();
+      quietSecs = (util >= 0 && util < 25) ? quietSecs + 1 : 0;
+      if (quietSecs >= 5 || (util < 0 && directSecs >= 60)) {
+        autoDirect = false;
+        fprintf(stderr, "[rpnr] GPU free again (util %d %%): DLSS back on\n", util);
+      }
     }
+    const char* mode = isDirect ? (autoDirect ? "busy" : "direct") : "nr";
+    char s[320];
+    snprintf(s, sizeof s,
+             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"inputs\":%d,\"buttons\":%u}}",
+             fpsIn, fpsOut, statsFrames ? statsNr / statsFrames : 0.0, avgMs, (!isDirect && nr && nrOn) ? "true" : "false", mode,
+             util, gInputs.exchange(0), gButtons.load());
+    status(s);
+    statsAt = Clock::now();
+    statsFrames = 0;
+    statsNr = statsTotal = 0;
   }
 
   void applySettings(const std::string& j) {
+    const bool was = nrOn;
     nrOn = jnum(j, "nr", nrOn ? 1.f : 0.f) > 0.5f;
+    if (nrOn && !was) autoDirect = false;  // the viewer turned DLSS on again: try it now
     intensity = jnum(j, "intensity", intensity);
     style = jnum(j, "style", style);
     paramsDirty = true;
@@ -588,6 +689,7 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
   chiaki_session_set_audio_sink(&session, &sink);
 
   pipeline.start(AV_CODEC_ID_H264, fps);
+  gSession = &session;
   if (chiaki_session_start(&session) != CHIAKI_ERR_SUCCESS) {
     status("{\"error\":\"session start failed\"}");
     pipeline.stop();

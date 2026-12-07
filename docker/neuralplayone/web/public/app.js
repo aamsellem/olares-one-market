@@ -143,6 +143,7 @@ function connect(source) {
   ws.onclose = () => { overlay(true, t('ws.closed'), t('ws.closedHint')); };
 }
 
+let waitingVideo = true; // the status overlay hides at the first frame after each (re)connection
 let received = 0, shown = 0, lastAsk = 0, skipped = 0, viewerNet = null;
 function askIdr() { const n = performance.now(); if (n - lastAsk > 500) { lastAsk = n; wsSend(JSON.stringify({ type: 'idr' })); } }
 function onVideo(p, view) {
@@ -157,7 +158,7 @@ function onVideo(p, view) {
   try {
     decoder.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: pts, data: p.subarray(9) }));
   } catch (e) { dropDecoder(); askIdr(); }
-  if (received === 1) overlay(false);
+  if (waitingVideo) { waitingVideo = false; overlay(false); }
 }
 
 function onStatus(s) {
@@ -169,14 +170,18 @@ function onStatus(s) {
     $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown })
       + ` · 🎮 ${st.inputs ?? 0}/s` + (st.buttons ? ' ●' : '')
       + (viewerNet ? ` · net ${viewerNet.sent}/${viewerNet.sent + viewerNet.dropped}${viewerNet.buffered > 65536 ? ' ' + Math.round(viewerNet.buffered / 1024) + 'K' : ''}` : '')
-      + (skipped ? ` · skip ${skipped}` : '');
+      + (skipped ? ` · skip ${skipped}` : '')
+      + (st.mode === 'busy' ? ' · ' + t('stats.gpuBusy') : st.mode === 'direct' ? ' · ' + t('stats.direct') : '')
+      + (audio?.ctx && audio.ctx.state !== 'running' ? ' · ' + t('stats.muted') : '');
     skipped = 0;
     shown = 0;
     return;
   }
+  if (/^(starting|connecting|connected|retrying)$/.test(s.session || '')) waitingVideo = true;
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
   if (s.session === 'quit' && !resting && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  if (s.session === 'connected') resumeAudio();
   if (s.session === 'retrying') { overlay(true, t('sess.retrying', { n: s.attempt, max: s.max }), t('sess.retryingHint')); dropDecoder(); }
   if (s.session === 'ended') { if (!resting) overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
@@ -187,7 +192,11 @@ function onStatus(s) {
 function onAudioHeader(h) {
   if (!('AudioDecoder' in window)) return;
   audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 };
-  audio.dec?.close?.();
+  audio.header = h;
+  audio.lastReset = performance.now();
+  // close() throws on a decoder an error already closed: that used to leave the next session silent.
+  try { if (audio.dec && audio.dec.state !== 'closed') audio.dec.close(); } catch {}
+  resumeAudio();
   audio.pending = []; audio.pendingFrames = 0;
   audio.dec = new AudioDecoder({
     output: (data) => {
@@ -207,16 +216,24 @@ function onAudioHeader(h) {
       src.buffer = buf; src.connect(a.destination); src.start(audio.at);
       audio.at += buf.duration;
     },
-    error: (e) => console.warn('audio', e),
+    error: (e) => console.warn('audio', e),  // onAudio rebuilds a decoder that closed
   });
   audio.dec.configure({ codec: 'opus', sampleRate: h.rate, numberOfChannels: h.channels });
   audio.ts = 0;
 }
 function onAudio(p) {
-  if (!audio?.dec || audio.dec.state !== 'configured') return;
-  audio.dec.decode(new EncodedAudioChunk({ type: 'key', timestamp: audio.ts, data: p }));
+  if (!audio?.header) return;
+  if (!audio.dec || audio.dec.state === 'closed') {
+    if (performance.now() - audio.lastReset < 1000) return;  // at most one rebuild per second
+    onAudioHeader(audio.header);
+  }
+  if (audio.dec.state !== 'configured') return;
+  try { audio.dec.decode(new EncodedAudioChunk({ type: 'key', timestamp: audio.ts, data: p })); } catch { return; }
   audio.ts += 10000;
 }
+// Browsers suspend (Safari: "interrupt") an AudioContext; resuming needs a user gesture, so any tap or key retries.
+function resumeAudio() { try { if (audio?.ctx && audio.ctx.state !== 'running' && audio.ctx.state !== 'closed') audio.ctx.resume(); } catch {} }
+for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, resumeAudio, { capture: true });
 
 // ---------- controller ----------
 const B = { CROSS: 1, MOON: 2, BOX: 4, PYRAMID: 8, LEFT: 16, RIGHT: 32, UP: 64, DOWN: 128, L1: 256, R1: 512,
@@ -275,6 +292,7 @@ function begin(source) {
   // The AudioContext must be created and resumed inside this click.
   try { audio ||= { ctx: new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' }), at: 0 }; audio.ctx.resume(); } catch {}
   resting = false;
+  waitingVideo = true;
   overlay(true, t('sess.connecting'), '');
   dropDecoder();
   connect(source);

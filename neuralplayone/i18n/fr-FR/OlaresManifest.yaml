@@ -16,6 +16,7 @@ spec:
     Les poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).
     L'interface est en anglais, français et chinois, et suit la langue du navigateur.
   upgradeDescription: |
+    v0.1.9 : quand une autre app occupe le GPU, le flux de la PS5 part directement au navigateur au lieu de saccader dans le DLSS, qui revient dès que le GPU se libère ; DLSS désactivé utilise aussi ce flux direct. L'écran d'état disparaît après une reconnexion et le son revient.
     v0.1.8 : un bouton « Mettre en veille » met la PS5 en mode veille depuis l'app (il ouvre une courte session Remote Play si aucune n'est en cours).
     v0.1.7 : moins d'images perdues depuis la PS5 (le thread réseau n'attend plus la sortie vidéo, tampon UDP plus grand, 20 Mb/s depuis la console au lieu de 30) et la session se reconnecte toute seule après un plantage ou tant que la PS5 garde la précédente.
     v0.1.6 : corrige les fortes saccades : la protection anti-latence de la 0.1.4 se déclenchait à chaque image clé et sautait des images en boucle ; elle attend maintenant environ une demi-seconde de retard. La ligne de stats montre combien d'images arrivent à ton navigateur.

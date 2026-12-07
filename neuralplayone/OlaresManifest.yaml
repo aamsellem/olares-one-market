@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.8'
+  version: '0.1.9'
   categories:
     - Games
 entrances:
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '0.1.8'
+  versionName: '0.1.9'
   upgradeDescription: |
+    v0.1.9: when another app keeps the GPU busy, the PS5's own stream goes straight to the browser instead of stuttering through DLSS, which comes back once the GPU is free; DLSS off now uses that direct stream too. The status screen clears after a reconnection, and the sound comes back after one.
     v0.1.8: a Rest mode button puts the PS5 to sleep from the app (it opens a short Remote Play session when none is running).
     v0.1.7: fewer lost frames from the PS5 (the network thread no longer waits on the video output, a larger UDP receive buffer, 20 Mb/s from the console instead of 30) and the session reconnects by itself after a crash or while the PS5 still holds the previous one.
     v0.1.6: fixes heavy stutter: the latency guard of 0.1.4 tripped on every keyframe and kept skipping frames; it now waits for about half a second of backlog. The stats line shows how many frames reach your browser.
