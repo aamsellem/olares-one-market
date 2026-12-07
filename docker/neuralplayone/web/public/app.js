@@ -96,7 +96,10 @@ function overlay(show, title, sub) {
 }
 
 function newDecoder() {
-  if (!('VideoDecoder' in window)) { overlay(true, t('browser.title'), t('browser.hint')); return null; }
+  if (!('VideoDecoder' in window)) {  // no WebCodecs (Firefox, an http:// address): only WebRTC can play
+    if (!rtcAvail || rtcFails >= 2 || !('RTCPeerConnection' in window)) overlay(true, t('browser.title'), t('browser.hint'));
+    return null;
+  }
   const d = new VideoDecoder({
     output: (frame) => (smooth ? enqueueFrame(frame) : drawFrame(frame)),
     error: (e) => {
@@ -412,6 +415,7 @@ function stopRtc() {
 }
 function rtcFallback() {  // back to the WebSocket stream
   const was = stopRtc();
+  if (!('VideoDecoder' in window) && rtcFails >= 2) overlay(true, t('browser.title'), t('browser.hint'));
   wsSend(JSON.stringify({ type: 'rtc-down' }));
   if (was) { dropDecoder(); askIdr(); }
 }
