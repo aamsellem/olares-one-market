@@ -11,6 +11,10 @@
 //   out 2 audio header JSON, out 3 opus packet, out 4 status JSON
 //   in  1 controller [u32 buttons][u8 l2][u8 r2][i16 lx ly rx ry]
 //   in  2 settings JSON {"nr":bool,"intensity":f,"style":n}, in 3 request IDR, in 4 PS home, in 5 quit, in 6 rest mode
+//   in  7 WebRTC open {"id":n} (the core answers {"rtc":{"id":n,"type":"offer","sdp":".."}}),
+//       8 WebRTC answer {"id":n,"sdp":".."}, 9 WebRTC close {"id":n} (see rtc_out.hpp)
+#include "rtc_out.hpp"
+
 #include <chiaki/base64.h>
 #include <chiaki/controller.h>
 #include <chiaki/discovery.h>
@@ -128,6 +132,29 @@ float jnum(const std::string& j, const char* key, float def) {
   return float(std::atof(v.c_str()));
 }
 
+// The string value of `key` in a flat JSON object (enough for an SDP: \n \r \" \\ \/ \t \uXXXX for ASCII).
+std::string jget(const std::string& j, const char* key) {
+  auto p = j.find(std::string("\"") + key + "\"");
+  if (p == std::string::npos) return {};
+  p = j.find(':', p);
+  if (p == std::string::npos) return {};
+  p = j.find('"', p);
+  if (p == std::string::npos) return {};
+  std::string o;
+  for (size_t i = p + 1; i < j.size(); ++i) {
+    char c = j[i];
+    if (c == '"') break;
+    if (c != '\\' || i + 1 >= j.size()) { o += c; continue; }
+    char e = j[++i];
+    if (e == 'n') o += '\n';
+    else if (e == 'r') o += '\r';
+    else if (e == 't') o += '\t';
+    else if (e == 'u' && i + 4 < j.size()) { o += char(std::stoi(j.substr(i + 1, 4), nullptr, 16) & 0x7f); i += 4; }
+    else o += e;
+  }
+  return o;
+}
+
 std::string hex(const uint8_t* p, size_t n) {
   static const char* d = "0123456789abcdef";
   std::string s;
@@ -197,7 +224,7 @@ struct Pipeline {
   std::atomic<bool> autoDirect{false}, wasDirect{false};
   bool directWaitKey = true, nrWaitKey = false;
   std::vector<uint8_t> paramSets;  // the console sends SPS/PPS once, as a sample of their own
-  int64_t directIndex = 0;
+  int64_t srcIndex = 0;  // console frames received: the 60 fps timeline both streams' timestamps follow
   int slowSecs = 0, quietSecs = 0, directSecs = 0;
   std::mutex statsM;
   bool direct() const { return !nrOn || autoDirect; }
@@ -205,12 +232,13 @@ struct Pipeline {
   std::mutex m;
   std::condition_variable cv;
   std::deque<std::vector<uint8_t>> queue;
+  std::deque<int64_t> queueIndex;  // srcIndex of each queued access unit (-1: parameter sets)
   std::thread worker, nrThread;
   std::mutex fm;
   std::condition_variable fcv;
   std::deque<std::vector<uint8_t>> ready, pool;  // decoded pictures for NR, spare buffers
   std::deque<int64_t> readyIndex;  // their place in the source sequence: the pts, so skipped frames leave gaps
-  int64_t decodedIndex = 0, workIndex = 0;
+  int64_t curIndex = 0, workIndex = 0;
   std::vector<uint8_t> work = std::vector<uint8_t>(size_t(W) * H * 4);
   std::unique_ptr<LiveNr> nr;
   std::string nrError;
@@ -292,6 +320,7 @@ struct Pipeline {
     const uint32_t t = nalTypes(buf, n);
     const bool hasSlice = t & ((1u << 1) | (1u << 5)), key = t & (1u << 5);
     if (!hasSlice && (t & ((1u << 7) | (1u << 8)))) paramSets.assign(buf, buf + n);  // in either mode, for later
+    const int64_t index = hasSlice ? srcIndex++ : -1;
     if (direct()) {
       if (!wasDirect.exchange(true)) {
         status("{\"stream\":\"direct\"}");  // the browser starts a new decoder for the other stream
@@ -312,9 +341,10 @@ struct Pipeline {
       }
       uint8_t head[9];
       head[0] = key ? 1 : 0;
-      uint64_t pts = uint64_t(directIndex++) * 1000000 / uint64_t(fps);
+      uint64_t pts = uint64_t(index) * 1000000 / uint64_t(fps);
       std::memcpy(head + 1, &pts, 8);
       emit(1, head, 9, buf, n);
+      rtcout::video(buf, n, key, double(index) / fps);
       ++statsDecoded;
       tickStats(0, 0, true);
       return;
@@ -323,8 +353,9 @@ struct Pipeline {
       status("{\"stream\":\"nr\"}");
       std::lock_guard<std::mutex> lock(m);
       queue.clear();
+      queueIndex.clear();
       // A session that began in direct mode never fed SPS/PPS to the decoder ("non-existing PPS").
-      if (!paramSets.empty()) queue.push_back(paramSets);
+      if (!paramSets.empty()) queue.push_back(paramSets), queueIndex.push_back(-1);
       nrWaitKey = true;
       idr = true;
       if (gSession) chiaki_session_request_idr(gSession);
@@ -334,8 +365,9 @@ struct Pipeline {
       if (key) nrWaitKey = false;
     }
     std::lock_guard<std::mutex> lock(m);
-    if (queue.size() > 120) queue.clear(), idr = true;  // hopelessly behind: start over from a keyframe
+    if (queue.size() > 120) queue.clear(), queueIndex.clear(), idr = true;  // hopelessly behind: start over from a keyframe
     queue.emplace_back(buf, buf + n);
+    queueIndex.push_back(index);
     cv.notify_one();
   }
 
@@ -350,13 +382,17 @@ struct Pipeline {
   void run() {
     while (!quit) {
       std::deque<std::vector<uint8_t>> batch;
+      std::deque<int64_t> batchIndex;
       {
         std::unique_lock<std::mutex> lock(m);
         cv.wait(lock, [this] { return quit || !queue.empty(); });
         batch.swap(queue);
+        batchIndex.swap(queueIndex);
       }
       // Decode every access unit (references); NR gets the newest two pictures.
-      for (auto& au : batch) {
+      for (size_t b = 0; b < batch.size(); ++b) {
+        auto& au = batch[b];
+        if (batchIndex[b] >= 0) curIndex = batchIndex[b];  // low-delay decoder: the picture is this unit's
         pkt->data = au.data();
         pkt->size = int(au.size());
         if (avcodec_send_packet(dec, pkt) < 0) continue;
@@ -374,7 +410,7 @@ struct Pipeline {
             readyIndex.pop_front();
           }
           ready.push_back(std::move(rgba));
-          readyIndex.push_back(decodedIndex++);
+          readyIndex.push_back(curIndex);
           if (!pool.empty()) {
             rgba = std::move(pool.back());
             pool.pop_back();
@@ -435,6 +471,7 @@ struct Pipeline {
         uint64_t pts = uint64_t(pkt->pts);
         std::memcpy(head + 1, &pts, 8);
         emit(1, head, 9, pkt->data, size_t(pkt->size));
+        rtcout::video(pkt->data, size_t(pkt->size), head[0] == 1, double(workIndex) / fps);
         av_packet_unref(pkt);
       }
     }
@@ -541,6 +578,13 @@ void readStdin(ChiakiSession* session) {
       case 6:  // rest mode: the PS5 ends the session and goes to sleep
         if (session) chiaki_session_goto_bed(session);
         break;
+      case 7: rtcout::open(int(jnum(std::string(buf.begin(), buf.end()), "id", 0))); break;
+      case 8: {
+        std::string j(buf.begin(), buf.end());
+        rtcout::answer(int(jnum(j, "id", 0)), jget(j, "sdp"));
+        break;
+      }
+      case 9: rtcout::close(int(jnum(std::string(buf.begin(), buf.end()), "id", 0))); break;
       case 5: return;
     }
   }
@@ -723,7 +767,10 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
     snprintf(s, sizeof s, "{\"channels\":%u,\"rate\":%u,\"frame_size\":%u}", h->channels, h->rate, h->frame_size);
     emit(2, s, strlen(s));
   };
-  sink.frame_cb = [](uint8_t* buf, size_t n, void*) { emit(3, buf, n); };
+  sink.frame_cb = [](uint8_t* buf, size_t n, void*) {
+    emit(3, buf, n);
+    rtcout::audio(buf, n);
+  };
   chiaki_session_set_audio_sink(&session, &sink);
 
   pipeline.start(AV_CODEC_ID_H264, fps);
@@ -806,6 +853,10 @@ int main(int argc, char** argv) {
     });
   chiaki_lib_init();
   setDirs();
+  rtcout::init([](const std::string& j) { status(j); }, [] {
+    pipeline.idr = true;
+    if (gSession) chiaki_session_request_idr(gSession);
+  });
   std::string mode = argv[1];
   try {
     if (mode == "probe" && argc >= 3) return probe(argv[2]);

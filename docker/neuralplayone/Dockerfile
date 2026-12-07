@@ -1,5 +1,5 @@
 # Neural Play One: PS5 Remote Play (chiaki-ng's libchiaki) + DLSS 5 neural rendering (opendlss-nr-client)
-# + NVENC, served to the browser over WebSocket/WebCodecs.
+# + NVENC, served to the browser over WebRTC (libdatachannel), or WebSocket/WebCodecs when UDP can't get through.
 # The NVIDIA NR weights are NOT in this image: the app extracts them on first start from NVIDIA's
 # official RTX Remix release (see fetch-model.sh).
 FROM ubuntu:24.04 AS build
@@ -41,18 +41,30 @@ RUN git clone -q --recursive https://github.com/streetpea/chiaki-ng.git chiaki &
  && ninja -C build
 
 RUN apt-get update && apt-get install -y --no-install-recommends zlib1g-dev && rm -rf /var/lib/apt/lists/*
+
+# libdatachannel, pinned (MPL-2.0): WebRTC media tracks. Built with clang and libc++ like the core, whose
+# C++ API it is; its own dependencies (libjuice, usrsctp, libsrtp) are linked into the shared library.
+ARG LDC_TAG=v0.24.9
+RUN git clone -q --depth 1 --branch ${LDC_TAG} --recurse-submodules --shallow-submodules \
+      https://github.com/paullouisageneau/libdatachannel.git ldc \
+ && cmake -S ldc -B ldc/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+      -DCMAKE_CXX_FLAGS=-stdlib=libc++ -DCMAKE_SHARED_LINKER_FLAGS=-stdlib=libc++ \
+      -DNO_EXAMPLES=ON -DNO_TESTS=ON -DNO_WEBSOCKET=ON \
+ && ninja -C ldc/build datachannel
+
 COPY core /src/core
 RUN O=/src/onr C=/src/chiaki B=/src/chiaki/build \
  && clang -O2 -c -DVK_NO_PROTOTYPES -DVK_ENABLE_BETA_EXTENSIONS -I$O/tools/Vulkan-Headers/include $O/tools/volk/volk.c -o /tmp/volk.o \
  && clang++ -std=c++20 -O2 -stdlib=libc++ -DVK_NO_PROTOTYPES -DVK_ENABLE_BETA_EXTENSIONS \
       -I$O/tools/Vulkan-Headers/include -I$O/tools/volk -I$O/src -I$O/demo -I/src/core -I$C/lib/include -I$B/lib/include \
-      /src/core/rpnr_core.cpp /src/core/live_nr.cpp \
+      -I/src/ldc/include /src/core/rpnr_core.cpp /src/core/rtc_out.cpp /src/core/live_nr.cpp \
       $O/src/vk_context.cpp $O/src/kernels.cpp $O/src/nr_graph.cpp $O/src/nr_model.cpp $O/src/reference.cpp /tmp/volk.o \
       $B/lib/libchiaki.a $B/third-party/nanopb/libprotobuf-nanopb.a $B/third-party/libjerasure.a $B/third-party/libgf_complete.a \
       $(ls $B/third-party/curl/lib/libcurl.a 2>/dev/null) \
       -lavformat -lavcodec -lswscale -lavutil -lssl -lcrypto -lopus -ljson-c -lminiupnpc -levent -lnghttp2 -lz -ldl -lpthread -rdynamic \
+      -L/src/ldc/build -ldatachannel -Wl,-rpath,/opt/rpnr/lib \
       -o /src/rpnr-core \
- && mkdir -p /out/bin /out/data /out/model-scripts \
+ && mkdir -p /out/bin /out/lib /out/data /out/model-scripts && cp -P /src/ldc/build/libdatachannel.so* /out/lib/ \
  && cp /src/rpnr-core /out/bin/ && cp -r $O/build/shaders $O/build/ptx /out/ && cp -r $O/build/data/shaders /out/data/ \
  && cp -r $O/scripts/model/. /out/model-scripts/
 

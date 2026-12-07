@@ -40,7 +40,8 @@
   .msg.err { color: var(--bad); } .msg.ok { color: var(--accent); }
   #player { position: relative; background: #000; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9;
     border: 1px solid var(--line); }
-  canvas { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  canvas, #rtcv { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  canvas[hidden], #rtcv[hidden] { display: none; }
   .overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px;
     background: radial-gradient(ellipse at center, rgba(7,9,13,.55), rgba(7,9,13,.9)); }
   .overlay.hidden { display: none; }
@@ -133,6 +134,7 @@
   <section id="play" hidden>
     <div id="player">
       <canvas id="screen" width="1920" height="1080"></canvas>
+      <video id="rtcv" playsinline hidden></video>
       <div id="badge" class="badge">DLSS 5</div>
       <div id="stats" class="stats" hidden></div>
       <div id="overlay" class="overlay"><div>

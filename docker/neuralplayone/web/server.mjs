@@ -79,6 +79,7 @@ function publicState() {
     settings: config.settings,
     testVideo: !!TEST_VIDEO,
     streaming: !!session,
+    rtc: !!(process.env.RTC_PUBLIC_IP && process.env.RTC_PUBLIC_PORT && process.env.RTC_PORT),
   };
 }
 
@@ -195,10 +196,20 @@ function requestIdr() {
   const now = Date.now();
   if (now - lastIdr > 1000) { lastIdr = now; toCore(3, Buffer.alloc(0)); }
 }
+// WebRTC: a viewer whose peer connection plays gets video and audio over RTP from the core, so the
+// WebSocket only carries status for it; it falls back to the WebSocket stream if the connection drops.
+let nextViewerId = 0;
+function routeRtc(msg) {
+  let r;
+  try { r = JSON.parse(msg.subarray(5).toString()).rtc; } catch { return; }
+  if (r.state) console.log('[rtc]', r.id, r.state);
+  for (const ws of viewers) if (ws.id === r.id && ws.readyState === 1) ws.send(msg);
+}
 function broadcast(buf) {
   const isVideo = buf[0] === 1, key = isVideo && buf[5] === 1;
   for (const ws of viewers) {
     if (ws.readyState !== 1) continue;
+    if (ws.rtc && (buf[0] === 1 || buf[0] === 3)) continue;
     if (!isVideo) { if (ws.bufferedAmount < 2e6) ws.send(buf); continue; }
     if (ws.needKey && !key) { ws.dropped++; continue; }
     if (ws.bufferedAmount > VIDEO_BACKLOG) { ws.needKey = true; ws.dropped++; requestIdr(); continue; }
@@ -239,6 +250,10 @@ function startSession(source, opts = {}) {
       const msg = pending.subarray(0, 5 + len);
       pending = pending.subarray(5 + len);
       if (msg[0] === 2) session && (session.audioHeader = Buffer.from(msg));
+      if (msg[0] === 4 && msg[5] === 0x7b && msg.subarray(5, 12).toString() === '{"rtc":') {
+        routeRtc(msg);  // WebRTC signaling belongs to one viewer
+        continue;
+      }
       if (msg[0] === 4) {
         const text = msg.subarray(5).toString();
         console.log('[core]', text);
@@ -258,6 +273,7 @@ function startSession(source, opts = {}) {
   proc.stderr.on('data', (d) => process.stderr.write(d));
   proc.on('exit', (code) => {
     console.log('[core] exited', code);
+    for (const ws of viewers) ws.rtc = false;  // the peers lived in that core
     const quit = session?.proc === proc ? session.quitReason || '' : '';
     if (session?.proc === proc) session = null;
     const retry = !stopping && viewers.size && retries < RETRY_MAX && source !== 'file'
@@ -286,6 +302,8 @@ function stopSession() {
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1 << 16 });
 let idleTimer = null;
 wss.on('connection', (ws) => {
+  ws.id = ++nextViewerId;
+  ws.rtc = false;
   ws.needKey = true;
   ws.sent = 0; ws.dropped = 0;
   ws.netTimer = setInterval(() => {  // per-viewer delivery stats, shown in the browser's stats line
@@ -310,6 +328,13 @@ wss.on('connection', (ws) => {
     else if (m.type === 'stop') stopSession();
     else if (m.type === 'idr') requestIdr();
     else if (m.type === 'home') toCore(4, Buffer.alloc(0));
+    else if (m.type === 'rtc-start') toCore(7, Buffer.from(JSON.stringify({ id: ws.id })));
+    else if (m.type === 'rtc-answer' && typeof m.sdp === 'string') toCore(8, Buffer.from(JSON.stringify({ id: ws.id, sdp: m.sdp })));
+    else if (m.type === 'rtc-up') ws.rtc = true;
+    else if (m.type === 'rtc-down') {
+      if (ws.rtc) { ws.rtc = false; ws.needKey = true; requestIdr(); }
+      toCore(9, Buffer.from(JSON.stringify({ id: ws.id })));
+    }
     else if (m.type === 'settings') {
       const s = config.settings;
       if (typeof m.nr === 'boolean') s.nr = m.nr;
@@ -321,6 +346,7 @@ wss.on('connection', (ws) => {
   });
   ws.on('close', () => {
     clearInterval(ws.netTimer);
+    toCore(9, Buffer.from(JSON.stringify({ id: ws.id })));
     viewers.delete(ws);
     if (!viewers.size) idleTimer = setTimeout(stopSession, 60000); // keep the session through a reload
   });

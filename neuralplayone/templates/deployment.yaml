@@ -27,7 +27,7 @@ spec:
       initContainers:
         # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.
         - name: fetch-model
-          image: "docker.io/aamsellem/neuralplayone:0.1.14"
+          image: "docker.io/aamsellem/neuralplayone:0.1.15"
           command: ["/opt/rpnr/fetch-model.sh"]
           env:
             - name: NR_MODEL_DIR
@@ -44,7 +44,7 @@ spec:
               memory: 256Mi
       containers:
         - name: neuralplayone
-          image: "docker.io/aamsellem/neuralplayone:0.1.14"
+          image: "docker.io/aamsellem/neuralplayone:0.1.15"
           env:
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: all
@@ -62,8 +62,18 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.hostIP
+            # WebRTC: the pod listens on RTC_PORT/udp, Olares forwards the node's exposed port to it, and the
+            # offer announces HOST_IP:RTC_PUBLIC_PORT. Without an exposed port the app streams over WebSocket only.
+            - name: RTC_PORT
+              value: "47000"
+            - name: RTC_PUBLIC_IP
+              value: "$(HOST_IP)"
+            - name: RTC_PUBLIC_PORT
+              value: "{{ index (.Values.exposePorts | default dict) "rtc" | default "" }}"
           ports:
             - containerPort: 8080
+            - containerPort: 47000
+              protocol: UDP
           readinessProbe:
             httpGet:
               path: /api/state
@@ -110,5 +120,21 @@ spec:
     - name: web
       port: 8080
       targetPort: 8080
+  selector:
+    io.kompose.service: neuralplayone
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: neuralplayone
+  name: neuralplayone-rtc
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: rtc
+      port: 47000
+      targetPort: 47000
+      protocol: UDP
   selector:
     io.kompose.service: neuralplayone

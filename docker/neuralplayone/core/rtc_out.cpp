@@ -1,0 +1,243 @@
+#include "rtc_out.hpp"
+
+#include <rtc/rtc.hpp>
+
+#include <atomic>
+#include <cstdio>
+#include <cstdlib>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <sstream>
+#include <vector>
+
+namespace rtcout {
+namespace {
+
+struct Peer {
+  int id = 0;
+  std::shared_ptr<rtc::PeerConnection> pc;
+  std::shared_ptr<rtc::Track> video, audio;
+  std::atomic<bool> needKey{true};  // a peer starts on a keyframe
+  bool offered = false;
+};
+
+std::mutex mu;
+std::map<int, std::shared_ptr<Peer>> peers;
+std::function<void(const std::string&)> statusFn;
+std::function<void()> keyframeFn;
+std::atomic<int> live{0};  // peers with an open video track
+std::atomic<uint64_t> audioFrames{0};
+std::string publicIp, publicPort;
+uint16_t localPort = 0;
+
+std::string jsonEscape(const std::string& s) {
+  std::string o;
+  o.reserve(s.size() + 16);
+  for (char c : s) {
+    switch (c) {
+      case '"': o += "\\\""; break;
+      case '\\': o += "\\\\"; break;
+      case '\n': o += "\\n"; break;
+      case '\r': o += "\\r"; break;
+      case '\t': o += "\\t"; break;
+      default:
+        if (uint8_t(c) < 0x20) o += ' ';
+        else o += c;
+    }
+  }
+  return o;
+}
+
+void state(int id, const char* s) {
+  if (statusFn) statusFn("{\"rtc\":{\"id\":" + std::to_string(id) + ",\"state\":\"" + s + "\"}}");
+}
+
+// The pod's own candidates are unreachable from the LAN: announce the node's address and the port Olares
+// forwards to this pod instead, in every media section.
+std::string announce(const std::string& sdp) {
+  if (publicIp.empty() || publicPort.empty()) return sdp;
+  std::istringstream in(sdp);
+  std::string line, out;
+  while (std::getline(in, line)) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    if (line.rfind("a=candidate:", 0) == 0 || line.rfind("a=end-of-candidates", 0) == 0) continue;
+    out += line + "\r\n";
+    if (line.rfind("a=mid:", 0) == 0) {
+      out += "a=candidate:1 1 UDP 2130706431 " + publicIp + " " + publicPort + " typ host\r\n";
+      out += "a=end-of-candidates\r\n";
+    }
+  }
+  return out;
+}
+
+std::shared_ptr<Peer> find(int id) {
+  std::lock_guard<std::mutex> lock(mu);
+  auto it = peers.find(id);
+  return it == peers.end() ? nullptr : it->second;
+}
+
+void drop(int id) {
+  std::shared_ptr<Peer> p;
+  {
+    std::lock_guard<std::mutex> lock(mu);
+    auto it = peers.find(id);
+    if (it == peers.end()) return;
+    p = it->second;
+    peers.erase(it);
+  }
+  if (p->video && p->video->isOpen()) live--;
+  try { p->pc->close(); } catch (...) {}
+}
+
+std::vector<std::shared_ptr<Peer>> snapshot() {
+  std::lock_guard<std::mutex> lock(mu);
+  std::vector<std::shared_ptr<Peer>> v;
+  v.reserve(peers.size());
+  for (auto& [_, p] : peers) v.push_back(p);
+  return v;
+}
+
+}  // namespace
+
+void init(std::function<void(const std::string&)> status, std::function<void()> keyframe) {
+  statusFn = std::move(status);
+  keyframeFn = std::move(keyframe);
+  if (const char* e = getenv("RTC_PUBLIC_IP")) publicIp = e;
+  if (const char* e = getenv("RTC_PUBLIC_PORT")) publicPort = e;
+  if (const char* e = getenv("RTC_PORT")) localPort = uint16_t(atoi(e));
+  rtc::InitLogger(rtc::LogLevel::Warning, [](rtc::LogLevel, std::string msg) {
+    fprintf(stderr, "[rtc] %s\n", msg.c_str());
+  });
+}
+
+bool enabled() { return localPort != 0 && !publicIp.empty() && !publicPort.empty(); }
+
+void open(int id) {
+  if (!enabled()) {
+    state(id, "unavailable");
+    return;
+  }
+  drop(id);
+  rtc::Configuration cfg;
+  cfg.portRangeBegin = cfg.portRangeEnd = localPort;
+  cfg.enableIceUdpMux = true;  // every peer on the one forwarded port
+  cfg.disableAutoNegotiation = true;
+  auto p = std::make_shared<Peer>();
+  p->id = id;
+  try {
+    p->pc = std::make_shared<rtc::PeerConnection>(cfg);
+    const uint32_t vssrc = 0x4e500000u + uint32_t(id) * 2, assrc = vssrc + 1;
+    const std::string cname = "neuralplayone", msid = "ps5";
+
+    // High profile: NVENC and the PS5 both send it. Any level, the browser decodes what comes.
+    auto vdesc = rtc::Description::Video("video", rtc::Description::Direction::SendOnly);
+    vdesc.addH264Codec(102, "profile-level-id=640034;packetization-mode=1;level-asymmetry-allowed=1");
+    vdesc.addSSRC(vssrc, cname, msid, "video");
+    p->video = p->pc->addTrack(vdesc);
+    auto vcfg = std::make_shared<rtc::RtpPacketizationConfig>(vssrc, cname, 102, rtc::H264RtpPacketizer::ClockRate);
+    auto vpack = std::make_shared<rtc::H264RtpPacketizer>(rtc::NalUnit::Separator::StartSequence, vcfg);
+    vpack->addToChain(std::make_shared<rtc::RtcpSrReporter>(vcfg));
+    vpack->addToChain(std::make_shared<rtc::RtcpNackResponder>(4096));  // ~2 s of packets at 20 Mb/s
+    vpack->addToChain(std::make_shared<rtc::PliHandler>([id] {
+      if (auto q = find(id)) q->needKey = true;
+      if (keyframeFn) keyframeFn();
+    }));
+    p->video->setMediaHandler(vpack);
+
+    auto adesc = rtc::Description::Audio("audio", rtc::Description::Direction::SendOnly);
+    adesc.addOpusCodec(111);
+    adesc.addSSRC(assrc, cname, msid, "audio");
+    p->audio = p->pc->addTrack(adesc);
+    auto acfg = std::make_shared<rtc::RtpPacketizationConfig>(assrc, cname, 111, rtc::OpusRtpPacketizer::DefaultClockRate);
+    auto apack = std::make_shared<rtc::OpusRtpPacketizer>(acfg);
+    apack->addToChain(std::make_shared<rtc::RtcpSrReporter>(acfg));
+    apack->addToChain(std::make_shared<rtc::RtcpNackResponder>());
+    p->audio->setMediaHandler(apack);
+
+    std::weak_ptr<Peer> wp = p;
+    p->video->onOpen([wp] {
+      if (auto q = wp.lock()) {
+        live++;
+        q->needKey = true;
+        if (keyframeFn) keyframeFn();
+        state(q->id, "open");
+      }
+    });
+    p->pc->onStateChange([wp](rtc::PeerConnection::State s) {
+      auto q = wp.lock();
+      if (!q) return;
+      if (s == rtc::PeerConnection::State::Connected) state(q->id, "connected");
+      if (s == rtc::PeerConnection::State::Failed) state(q->id, "failed");
+      if (s == rtc::PeerConnection::State::Closed) state(q->id, "closed");
+    });
+    // Send the offer once the pod's socket is bound (gathering done), with the forwarded address in it.
+    p->pc->onGatheringStateChange([wp](rtc::PeerConnection::GatheringState g) {
+      auto q = wp.lock();
+      if (!q || g != rtc::PeerConnection::GatheringState::Complete || q->offered) return;
+      q->offered = true;
+      auto d = q->pc->localDescription();
+      if (!d) return;
+      std::string sdp = announce(std::string(*d));
+      if (statusFn)
+        statusFn("{\"rtc\":{\"id\":" + std::to_string(q->id) + ",\"type\":\"offer\",\"sdp\":\"" + jsonEscape(sdp) + "\"}}");
+    });
+    {
+      std::lock_guard<std::mutex> lock(mu);
+      peers[id] = p;
+    }
+    p->pc->setLocalDescription(rtc::Description::Type::Offer);
+  } catch (const std::exception& ex) {
+    fprintf(stderr, "[rtc] peer %d: %s\n", id, ex.what());
+    state(id, "failed");
+    drop(id);
+  }
+}
+
+void answer(int id, const std::string& sdp) {
+  auto p = find(id);
+  if (!p) return;
+  try {
+    p->pc->setRemoteDescription(rtc::Description(sdp, rtc::Description::Type::Answer));
+  } catch (const std::exception& ex) {
+    fprintf(stderr, "[rtc] answer %d: %s\n", id, ex.what());
+    state(id, "failed");
+    drop(id);
+  }
+}
+
+void close(int id) { drop(id); }
+
+void closeAll() {
+  for (auto& p : snapshot()) drop(p->id);
+}
+
+void video(const uint8_t* data, size_t n, bool key, double seconds) {
+  if (live.load() <= 0) return;
+  for (auto& p : snapshot()) {
+    if (!p->video || !p->video->isOpen()) continue;
+    if (p->needKey) {
+      if (!key) continue;
+      p->needKey = false;
+    }
+    try {
+      p->video->sendFrame(reinterpret_cast<const std::byte*>(data), n, rtc::FrameInfo(std::chrono::duration<double>(seconds)));
+    } catch (...) {
+    }
+  }
+}
+
+void audio(const uint8_t* data, size_t n) {
+  // Opus frames of 10 ms from the console: the RTP clock follows their count.
+  const double seconds = double(audioFrames++) * 0.01;
+  if (live.load() <= 0) return;
+  for (auto& p : snapshot()) {
+    if (!p->audio || !p->audio->isOpen()) continue;
+    try {
+      p->audio->sendFrame(reinterpret_cast<const std::byte*>(data), n, rtc::FrameInfo(std::chrono::duration<double>(seconds)));
+    } catch (...) {
+    }
+  }
+}
+
+}  // namespace rtcout

@@ -155,6 +155,7 @@ requestAnimationFrame(paceTick);
 $('smooth').checked = smooth;
 $('smooth').onchange = () => {
   smooth = $('smooth').checked;
+  rtcJitter();
   if (!smooth) for (const f of paced.splice(0)) drawFrame(f);
   try { localStorage.setItem('npo.smooth', smooth ? '1' : '0'); } catch {}
 };
@@ -169,7 +170,7 @@ function dropDecoder() {
 
 function connect(source) {
   if (ws) ws.close();
-  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + location.pathname.replace(/[^/]*$/, '') + 'ws');
+  const sock = ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + location.pathname.replace(/[^/]*$/, '') + 'ws');
   ws.binaryType = 'arraybuffer';
   ws.onopen = () => ws.send(JSON.stringify({ type: 'start', source }));
   ws.onmessage = (ev) => {
@@ -182,7 +183,7 @@ function connect(source) {
     else if (type === 3) onAudio(p);
     else if (type === 4) onStatus(JSON.parse(new TextDecoder().decode(p)));
   };
-  ws.onclose = () => { overlay(true, t('ws.closed'), t('ws.closedHint')); };
+  ws.onclose = () => { if (sock !== ws) return; stopRtc(); overlay(true, t('ws.closed'), t('ws.closedHint')); };
 }
 
 let waitingVideo = true; // the status overlay hides at the first frame after each (re)connection
@@ -204,7 +205,13 @@ function onVideo(p, view) {
 }
 
 function onStatus(s) {
-  if (s.hello) { if (s.hello.settings) applySettingsUi(s.hello.settings); return; }
+  if (s.hello) {
+    if (s.hello.settings) applySettingsUi(s.hello.settings);
+    rtcAvail = !!s.hello.rtc;
+    if (s.hello.streaming) startRtc();
+    return;
+  }
+  if (s.rtc) { onRtc(s.rtc); return; }
   if (s.viewer) { viewerNet = s.viewer; return; }
   if (s.stats) {
     const st = s.stats;
@@ -214,7 +221,8 @@ function onStatus(s) {
       + (viewerNet ? ` · net ${viewerNet.sent}/${viewerNet.sent + viewerNet.dropped}${viewerNet.buffered > 65536 ? ' ' + Math.round(viewerNet.buffered / 1024) + 'K' : ''}` : '')
       + (skipped ? ` · skip ${skipped}` : '')
       + (st.mode === 'busy' ? ' · ' + t('stats.gpuBusy') : st.mode === 'direct' ? ' · ' + t('stats.direct') : '')
-      + (audio?.ctx && audio.ctx.state !== 'running' ? ' · ' + t('stats.muted') : '');
+      + (rtcActive ? ' · WebRTC' : '')
+      + ((rtcActive ? rtcv.muted : audio?.ctx && audio.ctx.state !== 'running') ? ' · ' + t('stats.muted') : '');
     skipped = 0;
     shown = 0;
     return;
@@ -226,7 +234,8 @@ function onStatus(s) {
   // DLSS on/off switches between two H.264 streams (NVENC's and the console's): feeding the second to the
   // decoder of the first broke it, so start a new one on the next keyframe.
   if (s.stream) { dropDecoder(); return; }
-  if (s.session === 'connected') resumeAudio();
+  if (s.session === 'connected') { resumeAudio(); startRtc(); }
+  if (/^(retrying|ended|quit|starting)$/.test(s.session || '')) stopRtc();
   if (s.session === 'retrying') { overlay(true, t('sess.retrying', { n: s.attempt, max: s.max }), t('sess.retryingHint')); dropDecoder(); }
   if (s.session === 'ended') { if (!resting) overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
@@ -277,7 +286,9 @@ function onAudio(p) {
   audio.ts += 10000;
 }
 // Browsers suspend (Safari: "interrupt") an AudioContext; resuming needs a user gesture, so any tap or key retries.
-function resumeAudio() { try { if (audio?.ctx && audio.ctx.state !== 'running' && audio.ctx.state !== 'closed') audio.ctx.resume(); } catch {} }
+function resumeAudio() {
+  if (rtcActive && rtcv.muted) { rtcv.muted = false; rtcv.play().catch(() => { rtcv.muted = true; }); }
+  try { if (audio?.ctx && audio.ctx.state !== 'running' && audio.ctx.state !== 'closed') audio.ctx.resume(); } catch {} }
 for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, resumeAudio, { capture: true });
 
 // ---------- controller ----------
@@ -331,6 +342,79 @@ function inputLoop() {
   requestAnimationFrame(inputLoop);
 }
 requestAnimationFrame(inputLoop);
+
+// ---------- WebRTC ----------
+// Video and audio as RTP tracks straight from the core: the browser's WebRTC stack absorbs jitter, asks for
+// lost packets again and drops what comes too late, where the WebSocket (TCP) held every frame behind a lost
+// packet. The WebSocket keeps carrying input and status, and the stream itself until the first WebRTC picture,
+// or again if WebRTC can't connect in 8 s (the UDP port is reachable on the LAN and through LarePass VPN, not
+// through the Olares relay). ?rtc=0 turns it off.
+const rtcv = $('rtcv');
+let rtcAvail = false, pc = null, rtcActive = false, rtcTimer = null, rtcFails = 0;
+function startRtc() {
+  if (!rtcAvail || !('RTCPeerConnection' in window) || rtcFails >= 2 || /[?&]rtc=0/.test(location.search)) return;
+  stopRtc();
+  const p = pc = new RTCPeerConnection({ bundlePolicy: 'max-bundle' });
+  p.ontrack = (e) => {
+    if (!rtcv.srcObject) rtcv.srcObject = new MediaStream();
+    rtcv.srcObject.addTrack(e.track);
+    rtcJitter();
+    rtcv.play().catch(() => { rtcv.muted = true; rtcv.play().catch(() => {}); });  // no sound until a tap
+  };
+  p.onconnectionstatechange = () => {
+    if (p === pc && ['failed', 'disconnected', 'closed'].includes(p.connectionState)) { rtcFails++; rtcFallback(); }
+  };
+  rtcTimer = setTimeout(() => { if (p === pc && !rtcActive) { rtcFails++; rtcFallback(); } }, 8000);
+  wsSend(JSON.stringify({ type: 'rtc-start' }));
+}
+async function onRtc(r) {
+  const p = pc;
+  if (!p) return;
+  if (r.type === 'offer') {
+    try {
+      await p.setRemoteDescription({ type: 'offer', sdp: r.sdp });
+      await p.setLocalDescription(await p.createAnswer());
+      wsSend(JSON.stringify({ type: 'rtc-answer', sdp: p.localDescription.sdp }));
+    } catch (e) { console.warn('rtc', e); rtcFails++; rtcFallback(); }
+  } else if (r.state === 'unavailable') { rtcFails = 9; rtcFallback(); }
+  else if (r.state === 'failed') { rtcFails++; rtcFallback(); }
+}
+// Smoothing on: the browser's own adaptive jitter buffer; off: as little buffering as it allows.
+function rtcJitter() {
+  if (!pc) return;
+  for (const r of pc.getReceivers()) if ('jitterBufferTarget' in r) try { r.jitterBufferTarget = smooth ? null : 0; } catch {}
+}
+function rtcPlaying() {  // the first WebRTC picture: switch the screen over
+  if (rtcActive || !pc) return;
+  rtcActive = true;
+  clearTimeout(rtcTimer);
+  rtcFails = 0;
+  wsSend(JSON.stringify({ type: 'rtc-up' }));
+  rtcv.hidden = false;
+  canvas.hidden = true;
+  dropDecoder();
+  if (waitingVideo) { waitingVideo = false; overlay(false); }
+}
+rtcv.addEventListener('playing', rtcPlaying);
+if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+  const count = () => { if (rtcActive) shown++; rtcv.requestVideoFrameCallback(count); };
+  rtcv.requestVideoFrameCallback(count);
+}
+function stopRtc() {
+  clearTimeout(rtcTimer);
+  if (pc) { const p = pc; pc = null; try { p.close(); } catch {} }
+  if (rtcv.srcObject) { for (const tr of rtcv.srcObject.getTracks()) tr.stop(); rtcv.srcObject = null; }
+  const was = rtcActive;
+  rtcActive = false;
+  rtcv.hidden = true;
+  canvas.hidden = false;
+  return was;
+}
+function rtcFallback() {  // back to the WebSocket stream
+  const was = stopRtc();
+  wsSend(JSON.stringify({ type: 'rtc-down' }));
+  if (was) { dropDecoder(); askIdr(); }
+}
 
 // ---------- buttons ----------
 function begin(source) {
