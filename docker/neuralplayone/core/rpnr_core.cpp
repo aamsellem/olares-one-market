@@ -229,6 +229,22 @@ struct Pipeline {
   std::mutex statsM;
   bool direct() const { return !nrOn || autoDirect; }
   std::atomic<float> intensity{2.f}, style{1.f};
+  // NVENC bitrate follows the browsers' WebRTC loss reports (AIMD): -25 % above 5 % loss, -8 % above 2 %,
+  // +0.4 Mb/s per report under 1 %, between 3 Mb/s and STREAM_MBPS.
+  std::atomic<int64_t> rateTarget{0};
+  int64_t rateMax = 0;
+  std::mutex rateM;
+  double rateNow = 0;
+  void onLoss(double fraction) {
+    std::lock_guard<std::mutex> lock(rateM);
+    if (!rateMax) return;
+    if (rateNow <= 0) rateNow = double(rateMax);
+    if (fraction > 0.05) rateNow *= 0.75;
+    else if (fraction > 0.02) rateNow *= 0.92;
+    else if (fraction < 0.01) rateNow += 400e3;
+    rateNow = std::min(double(rateMax), std::max(3e6, rateNow));
+    rateTarget = int64_t(rateNow);
+  }
   std::mutex m;
   std::condition_variable cv;
   std::deque<std::vector<uint8_t>> queue;
@@ -260,8 +276,9 @@ struct Pipeline {
     fps = fpsIn;
     const AVCodec* d = avcodec_find_decoder(codec);
     dec = avcodec_alloc_context3(d);
-    dec->thread_count = 8;
-    dec->thread_type = FF_THREAD_SLICE;  // frame threading adds a frame of latency per thread
+    // One thread: slice threading crashed (heap corruption) on the damaged frames the console sends over a lossy
+    // link, and one core decodes 1080p60 at 20 Mb/s in a few ms. No frame threading: a frame of latency per thread.
+    dec->thread_count = 1;
     dec->flags |= AV_CODEC_FLAG_LOW_DELAY;
     if (avcodec_open2(dec, d, nullptr) < 0) throw std::runtime_error("decoder open failed");
     openEncoder();
@@ -280,6 +297,8 @@ struct Pipeline {
     enc->framerate = AVRational{fps, 1};
     const int64_t rate = int64_t(atoi(getenv("STREAM_MBPS") ? getenv("STREAM_MBPS") : "15")) * 1'000'000;
     enc->bit_rate = rate;
+    rateMax = rate;
+    rateTarget = rate;
     enc->rc_max_rate = rate * 6 / 5;
     enc->rc_buffer_size = int(rate / fps);  // one frame of VBV: no encoder-side queueing
     // Intra-refresh: the picture is refreshed in bands over half a second instead of by a 150-300 KB keyframe
@@ -463,6 +482,11 @@ struct Pipeline {
     // pts = the source frame's place at 60 fps, so the browser can show frames on a steady timeline.
     encFrame->pts = av_rescale_q(workIndex, AVRational{1, fps}, enc->time_base);
     encFrame->pict_type = idr.exchange(false) ? AV_PICTURE_TYPE_I : AV_PICTURE_TYPE_NONE;
+    if (const int64_t r = rateTarget.load(); r > 0 && r != enc->bit_rate) {  // NVENC applies it on the next frame
+      enc->bit_rate = r;
+      enc->rc_max_rate = r * 6 / 5;
+      enc->rc_buffer_size = int(r / fps);
+    }
     if (avcodec_send_frame(enc, encFrame) == 0) {
       while (avcodec_receive_packet(enc, pkt) == 0) {
         if (direct()) { av_packet_unref(pkt); continue; }  // switched to direct while this frame waited for the GPU
@@ -511,9 +535,9 @@ struct Pipeline {
     const char* mode = isDirect ? (autoDirect ? "busy" : "direct") : "nr";
     char s[320];
     snprintf(s, sizeof s,
-             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"inputs\":%d,\"buttons\":%u}}",
+             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"mbps\":%.1f,\"inputs\":%d,\"buttons\":%u}}",
              fpsIn, fpsOut, statsFrames ? statsNr / statsFrames : 0.0, avgMs, (!isDirect && nr && nrOn) ? "true" : "false", mode,
-             util, gInputs.exchange(0), gButtons.load());
+             util, (isDirect || !enc) ? 0.0 : enc->bit_rate / 1e6, gInputs.exchange(0), gButtons.load());
     status(s);
     statsAt = Clock::now();
     statsFrames = 0;
@@ -727,7 +751,11 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
   ci.holepunch_session = nullptr;
   ci.rudp_sock = nullptr;
   ci.packet_loss_max = 0.05;
-  ci.enable_idr_on_fec_failure = true;
+  // A frame FEC could not rebuild no longer stops the picture until the next keyframe: chiaki points the next
+  // frames at an older good reference, the console is told which frames were lost (it avoids them as
+  // references), and the decoder here conceals the rest. NVENC re-encodes whatever comes out, so the browser
+  // gets clean frames with a brief smudge instead of a quarter-second freeze.
+  ci.enable_idr_on_fec_failure = false;
 
   static ChiakiSession session;
   if (chiaki_session_init(&session, &ci, &log) != CHIAKI_ERR_SUCCESS) {
@@ -865,7 +893,7 @@ int main(int argc, char** argv) {
     } else {
       pipeline.idr = true;
     }
-  });
+  }, [](double loss) { pipeline.onLoss(loss); });
   std::string mode = argv[1];
   try {
     if (mode == "probe" && argc >= 3) return probe(argv[2]);

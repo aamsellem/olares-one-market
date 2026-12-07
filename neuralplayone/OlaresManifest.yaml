@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.20'
+  version: '0.1.21'
   categories:
     - Games
 entrances:
@@ -31,8 +31,9 @@ ports:  # WebRTC media (UDP). Pinned: Olares 1.12.8 does not pass .Values.expose
     exposePort: 47446
     addToTailscaleAcl: true
 spec:
-  versionName: '0.1.20'
+  versionName: '0.1.21'
   upgradeDescription: |
+    v0.1.21: no more freezes when Wi-Fi loses a frame from the PS5 (the picture carries on from an older frame instead of waiting for a keyframe), and the DLSS stream's bitrate adapts to the losses your browser reports over WebRTC (shown in the stats line).
     v0.1.20: much less WebRTC lag: audio and video timestamps stay on the wall clock (the video clock fell behind and the browser delayed playout to keep sync) and the browser is asked to show frames within 60 ms; lower bitrates (15 Mb/s from the PS5, 10 Mb/s to the browser) for the One's Wi-Fi.
     v0.1.18: WebRTC diagnostics in the app log.
     v0.1.17: steadier WebRTC: the app no longer drops to the WebSocket on a passing network blip, media always returns on the exposed port (it could leave on another port and stall), and keyframe requests no longer ask the PS5 for one while DLSS runs.

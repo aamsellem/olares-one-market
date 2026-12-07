@@ -14,7 +14,8 @@
 #include <string>
 
 namespace rtcout {
-void init(std::function<void(const std::string&)> status, std::function<void()> keyframe);
+// loss: called with each receiver report's fraction of video packets lost (0-1), for rate control.
+void init(std::function<void(const std::string&)> status, std::function<void()> keyframe, std::function<void(double)> loss);
 bool enabled();
 void open(int id);
 void answer(int id, const std::string& sdp);

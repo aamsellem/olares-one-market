@@ -31,6 +31,29 @@ std::mutex mu;
 std::map<int, std::shared_ptr<Peer>> peers;
 std::function<void(const std::string&)> statusFn;
 std::function<void()> keyframeFn;
+std::function<void(double)> lossFn;
+
+// Reads the browser's RTCP receiver reports (RR, or SR report blocks) for the fraction of packets lost.
+class LossReader final : public rtc::MediaHandler {
+ public:
+  void incoming(rtc::message_vector& messages, const rtc::message_callback&) override {
+    for (auto& m : messages) {
+      if (!m || m->type != rtc::Message::Control) continue;
+      const auto* d = reinterpret_cast<const uint8_t*>(m->data());
+      const size_t n = m->size();
+      size_t off = 0;
+      while (off + 4 <= n) {
+        const uint8_t rc = d[off] & 0x1f, pt = d[off + 1];
+        const size_t len = ((size_t(d[off + 2]) << 8) | d[off + 3]) * 4 + 4;
+        if (off + len > n) break;
+        const size_t blocks = pt == 201 ? off + 8 : pt == 200 ? off + 28 : 0;
+        if (blocks && lossFn)
+          for (size_t i = 0; i < rc && blocks + 24 * (i + 1) <= off + len; ++i) lossFn(d[blocks + 24 * i + 4] / 256.0);
+        off += len;
+      }
+    }
+  }
+};
 std::atomic<int> live{0};  // peers with an open video track
 std::atomic<uint64_t> audioFrames{0};
 std::string publicIp, publicPort;
@@ -139,9 +162,10 @@ std::vector<std::shared_ptr<Peer>> snapshot() {
 
 }  // namespace
 
-void init(std::function<void(const std::string&)> status, std::function<void()> keyframe) {
+void init(std::function<void(const std::string&)> status, std::function<void()> keyframe, std::function<void(double)> loss) {
   statusFn = std::move(status);
   keyframeFn = std::move(keyframe);
+  lossFn = std::move(loss);
   if (const char* e = getenv("RTC_PUBLIC_IP")) publicIp = e;
   if (const char* e = getenv("RTC_PUBLIC_PORT")) publicPort = e;
   if (const char* e = getenv("RTC_PORT")) localPort = uint16_t(atoi(e));
@@ -187,6 +211,7 @@ void open(int id) {
     auto vpack = std::make_shared<rtc::H264RtpPacketizer>(rtc::NalUnit::Separator::StartSequence, vcfg);
     vpack->addToChain(std::make_shared<rtc::RtcpSrReporter>(vcfg));
     vpack->addToChain(std::make_shared<rtc::RtcpNackResponder>(4096));  // ~2 s of packets at 20 Mb/s
+    vpack->addToChain(std::make_shared<LossReader>());
     vpack->addToChain(std::make_shared<rtc::PliHandler>([id] {
       if (auto q = find(id)) q->needKey = true;
       if (keyframeFn) keyframeFn();

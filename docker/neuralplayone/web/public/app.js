@@ -225,6 +225,7 @@ function onStatus(s) {
       + (skipped ? ` · skip ${skipped}` : '')
       + (st.mode === 'busy' ? ' · ' + t('stats.gpuBusy') : st.mode === 'direct' ? ' · ' + t('stats.direct') : '')
       + (rtcActive ? ' · WebRTC' : '')
+      + (st.mbps ? ` · ${st.mbps} Mb/s` : '')
       + ((rtcActive ? rtcv.muted : audio?.ctx && audio.ctx.state !== 'running') ? ' · ' + t('stats.muted') : '');
     skipped = 0;
     shown = 0;
