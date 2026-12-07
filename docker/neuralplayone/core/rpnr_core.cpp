@@ -171,16 +171,16 @@ int gpuUtilization() {
   return int(u.gpu);
 }
 
-// Annex B access unit holds an IDR slice or an SPS.
-bool isKeyAu(const uint8_t* p, size_t n) {
+// NAL unit types present in an Annex B access unit, as a bit mask (1 << type).
+uint32_t nalTypes(const uint8_t* p, size_t n) {
+  uint32_t m = 0;
   for (size_t i = 0; i + 3 < n; ++i) {
     if (p[i] == 0 && p[i + 1] == 0 && p[i + 2] == 1) {
-      int t = p[i + 3] & 0x1f;
-      if (t == 5 || t == 7) return true;
+      m |= 1u << (p[i + 3] & 0x1f);
       i += 2;
     }
   }
-  return false;
+  return m;
 }
 std::atomic<uint32_t> gButtons{0};
 
@@ -195,6 +195,7 @@ struct Pipeline {
   // to 600 ms for its turn and the frame rate collapses. DLSS comes back once the GPU has been quiet.
   std::atomic<bool> autoDirect{false}, wasDirect{false};
   bool directWaitKey = true;
+  std::vector<uint8_t> paramSets;  // the console sends SPS/PPS once, as a sample of their own
   int64_t directIndex = 0;
   int slowSecs = 0, quietSecs = 0, directSecs = 0;
   std::mutex statsM;
@@ -284,14 +285,26 @@ struct Pipeline {
   }
 
   void push(const uint8_t* buf, size_t n) {
+    const uint32_t t = nalTypes(buf, n);
+    const bool hasSlice = t & ((1u << 1) | (1u << 5)), key = t & (1u << 5);
+    if (!hasSlice && (t & ((1u << 7) | (1u << 8)))) paramSets.assign(buf, buf + n);  // in either mode, for later
     if (direct()) {
       if (!wasDirect.exchange(true)) {
         directWaitKey = true;
         if (gSession) chiaki_session_request_idr(gSession);
       }
-      const bool key = isKeyAu(buf, n);
+      if (!hasSlice) return;  // SPS/PPS alone go out with the next keyframe
       if (directWaitKey && !key) return;
       directWaitKey = false;
+      // The browser's decoder needs SPS/PPS in each keyframe it may restart from; IDRs from the console lack them.
+      std::vector<uint8_t> au;
+      if (key && !(t & (1u << 7)) && !paramSets.empty()) {
+        au.reserve(paramSets.size() + n);
+        au.insert(au.end(), paramSets.begin(), paramSets.end());
+        au.insert(au.end(), buf, buf + n);
+        buf = au.data();
+        n = au.size();
+      }
       uint8_t head[9];
       head[0] = key ? 1 : 0;
       uint64_t pts = uint64_t(directIndex++) * 1000000 / uint64_t(fps);
