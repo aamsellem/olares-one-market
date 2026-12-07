@@ -20,6 +20,9 @@ struct Peer {
   std::shared_ptr<rtc::Track> video, audio;
   std::atomic<bool> needKey{true};  // a peer starts on a keyframe
   bool offered = false;
+  // Diagnostics, printed every 5 s: frames handed to each track, sends that threw, frames held for a key.
+  std::atomic<uint64_t> vSent{0}, aSent{0}, errors{0}, waitKey{0};
+  std::chrono::steady_clock::time_point lastReport = std::chrono::steady_clock::now();
 };
 
 std::mutex mu;
@@ -121,7 +124,9 @@ void init(std::function<void(const std::string&)> status, std::function<void()> 
   if (const char* e = getenv("RTC_PUBLIC_IP")) publicIp = e;
   if (const char* e = getenv("RTC_PUBLIC_PORT")) publicPort = e;
   if (const char* e = getenv("RTC_PORT")) localPort = uint16_t(atoi(e));
-  rtc::InitLogger(rtc::LogLevel::Warning, [](rtc::LogLevel, std::string msg) {
+  const char* lv = getenv("RTC_LOG");
+  rtc::InitLogger(lv && std::string(lv) == "debug" ? rtc::LogLevel::Debug : lv && std::string(lv) == "info" ? rtc::LogLevel::Info : rtc::LogLevel::Warning,
+                  [](rtc::LogLevel, std::string msg) {
     fprintf(stderr, "[rtc] %s\n", msg.c_str());
   });
 }
@@ -183,9 +188,14 @@ void open(int id) {
       auto q = wp.lock();
       if (!q) return;
       if (s == rtc::PeerConnection::State::Connected) state(q->id, "connected");
+      if (s == rtc::PeerConnection::State::Disconnected) state(q->id, "disconnected");
       if (s == rtc::PeerConnection::State::Failed) state(q->id, "failed");
       if (s == rtc::PeerConnection::State::Closed) state(q->id, "closed");
     });
+    p->pc->onIceStateChange([wp](rtc::PeerConnection::IceState s) {
+      if (auto q = wp.lock()) fprintf(stderr, "[rtc] peer %d ice state %d\n", q->id, int(s));
+    });
+    p->video->onClosed([wp] { if (auto q = wp.lock()) fprintf(stderr, "[rtc] peer %d video track closed\n", q->id); });
     // Send the offer once the pod's socket is bound (gathering done), with the forwarded address in it.
     p->pc->onGatheringStateChange([wp](rtc::PeerConnection::GatheringState g) {
       auto q = wp.lock();
@@ -228,16 +238,26 @@ void closeAll() {
 }
 
 void video(const uint8_t* data, size_t n, bool key, double seconds) {
-  if (live.load() <= 0) return;
   for (auto& p : snapshot()) {
-    if (!p->video || !p->video->isOpen()) continue;
+    if (!p->video) continue;
+    const auto now = std::chrono::steady_clock::now();
+    if (now - p->lastReport > std::chrono::seconds(5)) {
+      p->lastReport = now;
+      fprintf(stderr, "[rtc] peer %d: video %llu audio %llu frames sent, %llu errors, %llu held for a keyframe, track %s, pc state %d\n",
+              p->id, (unsigned long long)p->vSent.exchange(0), (unsigned long long)p->aSent.exchange(0),
+              (unsigned long long)p->errors.exchange(0), (unsigned long long)p->waitKey.exchange(0),
+              p->video->isOpen() ? "open" : "closed", int(p->pc->state()));
+    }
+    if (!p->video->isOpen()) continue;
     if (p->needKey) {
-      if (!key) continue;
+      if (!key) { ++p->waitKey; continue; }
       p->needKey = false;
     }
     try {
       p->video->sendFrame(reinterpret_cast<const std::byte*>(data), n, rtc::FrameInfo(std::chrono::duration<double>(seconds)));
-    } catch (...) {
+      ++p->vSent;
+    } catch (const std::exception& ex) {
+      if (p->errors++ == 0) fprintf(stderr, "[rtc] peer %d video send: %s\n", p->id, ex.what());
     }
   }
 }
@@ -250,7 +270,9 @@ void audio(const uint8_t* data, size_t n) {
     if (!p->audio || !p->audio->isOpen()) continue;
     try {
       p->audio->sendFrame(reinterpret_cast<const std::byte*>(data), n, rtc::FrameInfo(std::chrono::duration<double>(seconds)));
+      ++p->aSent;
     } catch (...) {
+      ++p->errors;
     }
   }
 }
