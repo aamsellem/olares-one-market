@@ -27,7 +27,7 @@ spec:
       initContainers:
         # DLSS 5 NR weights, extracted once from NVIDIA's official RTX Remix release.
         - name: fetch-model
-          image: "docker.io/aamsellem/neuralplayone:0.1.18"
+          image: "docker.io/aamsellem/neuralplayone:0.1.19"
           command: ["/opt/rpnr/fetch-model.sh"]
           env:
             - name: NR_MODEL_DIR
@@ -44,7 +44,7 @@ spec:
               memory: 256Mi
       containers:
         - name: neuralplayone
-          image: "docker.io/aamsellem/neuralplayone:0.1.18"
+          image: "docker.io/aamsellem/neuralplayone:0.1.19"
           env:
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: all
@@ -66,8 +66,6 @@ spec:
             # offer announces HOST_IP:RTC_PUBLIC_PORT. Without an exposed port the app streams over WebSocket only.
             - name: RTC_PORT
               value: "47000"
-            - name: RTC_LOG  # libdatachannel log level: warning (default), info, debug
-              value: "info"
             - name: RTC_PUBLIC_IP
               value: "$(HOST_IP)"
             - name: RTC_PUBLIC_PORT

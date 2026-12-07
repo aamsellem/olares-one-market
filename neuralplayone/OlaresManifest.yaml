@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.18'
+  version: '0.1.19'
   categories:
     - Games
 entrances:
@@ -31,7 +31,7 @@ ports:  # WebRTC media (UDP). Pinned: Olares 1.12.8 does not pass .Values.expose
     exposePort: 47446
     addToTailscaleAcl: true
 spec:
-  versionName: '0.1.18'
+  versionName: '0.1.19'
   upgradeDescription: |
     v0.1.18: WebRTC diagnostics in the app log.
     v0.1.17: steadier WebRTC: the app no longer drops to the WebSocket on a passing network blip, media always returns on the exposed port (it could leave on another port and stall), and keyframe requests no longer ask the PS5 for one while DLSS runs.

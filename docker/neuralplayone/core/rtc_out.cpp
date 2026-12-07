@@ -125,7 +125,8 @@ void init(std::function<void(const std::string&)> status, std::function<void()> 
   if (const char* e = getenv("RTC_PUBLIC_PORT")) publicPort = e;
   if (const char* e = getenv("RTC_PORT")) localPort = uint16_t(atoi(e));
   const char* lv = getenv("RTC_LOG");
-  rtc::InitLogger(lv && std::string(lv) == "debug" ? rtc::LogLevel::Debug : lv && std::string(lv) == "info" ? rtc::LogLevel::Info : rtc::LogLevel::Warning,
+  const std::string lvs = lv ? lv : "";
+  rtc::InitLogger(lvs == "verbose" ? rtc::LogLevel::Verbose : lvs == "debug" ? rtc::LogLevel::Debug : lvs == "info" ? rtc::LogLevel::Info : rtc::LogLevel::Warning,
                   [](rtc::LogLevel, std::string msg) {
     fprintf(stderr, "[rtc] %s\n", msg.c_str());
   });

@@ -227,6 +227,11 @@ function toCore(type, payload) {
 // on Console is already in use"), restarts the session on its own while someone is watching.
 const RETRY_MAX = 15;
 let retries = 0, retryTimer = null, stopping = false;
+// <data>/rtc-log holding "info", "debug" or "verbose" sets the WebRTC log level of the next session, for
+// troubleshooting without a new release.
+function rtcLogLevel() {
+  try { const v = fs.readFileSync(path.join(DATA, 'rtc-log'), 'utf8').trim(); return v ? { RTC_LOG: v } : {}; } catch { return {}; }
+}
 function startSession(source, opts = {}) {
   if (session) return;
   clearTimeout(retryTimer);
@@ -237,7 +242,10 @@ function startSession(source, opts = {}) {
   else return broadcast(frame(4, Buffer.from(JSON.stringify({ error: 'pair the PS5 first' }))));
   const s = config.settings;
   const proc = spawn(CORE, args, {
-    env: { ...process.env, NR_ENABLED: s.nr && !opts.rest ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style) },
+    env: {
+      ...process.env, NR_ENABLED: s.nr && !opts.rest ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style),
+      ...rtcLogLevel(),
+    },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
   session = { proc, audioHeader: null, source };
