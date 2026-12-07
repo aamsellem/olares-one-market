@@ -853,9 +853,18 @@ int main(int argc, char** argv) {
     });
   chiaki_lib_init();
   setDirs();
+  // A WebRTC keyframe request (new peer, PLI): from NVENC while DLSS runs, from the console in direct mode
+  // (a console IDR is a burst over Wi-Fi the DLSS stream does not need); at most one a second.
   rtcout::init([](const std::string& j) { status(j); }, [] {
-    pipeline.idr = true;
-    if (gSession) chiaki_session_request_idr(gSession);
+    static std::atomic<int64_t> last{0};
+    const int64_t now = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now().time_since_epoch()).count();
+    if (now - last.load() < 1000) return;
+    last = now;
+    if (pipeline.direct()) {
+      if (gSession) chiaki_session_request_idr(gSession);
+    } else {
+      pipeline.idr = true;
+    }
   });
   std::string mode = argv[1];
   try {

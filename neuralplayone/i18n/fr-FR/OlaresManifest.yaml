@@ -16,6 +16,7 @@ spec:
     Les poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).
     L'interface est en anglais, français et chinois, et suit la langue du navigateur.
   upgradeDescription: |
+    v0.1.17 : WebRTC plus stable : l'app ne repasse plus au WebSocket à la moindre micro-coupure, l'image repart toujours par le port exposé (elle pouvait partir par un autre port et se figer), et les demandes d'image clé ne sollicitent plus la PS5 quand le DLSS tourne.
     v0.1.16 : le WebRTC démarre vraiment (port UDP 47446 ; Olares 1.12.8 ne transmettait pas le port attribué à l'app), et les navigateurs sans WebCodecs passent par le WebRTC au lieu d'afficher « navigateur non compatible ».
     v0.1.15 : WebRTC : sur ton réseau (ou via le VPN LarePass), l'image et le son arrivent en WebRTC sur UDP, donc un paquet perdu est renvoyé ou sauté au lieu de figer toutes les images derrière lui ; l'app repasse au WebSocket si le WebRTC ne se connecte pas. Ajoute ?rtc=0 à l'adresse pour le couper.
     v0.1.14 : image plus fluide : un interrupteur Lissage (activé par défaut, +20 ms) affiche les images au rythme régulier de la console plutôt qu'au gré du Wi‑Fi, et la sortie DLSS utilise l'intra-refresh, donc plus d'images clés de 150-300 Ko qui encombrent le réseau.

@@ -71,6 +71,21 @@ std::string announce(const std::string& sdp) {
   return out;
 }
 
+// The browser's own candidates are dropped: sent to directly, our packets leave the node with another source
+// port than the one the browser talks to (47000 instead of the exposed one), the connection turns
+// asymmetric and media stopped after a few seconds. The browser's checks reach us through the exposed port
+// anyway, and we answer them on that path (peer-reflexive candidate).
+std::string withoutCandidates(const std::string& sdp) {
+  std::istringstream in(sdp);
+  std::string line, out;
+  while (std::getline(in, line)) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    if (line.rfind("a=candidate:", 0) == 0) continue;
+    out += line + "\r\n";
+  }
+  return out;
+}
+
 std::shared_ptr<Peer> find(int id) {
   std::lock_guard<std::mutex> lock(mu);
   auto it = peers.find(id);
@@ -198,7 +213,7 @@ void answer(int id, const std::string& sdp) {
   auto p = find(id);
   if (!p) return;
   try {
-    p->pc->setRemoteDescription(rtc::Description(sdp, rtc::Description::Type::Answer));
+    p->pc->setRemoteDescription(rtc::Description(withoutCandidates(sdp), rtc::Description::Type::Answer));
   } catch (const std::exception& ex) {
     fprintf(stderr, "[rtc] answer %d: %s\n", id, ex.what());
     state(id, "failed");

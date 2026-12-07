@@ -364,8 +364,14 @@ function startRtc() {
     rtcJitter();
     rtcv.play().catch(() => { rtcv.muted = true; rtcv.play().catch(() => {}); });  // no sound until a tap
   };
+  // 'disconnected' is often a passing blip that ICE recovers from: give it 5 s before falling back.
+  let blip = null;
   p.onconnectionstatechange = () => {
-    if (p === pc && ['failed', 'disconnected', 'closed'].includes(p.connectionState)) { rtcFails++; rtcFallback(); }
+    if (p !== pc) return;
+    const st = p.connectionState;
+    clearTimeout(blip);
+    if (st === 'failed' || st === 'closed') { rtcFails++; rtcFallback(); }
+    else if (st === 'disconnected') blip = setTimeout(() => { if (p === pc && p.connectionState !== 'connected') { rtcFails++; rtcFallback(); } }, 5000);
   };
   rtcTimer = setTimeout(() => { if (p === pc && !rtcActive) { rtcFails++; rtcFallback(); } }, 8000);
   wsSend(JSON.stringify({ type: 'rtc-start' }));
