@@ -290,6 +290,7 @@ struct Pipeline {
     if (!hasSlice && (t & ((1u << 7) | (1u << 8)))) paramSets.assign(buf, buf + n);  // in either mode, for later
     if (direct()) {
       if (!wasDirect.exchange(true)) {
+        status("{\"stream\":\"direct\"}");  // the browser starts a new decoder for the other stream
         directWaitKey = true;
         if (gSession) chiaki_session_request_idr(gSession);
       }
@@ -315,6 +316,7 @@ struct Pipeline {
       return;
     }
     if (wasDirect.exchange(false)) {  // back to DLSS: the decoder restarts on a console keyframe
+      status("{\"stream\":\"nr\"}");
       std::lock_guard<std::mutex> lock(m);
       queue.clear();
       // A session that began in direct mode never fed SPS/PPS to the decoder ("non-existing PPS").

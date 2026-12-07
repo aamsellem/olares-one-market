@@ -16,6 +16,7 @@ spec:
     Les poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).
     L'interface est en anglais, français et chinois, et suit la langue du navigateur.
   upgradeDescription: |
+    v0.1.13 : activer ou couper le DLSS ne casse plus l'image : le navigateur démarre un nouveau décodeur vidéo pour l'autre flux.
     v0.1.12 : le DLSS ne jette plus la moitié des images quand le Wi‑Fi les livre par deux (deux images attendent le DLSS au lieu d'une), et ce n'est plus pris pour un GPU occupé (seul le temps par image fait passer en flux direct).
     v0.1.11 : activer le DLSS pendant une session commencée en flux direct n'affichait plus rien (le décodeur n'avait jamais reçu les SPS/PPS de la console) ; il les reçoit et repart sur l'image clé suivante.
     v0.1.10 : le flux direct (DLSS désactivé ou GPU occupé) affiche enfin l'image : les images clés portent les paramètres SPS/PPS que la PS5 n'envoie qu'une fois.

@@ -181,6 +181,9 @@ function onStatus(s) {
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
   if (s.session === 'quit' && !resting && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
+  // DLSS on/off switches between two H.264 streams (NVENC's and the console's): feeding the second to the
+  // decoder of the first broke it, so start a new one on the next keyframe.
+  if (s.stream) { dropDecoder(); return; }
   if (s.session === 'connected') resumeAudio();
   if (s.session === 'retrying') { overlay(true, t('sess.retrying', { n: s.attempt, max: s.max }), t('sess.retryingHint')); dropDecoder(); }
   if (s.session === 'ended') { if (!resting) overlay(true, t('sess.ended'), ''); dropDecoder(); }
