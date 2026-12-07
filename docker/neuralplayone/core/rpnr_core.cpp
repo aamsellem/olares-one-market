@@ -194,7 +194,7 @@ struct Pipeline {
   // off and, by itself, while another app keeps the GPU busy: Olares time-slices the GPU, NR then waits up
   // to 600 ms for its turn and the frame rate collapses. DLSS comes back once the GPU has been quiet.
   std::atomic<bool> autoDirect{false}, wasDirect{false};
-  bool directWaitKey = true;
+  bool directWaitKey = true, nrWaitKey = false;
   std::vector<uint8_t> paramSets;  // the console sends SPS/PPS once, as a sample of their own
   int64_t directIndex = 0;
   int slowSecs = 0, quietSecs = 0, directSecs = 0;
@@ -317,8 +317,15 @@ struct Pipeline {
     if (wasDirect.exchange(false)) {  // back to DLSS: the decoder restarts on a console keyframe
       std::lock_guard<std::mutex> lock(m);
       queue.clear();
+      // A session that began in direct mode never fed SPS/PPS to the decoder ("non-existing PPS").
+      if (!paramSets.empty()) queue.push_back(paramSets);
+      nrWaitKey = true;
       idr = true;
       if (gSession) chiaki_session_request_idr(gSession);
+    }
+    if (nrWaitKey) {
+      if (hasSlice && !key) return;
+      if (key) nrWaitKey = false;
     }
     std::lock_guard<std::mutex> lock(m);
     if (queue.size() > 120) queue.clear(), idr = true;  // hopelessly behind: start over from a keyframe

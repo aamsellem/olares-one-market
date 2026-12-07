@@ -12,7 +12,7 @@ metadata:
   description: "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream"
   appid: neuralplayone
   title: Neural Play One
-  version: '0.1.10'
+  version: '0.1.11'
   categories:
     - Games
 entrances:
@@ -24,8 +24,9 @@ entrances:
     openMethod: window
     authLevel: internal
 spec:
-  versionName: '0.1.10'
+  versionName: '0.1.11'
   upgradeDescription: |
+    v0.1.11: turning DLSS on during a session that began in the direct stream showed nothing (the decoder had never seen the console's SPS/PPS); it now gets them and restarts on the next keyframe.
     v0.1.10: the direct stream (DLSS off, or GPU busy) shows a picture: keyframes now carry the console's SPS/PPS, which the PS5 sends only once.
     v0.1.9: when another app keeps the GPU busy, the PS5's own stream goes straight to the browser instead of stuttering through DLSS, which comes back once the GPU is free; DLSS off now uses that direct stream too. The status screen clears after a reconnection, and the sound comes back after one.
     v0.1.8: a Rest mode button puts the PS5 to sleep from the app (it opens a short Remote Play session when none is running).

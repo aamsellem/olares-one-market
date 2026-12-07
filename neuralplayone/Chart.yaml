@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '0.1.10'
+appVersion: '0.1.11'
 description: PS5 Remote Play in the browser with DLSS 5 neural rendering, optimized for Olares One
 name: neuralplayone
 type: application
-version: '0.1.10'
+version: '0.1.11'
