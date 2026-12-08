@@ -90,14 +90,25 @@ data:
             # an engine that dies mid-answer is restarted and the answer goes on after what was written, instead of
             # ending the client's request with an error
             out += ["--crash-resume", "2"]
+        if not any(a.partition("=")[0] in ("--control-vector", "--control-vector-scaled") for a in out):
+            # the app's point: the refusal plane, on unless a request says "experimental_speed_projection": false
+            out += UNCENSOR
         return out
+
+
+    # OpenUncensored's refusal plane (layers 8-33, from their rank-2 LoRA), removed from the residual stream: baked into
+    # the image. A card that names its own --control-vector(-scaled) keeps it.
+    UNCENSOR = ["--cvec-mode", "project", "--cvec-default", "on", "--control-vector-scaled", "/opt/basalt/cvec/ou-plane.gguf:1.5"]
 
 
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
-    NEW_DEFAULT = "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
-    MIGRATED_DEFAULTS: dict = {}   # (a first release: no earlier default to move)
+    NEW_DEFAULT = ("--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --max-running 4 "
+                   "--cvec-mode project --cvec-default on --control-vector-scaled /opt/basalt/cvec/ou-plane.gguf:1.5")
+    MIGRATED_DEFAULTS = {
+        "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram": NEW_DEFAULT,   # 1.0.0
+    }
 
 
     def engine_args() -> str:

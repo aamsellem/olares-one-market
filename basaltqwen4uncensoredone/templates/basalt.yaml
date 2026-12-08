@@ -65,6 +65,10 @@ spec:
                 [ "$(basename "$s")" = "$rev" ] && continue
                 rm -rf "$s" && echo "[prune] removed revision $(basename "$s" | cut -c1-8)"
               done
+              # 1.0.x downloaded the merged pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt, 43 GiB): 1.1.0 reads the
+              # official pack with the refusal plane as a control vector, so the old repository goes once the new pack is here
+              old="/cache/hf/hub/models--aurel92--Qwen4-35B-A3B-Uncensored-Basalt"
+              [ -d "$old" ] && rm -rf "$old" && echo "[prune] removed the 1.0.x pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt)"
               keep=$(for l in "$dir/snapshots/$rev"/*; do readlink "$l" | sed 's#.*/##'; done)
               for b in "$dir"/blobs/*; do
                 [ -f "$b" ] || continue
@@ -88,7 +92,7 @@ spec:
               name: hf-cache
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.6.2-anaelith.13-cuda13"
+          image: "docker.io/aamsellem/basalt:0.7.1-anaelith.21-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:

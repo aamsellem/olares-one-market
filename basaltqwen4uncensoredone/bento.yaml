@@ -4,15 +4,16 @@ family: qwen
 size_label: "Uncensored"
 badge: anaelith
 hero:
-  value: "0 / 24"
-  label: "borderline requests refused, against 8 for Qwen4"
+  value: "1 / 72"
+  label: "borderline requests refused, switchable per request"
   sub: "refusals"
 specs:
   - { label: "context", value: "1M", sub: "on the 24 GB GPU" }
-  - { label: "speed", value: "435 t/s", sub: "code, DFlash 2" }
+  - { label: "speed", value: "513 t/s", sub: "code, DFlash 2" }
+  - { label: "requests", value: "4", sub: "at once, each on or off" }
 capabilities:
   tool_calling: true
   vision:       true
   audio:        false
   mtp:          { enabled: true, title: "DFlash 2", label: "block drafter" }
-stack: "anaelith 0.6.2 · Qwen4-35B-A3B + OpenUncensored ablation · NVFP4 + DFlash 2 · Olares Router"
+stack: "anaelith 0.7.1 · Qwen4-35B-A3B + OpenUncensored ablation per request · NVFP4 + DFlash 2 · Olares Router"
