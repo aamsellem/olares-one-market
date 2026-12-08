@@ -91,7 +91,7 @@ data:
             # ending the client's request with an error
             out += ["--crash-resume", "2"]
         if not any(a.partition("=")[0] in ("--control-vector", "--control-vector-scaled") for a in out):
-            # the app's point: the refusal plane, on unless a request says "experimental_speed_projection": false
+            # the app's point: the refusal plane, on unless a request says "uncensored": false
             out += UNCENSOR
         return out
 

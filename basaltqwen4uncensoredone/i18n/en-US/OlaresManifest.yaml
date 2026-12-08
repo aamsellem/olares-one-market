@@ -4,6 +4,9 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends "uncensored": false gets the
+    original model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model
+    (DeepSeek Harness, for one) can list the app twice, uncensored and standard. "experimental_speed_projection" still works.
     v1.1.1: anaelith 0.7.1-anaelith.21. It carries a fix for long replies that ended in a run of "!" (about 0.5 % of them
     on 1.1.0) and reads long prompts about 8 % faster. Same answers and same decode speed otherwise.
     v1.1.0: one pack instead of an edited copy. The app now downloads the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt,
@@ -28,9 +31,11 @@ spec:
     is a plane of two directions in each of layers 8 to 33) is applied while the model runs: after each of those layers,
     anaelith removes the plane from the residual stream (a control vector, built from the LoRA and shipped in the image).
 
-    **Per request.** The ablation is on by default. A request that adds `"experimental_speed_projection": false` to its
-    body (OpenAI or Anthropic API) gets the original model, in the same server and even in the same batch as uncensored
-    requests. Up to 4 requests are served at once.
+    **Per request.** The ablation is on by default. A request that adds `"uncensored": false` to its body (OpenAI or
+    Anthropic API) gets the original model, in the same server and even in the same batch as uncensored requests. A
+    client that cannot add a body field but can set template arguments per model sends it as
+    `"chat_template_kwargs": {"uncensored": false}`. `"control_vector"` and `"experimental_speed_projection"` are other
+    names for the same switch. Up to 4 requests are served at once.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
     and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on
