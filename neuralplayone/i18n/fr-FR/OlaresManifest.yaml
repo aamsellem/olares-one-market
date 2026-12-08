@@ -16,6 +16,7 @@ spec:
     Les poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).
     L'interface est en anglais, français et chinois, et suit la langue du navigateur.
   upgradeDescription: |
+    v0.1.22 : un panneau Réglages qui regroupe toutes les options, avec le trajet de l'image en direct (PS5, One, écran : débit et pertes sur chaque tronçon) ; nouveaux réglages : résolution et cadence demandées à la PS5, les deux débits, débit adaptatif, liaison vidéo, trois profils réseau. Image : les images DLSS reprennent les vraies couleurs de la PS5 (BT.709), l'encodeur répartit mieux ses bits à bas débit, et le 720p de la console est agrandi plus net.
     v0.1.21 : plus de gel quand le Wi‑Fi perd une image de la PS5 (l'image continue depuis une image plus ancienne au lieu d'attendre une image clé), et le débit du flux DLSS s'adapte aux pertes que ton navigateur signale en WebRTC (affiché dans la ligne de stats).
     v0.1.20 : beaucoup moins de décalage en WebRTC : les horodatages de l'image et du son restent calés sur l'horloge réelle (l'horloge vidéo prenait du retard et le navigateur retardait l'affichage pour rester synchro) et le navigateur doit afficher les images sous 60 ms ; débits réduits (15 Mb/s depuis la PS5, 10 Mb/s vers le navigateur) pour le Wi‑Fi du One.
     v0.1.18 : diagnostic WebRTC dans le journal de l'app.

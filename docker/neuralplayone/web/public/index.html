@@ -89,7 +89,59 @@
   .net p { margin: 6px 0; color: #d6cfbf; font-size: 14px; }
   .net code { display: inline-block; background: #0b0f15; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: 13px; word-break: break-all; }
   .net a { color: #8fd3ff; word-break: break-all; }
-  @media (max-width: 640px) { main { padding: 10px; } .bar { gap: 10px; } input[type=range] { width: 100px; } }
+  @media (max-width: 640px) { main { padding: 10px; } .bar { gap: 10px; } }
+  :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  /* Settings drawer: no backdrop, the game stays visible while you tune it. */
+  .panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(404px, 100vw); z-index: 20; display: flex;
+    flex-direction: column; background: rgba(12,16,22,.93); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-left: 1px solid var(--line); box-shadow: -24px 0 48px rgba(0,0,0,.45);
+    transform: translateX(100%); visibility: hidden; transition: transform .18s ease-out, visibility 0s .18s; }
+  .panel.open { transform: none; visibility: visible; transition: transform .18s ease-out; }
+  .phead { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; }
+  .phead h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+  .pclose { background: transparent; border: 0; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 20px; line-height: 1; }
+  .pclose:hover { background: #1a212c; color: var(--text); }
+  .pbody { overflow-y: auto; padding: 0 18px 28px; overscroll-behavior: contain; }
+  /* The path of the picture, with live figures on each hop: where a problem is shows in colour. */
+  .chain { display: grid; grid-template-columns: auto 1fr auto 1fr auto; column-gap: 8px; align-items: start;
+    padding: 14px 12px 12px; border-radius: 12px; background: #0a0d12; border: 1px solid var(--line);
+    font-variant-numeric: tabular-nums; }
+  .node { text-align: center; min-width: 50px; }
+  .node b { display: block; font-size: 13px; font-weight: 650; }
+  .node span, .link span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .node.ps5 b { color: #8fb8ff; } .node.one b { color: var(--accent); }
+  .link { text-align: center; padding-top: 7px; min-width: 0; }
+  .link i { display: block; height: 3px; border-radius: 2px; background: #2a3341; margin-bottom: 7px; transition: background .3s; }
+  .link.ok i { background: var(--accent); } .link.warn i { background: var(--warn); } .link.bad i { background: var(--bad); }
+  .link.warn span.q { color: var(--warn); } .link.bad span.q { color: var(--bad); }
+  .panel h3 { margin: 22px 0 2px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .set { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid #171d26; }
+  .panel h3 + .set, .panel h3 + .presets { border-top: 0; }
+  .set > div:first-child { min-width: 0; }
+  .set b { font-weight: 550; font-size: 14px; }
+  .set p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .set .seg, .set .switch { flex: none; }
+  .seg button { white-space: nowrap; }
+  #player:has(.overlay:not(.hidden)) .stats, #player:has(.overlay:not(.hidden)) .badge { visibility: hidden; }
+  .set.col { display: block; }
+  .set.col .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .set.col output { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text); white-space: nowrap; }
+  .panel input[type=range] { width: 100%; margin: 9px 0 2px; }
+  .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 0 4px; }
+  .presets button { background: #131922; border: 1px solid var(--line); border-radius: 10px; padding: 9px 6px 8px; cursor: pointer; text-align: center; }
+  .presets button b { display: block; font-size: 13px; font-weight: 600; }
+  .presets button span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .presets button:hover { border-color: #334052; }
+  .presets button.on { border-color: var(--accent); background: #141c0c; }
+  .pending { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px;
+    border-radius: 10px; background: #1d1708; border: 1px solid #5a4410; font-size: 13px; color: #e6dcc4; }
+  .pending[hidden] { display: none; }
+  .pending .btn { flex: none; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .panel { top: auto; left: 0; width: 100vw; max-height: 78vh; border-left: 0; border-top: 1px solid var(--line);
+      border-radius: 16px 16px 0 0; transform: translateY(100%); box-shadow: 0 -24px 48px rgba(0,0,0,.45); }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel, .panel.open { transition: none; } }
 </style>
 </head>
 <body>
@@ -150,11 +202,7 @@
     </div>
     <div class="bar">
       <label class="switch"><input id="nr" type="checkbox" checked><span class="track"></span><b>DLSS 5</b></label>
-      <label class="switch" data-i18n-title="bar.smoothHint"><input id="smooth" type="checkbox" checked><span class="track"></span><b data-i18n="bar.smooth"></b></label>
-      <span class="lbl" data-i18n="bar.intensity"></span>
-      <input id="intensity" type="range" min="1" max="2.5" step="0.25" value="2"><span id="ival" class="lbl">×2</span>
-      <span class="lbl" data-i18n="bar.style"></span>
-      <span class="seg" id="style"><button data-v="0" data-i18n="bar.none"></button><button data-v="1">1</button><button data-v="2">2</button></span>
+      <button class="btn" id="openSettings" aria-controls="panel" aria-expanded="false" data-i18n="btn.settings"></button>
       <span class="spacer"></span>
       <button id="pad" class="pad" data-i18n="pad.none"></button>
       <button class="btn" id="ps" data-i18n-title="btn.ps">PS</button>
@@ -162,6 +210,57 @@
       <button class="btn" id="stop" data-i18n="btn.stop"></button>
       <button class="btn" id="restbar" data-i18n="btn.rest"></button>
     </div>
+    <aside id="panel" class="panel" aria-labelledby="ptitle">
+      <div class="phead"><h2 id="ptitle" data-i18n="set.title"></h2>
+        <button class="pclose" id="closeSettings" data-i18n-title="set.close" aria-label="Close">×</button></div>
+      <div class="pbody">
+        <div class="chain" id="chain">
+          <div class="node ps5"><b>PS5</b><span id="cSrc">–</span><span id="cSrcFps">&nbsp;</span></div>
+          <div class="link" id="cIn"><i></i><span id="cInRate">–</span><span class="q" id="cInQ">&nbsp;</span></div>
+          <div class="node one"><b>One</b><span id="cOne">–</span><span id="cOneMs">&nbsp;</span></div>
+          <div class="link" id="cOut"><i></i><span id="cOutRate">–</span><span class="q" id="cOutQ">&nbsp;</span></div>
+          <div class="node"><b data-i18n="chain.screen"></b><span id="cFps">–</span><span id="cVia">&nbsp;</span></div>
+        </div>
+
+        <h3 data-i18n="set.image"></h3>
+        <div class="set"><div><b>DLSS 5</b><p data-i18n="set.dlssHint"></p></div>
+          <label class="switch"><input id="nr2" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="set col"><div class="top"><b data-i18n="bar.intensity"></b><output id="ival">×2</output></div>
+          <input id="intensity" type="range" min="1" max="2.5" step="0.25" value="2"></div>
+        <div class="set"><div><b data-i18n="bar.style"></b><p data-i18n="set.styleHint"></p></div>
+          <span class="seg" id="style"><button data-v="0" data-i18n="bar.none"></button><button data-v="1">1</button><button data-v="2">2</button></span></div>
+
+        <h3 data-i18n="set.flow"></h3>
+        <div class="set"><div><b data-i18n="bar.smooth"></b><p data-i18n="bar.smoothHint"></p></div>
+          <label class="switch"><input id="smooth" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="set col"><div class="top" style="align-items:center"><b data-i18n="set.transport"></b>
+          <span class="seg" id="transport"><button data-v="auto">WebRTC</button><button data-v="ws">WebSocket</button></span></div>
+          <p style="margin-top:8px" data-i18n="set.transportHint"></p></div>
+
+        <h3 data-i18n="set.net"></h3>
+        <div class="presets" id="presets">
+          <button data-res="720" data-ps5="8" data-out="6"><b data-i18n="preset.weak"></b><span>720p<br>8 / 6 Mb/s</span></button>
+          <button data-res="1080" data-ps5="15" data-out="10"><b data-i18n="preset.balanced"></b><span>1080p<br>15 / 10 Mb/s</span></button>
+          <button data-res="1080" data-ps5="28" data-out="20"><b data-i18n="preset.wired"></b><span>1080p<br>28 / 20 Mb/s</span></button>
+        </div>
+        <div class="set"><div><b data-i18n="set.res"></b><p data-i18n="set.resHint"></p></div>
+          <span class="seg" id="ps5Res"><button data-v="720">720p</button><button data-v="1080">1080p</button></span></div>
+        <div class="set"><div><b data-i18n="set.fps"></b></div>
+          <span class="seg" id="ps5Fps"><button data-v="30">30</button><button data-v="60">60</button></span></div>
+        <div class="set col"><div class="top"><b data-i18n="set.ps5Mbps"></b><output id="ps5MbpsVal"></output></div>
+          <input id="ps5Mbps" type="range" min="4" max="30" step="1" value="15"><p data-i18n="set.ps5MbpsHint"></p></div>
+        <div class="set col"><div class="top"><b data-i18n="set.streamMbps"></b><output id="streamMbpsVal"></output></div>
+          <input id="streamMbps" type="range" min="3" max="30" step="1" value="10"><p data-i18n="set.streamMbpsHint"></p></div>
+        <div class="set"><div><b data-i18n="set.adaptive"></b><p data-i18n="set.adaptiveHint"></p></div>
+          <label class="switch"><input id="adaptive" type="checkbox" checked><span class="track"></span></label></div>
+        <div class="pending" id="pending" hidden><span data-i18n="set.pending"></span>
+          <button class="btn" id="restart" data-i18n="set.restart"></button></div>
+
+        <h3 data-i18n="set.display"></h3>
+        <div class="set"><div><b data-i18n="set.stats"></b><p data-i18n="set.statsHint"></p></div>
+          <label class="switch"><input id="showStats" type="checkbox" checked><span class="track"></span></label></div>
+      </div>
+    </aside>
     <p class="msg" style="margin-top:10px"><span data-i18n="keys.hint"></span>
       <a href="#" id="forget" style="color:var(--muted)" data-i18n="forget.link"></a></p>
   </section>

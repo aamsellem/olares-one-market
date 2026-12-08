@@ -61,26 +61,108 @@ $('rest').onclick = () => rest(false);
 $('restbar').onclick = () => rest(true);
 
 // ---------- settings ----------
-let settings = { nr: true, intensity: 2, style: 1 };
+// Shared ones live on the server (every viewer's panel follows); smoothing, the video link and the stats line
+// belong to this browser.
+let settings = { nr: true, intensity: 2, style: 1, streamMbps: 10, adaptive: true, ps5Mbps: 15, ps5Res: 1080, ps5Fps: 60 };
+let sessionPs5 = null;  // what the running session asked the console for
+let live = false;       // a session is streaming
+const pref = (k, d) => { try { return localStorage.getItem('npo.' + k) ?? d; } catch { return d; } };
+const setPref = (k, v) => { try { localStorage.setItem('npo.' + k, v); } catch {} };
+let transport = pref('transport', 'auto'), showStats = pref('stats', '1') !== '0';
+const segSet = (id, v) => { for (const b of $(id).children) b.classList.toggle('on', b.dataset.v === String(v)); };
+const segBind = (id, fn) => { $(id).onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.v) fn(b.dataset.v); }; };
 function applySettingsUi(s) {
   if (!s) return;
-  settings = s;
-  $('nr').checked = s.nr;
+  settings = { ...settings, ...s };
+  s = settings;
+  $('nr').checked = $('nr2').checked = s.nr;
   $('intensity').value = s.intensity;
   $('ival').textContent = '×' + s.intensity;
-  for (const b of $('style').children) b.classList.toggle('on', Number(b.dataset.v) === s.style);
+  segSet('style', s.style);
+  $('streamMbps').value = s.streamMbps; $('streamMbpsVal').textContent = s.streamMbps + ' Mb/s';
+  $('ps5Mbps').value = s.ps5Mbps; $('ps5MbpsVal').textContent = s.ps5Mbps + ' Mb/s';
+  $('adaptive').checked = s.adaptive;
+  segSet('ps5Res', s.ps5Res); segSet('ps5Fps', s.ps5Fps);
+  for (const b of $('presets').children)
+    b.classList.toggle('on', +b.dataset.res === s.ps5Res && +b.dataset.ps5 === s.ps5Mbps && +b.dataset.out === s.streamMbps);
+  $('pending').hidden = !(live && sessionPs5
+    && (sessionPs5.res !== s.ps5Res || sessionPs5.fps !== s.ps5Fps || sessionPs5.mbps !== s.ps5Mbps));
   $('badge').textContent = s.nr ? `DLSS 5 ×${s.intensity}${s.style ? ' · ' + t('bar.style').toLowerCase() + ' ' + s.style : ''}` : t('badge.original');
   $('badge').classList.toggle('off', !s.nr);
 }
 function pushSettings(patch) {
   Object.assign(settings, patch);
   applySettingsUi(settings);
-  wsSend(JSON.stringify({ type: 'settings', ...settings }));
+  if (ws && ws.readyState === 1) wsSend(JSON.stringify({ type: 'settings', ...settings }));
+  else api('/api/settings', settings);  // before a session: no socket yet
 }
 $('nr').onchange = () => pushSettings({ nr: $('nr').checked });
+$('nr2').onchange = () => pushSettings({ nr: $('nr2').checked });
 $('intensity').oninput = () => { $('ival').textContent = '×' + $('intensity').value; };
 $('intensity').onchange = () => pushSettings({ intensity: Number($('intensity').value) });
-$('style').onclick = (e) => { if (e.target.dataset.v) pushSettings({ style: Number(e.target.dataset.v) }); };
+segBind('style', (v) => pushSettings({ style: Number(v) }));
+$('streamMbps').oninput = () => { $('streamMbpsVal').textContent = $('streamMbps').value + ' Mb/s'; };
+$('streamMbps').onchange = () => pushSettings({ streamMbps: Number($('streamMbps').value) });
+$('ps5Mbps').oninput = () => { $('ps5MbpsVal').textContent = $('ps5Mbps').value + ' Mb/s'; };
+$('ps5Mbps').onchange = () => pushSettings({ ps5Mbps: Number($('ps5Mbps').value) });
+$('adaptive').onchange = () => pushSettings({ adaptive: $('adaptive').checked });
+segBind('ps5Res', (v) => pushSettings({ ps5Res: Number(v) }));
+segBind('ps5Fps', (v) => pushSettings({ ps5Fps: Number(v) }));
+$('presets').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (b) pushSettings({ ps5Res: +b.dataset.res, ps5Mbps: +b.dataset.ps5, streamMbps: +b.dataset.out });
+};
+segSet('transport', transport);
+segBind('transport', (v) => {
+  transport = v; setPref('transport', v); segSet('transport', v);
+  if (v === 'ws') rtcFallback();
+  else { rtcFails = 0; if (live) startRtc(); }
+});
+$('showStats').checked = showStats;
+$('showStats').onchange = () => { showStats = $('showStats').checked; setPref('stats', showStats ? '1' : '0'); if (!showStats) $('stats').hidden = true; };
+// Restart: stop, then start again once the core has let go of the console.
+let restartWanted = false;
+$('restart').onclick = () => { restartWanted = true; overlay(true, t('sess.connecting'), ''); wsSend(JSON.stringify({ type: 'stop' })); };
+
+// The drawer. Escape closes it only from inside: on the page, Escape is the Circle button.
+const panel = $('panel');
+function togglePanel(open = !panel.classList.contains('open')) {
+  panel.classList.toggle('open', open);
+  $('openSettings').setAttribute('aria-expanded', String(open));
+  if (open) $('closeSettings').focus({ preventScroll: true }); else $('openSettings').focus({ preventScroll: true });
+}
+$('openSettings').onclick = () => togglePanel();
+$('closeSettings').onclick = () => togglePanel(false);
+panel.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') togglePanel(false); });
+panel.addEventListener('keyup', (e) => e.stopPropagation());
+
+// The picture's path with live figures: PS5 -> One -> screen.
+function updateChain(st, fpsShown) {
+  const ps5 = sessionPs5 || { mbps: settings.ps5Mbps, res: settings.ps5Res, fps: settings.ps5Fps };
+  $('cSrc').textContent = (st.src || ps5.res) + 'p';
+  $('cSrcFps').textContent = t('chain.fps', { n: Math.round(st.fps_in) });
+  $('cInRate').textContent = ps5.mbps + ' Mb/s';
+  const lost = st.lost || 0, inBad = lost > 3 || st.fps_in < 40, inWarn = lost > 0 || st.fps_in < 55;
+  $('cIn').className = 'link ' + (inBad ? 'bad' : inWarn ? 'warn' : 'ok');
+  $('cInQ').textContent = lost ? t('chain.lost', { n: lost }) : t('chain.clean');
+  $('cOne').textContent = st.mode === 'nr' ? 'DLSS' : t(st.mode === 'busy' ? 'chain.busy' : 'chain.direct');
+  $('cOneMs').textContent = st.mode === 'nr' ? st.nr_ms.toFixed(1) + ' ms' : '\u00a0';
+  $('cOutRate').textContent = (st.mode === 'nr' ? st.mbps : ps5.mbps) + ' Mb/s';
+  let q, cls;
+  if (rtcActive) {
+    const l = st.loss >= 0 ? st.loss : 0;
+    q = l ? t('chain.loss', { n: l.toFixed(1) }) : t('chain.clean');
+    cls = l > 4 ? 'bad' : l > 1 ? 'warn' : 'ok';
+  } else {
+    const d = viewerNet?.dropped || 0;
+    q = d ? t('chain.dropped', { n: d }) : t('chain.clean');
+    cls = d > 10 ? 'bad' : d ? 'warn' : 'ok';
+  }
+  $('cOut').className = 'link ' + cls;
+  $('cOutQ').textContent = q;
+  $('cFps').textContent = t('chain.fps', { n: fpsShown });
+  $('cVia').textContent = rtcActive ? 'WebRTC' : 'WebSocket';
+}
 
 // ---------- stream ----------
 const canvas = $('screen');
@@ -128,8 +210,7 @@ function drawFrame(frame) {
 // 60 fps timeline (its pts), PACE_MS after the earliest arrival seen over the last 2 s, instead of the moment it
 // was decoded. That costs PACE_MS of latency; off, frames are drawn as soon as they are decoded.
 const PACE_MS = 20;
-let smooth = true;
-try { smooth = localStorage.getItem('npo.smooth') !== '0'; } catch {}
+let smooth = pref('smooth', '1') !== '0';
 let paced = [], offsets = [];  // decoded frames waiting for their time; [arrival, arrival - pts] samples
 function paceReset() { for (const f of paced) f.close(); paced = []; offsets = []; }
 function enqueueFrame(frame) {
@@ -160,7 +241,7 @@ $('smooth').onchange = () => {
   smooth = $('smooth').checked;
   rtcJitter();
   if (!smooth) for (const f of paced.splice(0)) drawFrame(f);
-  try { localStorage.setItem('npo.smooth', smooth ? '1' : '0'); } catch {}
+  setPref('smooth', smooth ? '1' : '0');
 };
 
 // Always close a decoder before replacing it: an abandoned hardware decoder per error is what crashes Safari.
@@ -209,16 +290,21 @@ function onVideo(p, view) {
 
 function onStatus(s) {
   if (s.hello) {
-    if (s.hello.settings) applySettingsUi(s.hello.settings);
     rtcAvail = !!s.hello.rtc;
-    if (s.hello.streaming) startRtc();
+    live = !!s.hello.streaming;
+    sessionPs5 = s.hello.sessionPs5 || null;
+    if (s.hello.settings) applySettingsUi(s.hello.settings);
+    if (live) startRtc();
     return;
   }
+  if (s.settings) { applySettingsUi(s.settings); return; }
   if (s.rtc) { onRtc(s.rtc); return; }
   if (s.viewer) { viewerNet = s.viewer; return; }
   if (s.stats) {
     const st = s.stats;
-    $('stats').hidden = false;
+    if (!live) { live = true; applySettingsUi(settings); }
+    updateChain(st, shown);
+    $('stats').hidden = !showStats;
     $('stats').textContent = t('stats', { fps: st.fps_out.toFixed(0), nr: st.nr ? st.nr_ms.toFixed(1) + ' ms' : 'off', shown })
       + ` · 🎮 ${st.inputs ?? 0}/s` + (st.buttons ? ' ●' : '')
       + (viewerNet ? ` · net ${viewerNet.sent}/${viewerNet.sent + viewerNet.dropped}${viewerNet.buffered > 65536 ? ' ' + Math.round(viewerNet.buffered / 1024) + 'K' : ''}` : '')
@@ -232,6 +318,10 @@ function onStatus(s) {
     return;
   }
   if (/^(starting|connecting|connected|retrying)$/.test(s.session || '')) waitingVideo = true;
+  if (s.session === 'starting' && s.ps5) sessionPs5 = s.ps5;
+  if (s.session === 'connected') { live = true; applySettingsUi(settings); }
+  if (s.session === 'ended' || s.session === 'quit') { live = false; applySettingsUi(settings); }
+  if (s.session === 'ended' && restartWanted) { restartWanted = false; dropDecoder(); begin('ps5'); return; }
   if (s.session === 'starting') overlay(true, t('sess.connecting'), t(s.source === 'file' ? 'sess.file' : 'sess.ps5'));
   if (s.session === 'connected') overlay(true, t('sess.connected'), t('sess.firstFrames'));
   if (s.session === 'quit' && !resting && !/already in use/i.test(s.reason || '')) overlay(true, t('sess.ended'), s.detail || s.reason || '');
@@ -356,7 +446,7 @@ requestAnimationFrame(inputLoop);
 const rtcv = $('rtcv');
 let rtcAvail = false, pc = null, rtcActive = false, rtcTimer = null, rtcFails = 0;
 function startRtc() {
-  if (!rtcAvail || !('RTCPeerConnection' in window) || rtcFails >= 2 || /[?&]rtc=0/.test(location.search)) return;
+  if (!rtcAvail || !('RTCPeerConnection' in window) || rtcFails >= 2 || transport === 'ws' || /[?&]rtc=0/.test(location.search)) return;
   stopRtc();
   const p = pc = new RTCPeerConnection({ bundlePolicy: 'max-bundle' });
   p.ontrack = (e) => {

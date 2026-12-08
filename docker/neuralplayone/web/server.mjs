@@ -36,7 +36,28 @@ function saveConfig(c) {
   fs.renameSync(CONFIG + '.tmp', CONFIG);
 }
 let config = loadConfig();
-config.settings ||= { nr: true, intensity: 2, style: 1 };
+// Settings shared by every viewer. The stream ones default to the chart's values; ps5* apply when a session starts.
+const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
+const SETTING_DEFAULTS = {
+  nr: true, intensity: 2, style: 1,
+  streamMbps: num(process.env.STREAM_MBPS, 10), adaptive: true,
+  ps5Mbps: Math.round(num(process.env.PS5_BITRATE, 15000) / 1000), ps5Res: 1080, ps5Fps: num(process.env.PS5_FPS, 60),
+};
+config.settings = { ...SETTING_DEFAULTS, ...(config.settings || {}) };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function applySettingsPatch(m) {
+  const s = config.settings;
+  if (typeof m.nr === 'boolean') s.nr = m.nr;
+  if (Number.isFinite(m.intensity)) s.intensity = clamp(m.intensity, 0.5, 3);
+  if ([0, 1, 2].includes(m.style)) s.style = m.style;
+  if (Number.isFinite(m.streamMbps)) s.streamMbps = clamp(Math.round(m.streamMbps), 3, 30);
+  if (typeof m.adaptive === 'boolean') s.adaptive = m.adaptive;
+  if (Number.isFinite(m.ps5Mbps)) s.ps5Mbps = clamp(Math.round(m.ps5Mbps), 4, 30);
+  if ([540, 720, 1080].includes(m.ps5Res)) s.ps5Res = m.ps5Res;
+  if ([30, 60].includes(m.ps5Fps)) s.ps5Fps = m.ps5Fps;
+  saveConfig(config);
+  return s;
+}
 
 const runCore = (args, timeout = 40000) =>
   new Promise((resolve) => {
@@ -79,6 +100,7 @@ function publicState() {
     settings: config.settings,
     testVideo: !!TEST_VIDEO,
     streaming: !!session,
+    sessionPs5: session?.ps5 || null,  // what the running session asked the console for
     rtc: !!(process.env.RTC_PUBLIC_IP && process.env.RTC_PUBLIC_PORT && process.env.RTC_PORT),
   };
 }
@@ -152,6 +174,12 @@ async function api(req, res, url) {
       if (session && session.source !== 'file') { stopping = true; toCore(6, Buffer.alloc(0)); }
       else if (!session) startSession('ps5', { rest: true });
       return send(res, 200, { ok: true });
+    }
+    case '/api/settings': {  // the panel before a session, when there is no socket yet
+      const s = applySettingsPatch(await readBody(req));
+      toCore(2, Buffer.from(JSON.stringify(s)));
+      broadcast(frame(4, Buffer.from(JSON.stringify({ settings: s }))));
+      return send(res, 200, { ok: true, settings: s });
     }
     case '/api/forget': {
       config = { settings: config.settings };
@@ -244,11 +272,13 @@ function startSession(source, opts = {}) {
   const proc = spawn(CORE, args, {
     env: {
       ...process.env, NR_ENABLED: s.nr && !opts.rest ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style),
+      STREAM_MBPS: String(s.streamMbps), RATE_ADAPTIVE: s.adaptive ? '1' : '0',
+      PS5_BITRATE: String(s.ps5Mbps * 1000), PS5_RES: String(s.ps5Res), PS5_FPS: String(s.ps5Fps),
       ...rtcLogLevel(),
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
-  session = { proc, audioHeader: null, source };
+  session = { proc, audioHeader: null, source, ps5: { mbps: s.ps5Mbps, res: s.ps5Res, fps: s.ps5Fps } };
   let pending = Buffer.alloc(0);
   proc.stdout.on('data', (chunk) => {
     pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
@@ -295,7 +325,7 @@ function startSession(source, opts = {}) {
     retries = 0;
     broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'ended', code }))));
   });
-  broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'starting', source: args[0] }))));
+  broadcast(frame(4, Buffer.from(JSON.stringify({ session: 'starting', source: args[0], ps5: session.ps5 }))));
 }
 function stopSession() {
   stopping = true;
@@ -344,12 +374,10 @@ wss.on('connection', (ws) => {
       toCore(9, Buffer.from(JSON.stringify({ id: ws.id })));
     }
     else if (m.type === 'settings') {
-      const s = config.settings;
-      if (typeof m.nr === 'boolean') s.nr = m.nr;
-      if (Number.isFinite(m.intensity)) s.intensity = Math.min(3, Math.max(0.5, m.intensity));
-      if ([0, 1, 2].includes(m.style)) s.style = m.style;
-      saveConfig(config);
+      const s = applySettingsPatch(m);
       toCore(2, Buffer.from(JSON.stringify(s)));
+      // every viewer's panel follows
+      for (const v of viewers) if (v !== ws && v.readyState === 1) v.send(frame(4, Buffer.from(JSON.stringify({ settings: s }))));
     }
   });
   ws.on('close', () => {

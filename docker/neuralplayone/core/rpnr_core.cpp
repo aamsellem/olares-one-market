@@ -233,11 +233,23 @@ struct Pipeline {
   // +0.4 Mb/s per report under 1 %, between 3 Mb/s and STREAM_MBPS.
   std::atomic<int64_t> rateTarget{0};
   int64_t rateMax = 0;
+  bool adaptive = true;
   std::mutex rateM;
   double rateNow = 0;
-  void onLoss(double fraction) {
+  std::atomic<int> lossPermille{-1};  // the worst loss the browsers reported since the last stats line
+  std::atomic<int> srcLost{0}, srcHeight{0};  // console frames lost since the last stats line; picture height received
+  void setRate(double mbps, bool adapt) {  // the viewer's maximum, live
     std::lock_guard<std::mutex> lock(rateM);
-    if (!rateMax) return;
+    if (mbps >= 1) rateMax = int64_t(mbps * 1e6);
+    adaptive = adapt;
+    rateNow = double(rateMax);  // start from the new maximum; loss reports bring it down if the link can't carry it
+    rateTarget = rateMax;
+  }
+  void onLoss(double fraction) {
+    const int pm = int(fraction * 1000);
+    if (pm > lossPermille.load()) lossPermille = pm;
+    std::lock_guard<std::mutex> lock(rateM);
+    if (!rateMax || !adaptive) return;
     if (rateNow <= 0) rateNow = double(rateMax);
     if (fraction > 0.05) rateNow *= 0.75;
     else if (fraction > 0.02) rateNow *= 0.92;
@@ -262,6 +274,7 @@ struct Pipeline {
   AVCodecContext* dec = nullptr;
   AVCodecContext* enc = nullptr;
   SwsContext* toRgba = nullptr;
+  AVBSFContext* vui = nullptr;  // rewrites the colour description NVENC writes
   AVFrame* frame = av_frame_alloc();
   AVFrame* encFrame = av_frame_alloc();
   AVPacket* pkt = av_packet_alloc();
@@ -289,6 +302,30 @@ struct Pipeline {
   void openEncoder() {
     const AVCodec* e = avcodec_find_encoder_by_name("h264_nvenc");
     if (!e) throw std::runtime_error("h264_nvenc not available");
+    // First with the quality options (preset p4, spatial AQ: more bits where the eye sees them, which shows at
+    // 6-10 Mb/s); if this driver refuses the combination, the plain low-latency setup that always worked.
+    if (!tryOpenEncoder(e, true)) {
+      fprintf(stderr, "[rpnr] NVENC quality options refused, using the basic setup\n");
+      if (!tryOpenEncoder(e, false)) throw std::runtime_error("h264_nvenc open failed");
+    }
+    encFrame->format = AV_PIX_FMT_RGBA;
+    encFrame->width = W;
+    encFrame->height = H;
+    av_frame_get_buffer(encFrame, 32);
+    // FFmpeg labels NVENC's RGB-input streams BT.601, but the YUV in them is the console's own (BT.709 in HD,
+    // see the colour note in run()). Label them BT.709 so decoders that follow the label (not Chrome's
+    // WebCodecs, which assumes BT.709 for HD anyway) show the same colours.
+    if (const AVBitStreamFilter* f = av_bsf_get_by_name("h264_metadata"); f && av_bsf_alloc(f, &vui) == 0) {
+      avcodec_parameters_from_context(vui->par_in, enc);
+      vui->time_base_in = enc->time_base;
+      av_opt_set(vui->priv_data, "colour_primaries", "1", 0);
+      av_opt_set(vui->priv_data, "transfer_characteristics", "1", 0);
+      av_opt_set(vui->priv_data, "matrix_coefficients", "1", 0);
+      if (av_bsf_init(vui) < 0) av_bsf_free(&vui);
+    }
+  }
+
+  bool tryOpenEncoder(const AVCodec* e, bool quality) {
     enc = avcodec_alloc_context3(e);
     enc->width = W;
     enc->height = H;
@@ -299,6 +336,7 @@ struct Pipeline {
     enc->bit_rate = rate;
     rateMax = rate;
     rateTarget = rate;
+    adaptive = !(getenv("RATE_ADAPTIVE") && std::string(getenv("RATE_ADAPTIVE")) == "0");
     enc->rc_max_rate = rate * 6 / 5;
     enc->rc_buffer_size = int(rate / fps);  // one frame of VBV: no encoder-side queueing
     // Intra-refresh: the picture is refreshed in bands over half a second instead of by a 150-300 KB keyframe
@@ -310,18 +348,22 @@ struct Pipeline {
 #else
     enc->profile = FF_PROFILE_H264_HIGH;
 #endif
-    av_opt_set(enc->priv_data, "preset", "p3", 0);
+    av_opt_set(enc->priv_data, "preset", quality ? "p4" : "p3", 0);
+    if (quality) {
+      av_opt_set(enc->priv_data, "spatial-aq", "1", 0);
+      av_opt_set(enc->priv_data, "profile", "high", 0);  // h264_nvenc's own option; it defaulted to Main
+    }
     av_opt_set(enc->priv_data, "tune", "ull", 0);
     av_opt_set(enc->priv_data, "rc", "cbr", 0);
     av_opt_set(enc->priv_data, "zerolatency", "1", 0);
     av_opt_set(enc->priv_data, "delay", "0", 0);
     av_opt_set(enc->priv_data, "forced-idr", "1", 0);
     if (av_opt_set(enc->priv_data, "intra-refresh", "1", 0) < 0) fprintf(stderr, "[rpnr] NVENC intra-refresh unavailable\n");
-    if (avcodec_open2(enc, e, nullptr) < 0) throw std::runtime_error("h264_nvenc open failed");
-    encFrame->format = AV_PIX_FMT_RGBA;
-    encFrame->width = W;
-    encFrame->height = H;
-    av_frame_get_buffer(encFrame, 32);
+    if (avcodec_open2(enc, e, nullptr) < 0) {
+      avcodec_free_context(&enc);
+      return false;
+    }
+    return true;
   }
 
   void loadNr() {
@@ -417,8 +459,14 @@ struct Pipeline {
         if (avcodec_send_packet(dec, pkt) < 0) continue;
         while (avcodec_receive_frame(dec, frame) == 0) {
           ++statsDecoded;
+          const bool scaled = frame->width != int(W) || frame->height != int(H);
           toRgba = sws_getCachedContext(toRgba, frame->width, frame->height, AVPixelFormat(frame->format), W, H,
-                                        AV_PIX_FMT_RGBA, SWS_BILINEAR, nullptr, nullptr, nullptr);
+                                        AV_PIX_FMT_RGBA, scaled ? SWS_BICUBIC : SWS_BILINEAR, nullptr, nullptr, nullptr);
+          // Colour: swscale turns YUV into RGB with the BT.601 matrix (its default) and NVENC turns RGB back
+          // into YUV with BT.601 too (measured: it has no other for RGB input), so the console's YUV values come
+          // out unchanged, whatever matrix they are in. Do not "correct" one side only: Chrome reads HD as BT.709
+          // whatever the stream says, and a true-RGB conversion here shifted saturated colours by up to 34/255.
+          srcHeight = frame->height;
           uint8_t* dst[1] = {rgba.data()};
           int stride[1] = {int(W * 4)};
           sws_scale(toRgba, frame->data, frame->linesize, 0, frame->height, dst, stride);
@@ -490,6 +538,10 @@ struct Pipeline {
     if (avcodec_send_frame(enc, encFrame) == 0) {
       while (avcodec_receive_packet(enc, pkt) == 0) {
         if (direct()) { av_packet_unref(pkt); continue; }  // switched to direct while this frame waited for the GPU
+        if (vui && (av_bsf_send_packet(vui, pkt) < 0 || av_bsf_receive_packet(vui, pkt) < 0)) {
+          av_packet_unref(pkt);
+          continue;
+        }
         uint8_t head[9];
         head[0] = (pkt->flags & AV_PKT_FLAG_KEY) ? 1 : 0;
         uint64_t pts = uint64_t(pkt->pts);
@@ -514,8 +566,10 @@ struct Pipeline {
     int util = -1;
     if (!isDirect && nr && nrOn) {
       // GPU contended: frames wait for the GPU, 25 ms and more instead of ~12.
-      // Only the time per frame tells: a low output rate alone also comes from Wi-Fi bursts.
-      const bool slow = fpsIn > 45 && avgMs > 25;
+      // The time per frame tells: a low output rate alone also comes from Wi-Fi bursts. Over 25 ms is a GPU
+      // someone else holds; over the frame period with frames going missing is a GPU someone else shares
+      // (measured: DLSS at 12-16 ms instead of 8, 50 fps out of 60).
+      const bool slow = fpsIn > 45 && (avgMs > 25 || (avgMs > 1000.0 / fps && fpsOut < 0.9 * fpsIn));
       slowSecs = slow ? slowSecs + 1 : 0;
       if (slowSecs >= 2) {
         autoDirect = true;
@@ -533,11 +587,12 @@ struct Pipeline {
       }
     }
     const char* mode = isDirect ? (autoDirect ? "busy" : "direct") : "nr";
-    char s[320];
+    char s[512];
     snprintf(s, sizeof s,
-             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"mbps\":%.1f,\"inputs\":%d,\"buttons\":%u}}",
+             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"mbps\":%.1f,\"loss\":%.1f,\"lost\":%d,\"src\":%d,\"inputs\":%d,\"buttons\":%u}}",
              fpsIn, fpsOut, statsFrames ? statsNr / statsFrames : 0.0, avgMs, (!isDirect && nr && nrOn) ? "true" : "false", mode,
-             util, (isDirect || !enc) ? 0.0 : enc->bit_rate / 1e6, gInputs.exchange(0), gButtons.load());
+             util, (isDirect || !enc) ? 0.0 : enc->bit_rate / 1e6, lossPermille.exchange(-1) / 10.0, srcLost.exchange(0),
+             srcHeight.load(), gInputs.exchange(0), gButtons.load());
     status(s);
     statsAt = Clock::now();
     statsFrames = 0;
@@ -551,6 +606,8 @@ struct Pipeline {
     intensity = jnum(j, "intensity", intensity);
     style = jnum(j, "style", style);
     paramsDirty = true;
+    const float mbps = jnum(j, "streamMbps", 0);
+    if (mbps >= 1) setRate(mbps, jnum(j, "adaptive", 1) > 0.5f);
   }
 };
 
@@ -739,7 +796,10 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
     return 1;
   }
   const int fps = atoi(getenv("PS5_FPS") ? getenv("PS5_FPS") : "60");
-  chiaki_connect_video_profile_preset(&ci.video_profile, CHIAKI_VIDEO_RESOLUTION_PRESET_1080p,
+  const int res = atoi(getenv("PS5_RES") ? getenv("PS5_RES") : "1080");
+  chiaki_connect_video_profile_preset(&ci.video_profile,
+                                      res <= 540 ? CHIAKI_VIDEO_RESOLUTION_PRESET_540p
+                                      : res <= 720 ? CHIAKI_VIDEO_RESOLUTION_PRESET_720p : CHIAKI_VIDEO_RESOLUTION_PRESET_1080p,
                                       fps == 30 ? CHIAKI_VIDEO_FPS_PRESET_30 : CHIAKI_VIDEO_FPS_PRESET_60);
   ci.video_profile.bitrate = unsigned(atoi(getenv("PS5_BITRATE") ? getenv("PS5_BITRATE") : "30000"));
   ci.video_profile.codec = CHIAKI_CODEC_H264;
@@ -784,7 +844,8 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
       &ctx);
   chiaki_session_set_video_sample_cb(
       &session,
-      [](uint8_t* buf, size_t n, int32_t, bool, void*) {
+      [](uint8_t* buf, size_t n, int32_t framesLost, bool, void*) {
+        if (framesLost > 0) pipeline.srcLost += framesLost;
         pipeline.push(buf, n);
         return true;
       },
