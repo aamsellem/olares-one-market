@@ -64,6 +64,7 @@ RUN O=/src/onr C=/src/chiaki B=/src/chiaki/build \
       -lavformat -lavcodec -lswscale -lavutil -lssl -lcrypto -lopus -ljson-c -lminiupnpc -levent -lnghttp2 -lz -ldl -lpthread -rdynamic \
       -L/src/ldc/build -ldatachannel -Wl,-rpath,/opt/rpnr/lib \
       -o /src/rpnr-core \
+ && $O/tools/glslang/bin/glslang -V --target-env vulkan1.3 /src/core/live_yuv.comp -o $O/build/data/shaders/live_yuv.comp.spv \
  && mkdir -p /out/bin /out/lib /out/data /out/model-scripts && cp -P /src/ldc/build/libdatachannel.so* /out/lib/ \
  && cp /src/rpnr-core /out/bin/ && cp -r $O/build/shaders $O/build/ptx /out/ && cp -r $O/build/data/shaders /out/data/ \
  && cp -r $O/scripts/model/. /out/model-scripts/

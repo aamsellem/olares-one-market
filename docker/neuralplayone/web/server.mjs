@@ -38,10 +38,13 @@ function saveConfig(c) {
 let config = loadConfig();
 // Settings shared by every viewer. The stream ones default to the chart's values; ps5* apply when a session starts.
 const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
+// skin: how far DLSS may reshape skin and faces (0 keeps them as the game drew them, 1 as free as the rest).
+// ps5Codec is what the console is asked for, outCodec what the One encodes for the browser.
 const SETTING_DEFAULTS = {
-  nr: true, intensity: 2, style: 1,
+  nr: true, intensity: 1, style: 1, skin: 0,
   streamMbps: num(process.env.STREAM_MBPS, 10), adaptive: true,
   ps5Mbps: Math.round(num(process.env.PS5_BITRATE, 15000) / 1000), ps5Res: 1080, ps5Fps: num(process.env.PS5_FPS, 60),
+  ps5Codec: 'h264', outCodec: 'h264',
 };
 config.settings = { ...SETTING_DEFAULTS, ...(config.settings || {}) };
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -50,6 +53,9 @@ function applySettingsPatch(m) {
   if (typeof m.nr === 'boolean') s.nr = m.nr;
   if (Number.isFinite(m.intensity)) s.intensity = clamp(m.intensity, 0.5, 3);
   if ([0, 1, 2].includes(m.style)) s.style = m.style;
+  if (Number.isFinite(m.skin)) s.skin = clamp(m.skin, 0, 1);
+  if (['h264', 'hevc'].includes(m.ps5Codec)) s.ps5Codec = m.ps5Codec;
+  if (['h264', 'av1'].includes(m.outCodec)) s.outCodec = m.outCodec;
   if (Number.isFinite(m.streamMbps)) s.streamMbps = clamp(Math.round(m.streamMbps), 3, 30);
   if (typeof m.adaptive === 'boolean') s.adaptive = m.adaptive;
   if (Number.isFinite(m.ps5Mbps)) s.ps5Mbps = clamp(Math.round(m.ps5Mbps), 4, 30);
@@ -101,6 +107,7 @@ function publicState() {
     testVideo: !!TEST_VIDEO,
     streaming: !!session,
     sessionPs5: session?.ps5 || null,  // what the running session asked the console for
+    video: session?.video || null,     // the codec the running session really encodes
     rtc: !!(process.env.RTC_PUBLIC_IP && process.env.RTC_PUBLIC_PORT && process.env.RTC_PORT),
   };
 }
@@ -176,7 +183,7 @@ async function api(req, res, url) {
       return send(res, 200, { ok: true });
     }
     case '/api/settings': {  // the panel before a session, when there is no socket yet
-      const s = applySettingsPatch(await readBody(req));
+      const s = applySettingsPatch(body);  // the body was read above; reading the request again gave {} and nothing was saved
       toCore(2, Buffer.from(JSON.stringify(s)));
       broadcast(frame(4, Buffer.from(JSON.stringify({ settings: s }))));
       return send(res, 200, { ok: true, settings: s });
@@ -272,13 +279,16 @@ function startSession(source, opts = {}) {
   const proc = spawn(CORE, args, {
     env: {
       ...process.env, NR_ENABLED: s.nr && !opts.rest ? '1' : '0', NR_INTENSITY: String(s.intensity), NR_STYLE: String(s.style),
+      NR_SKIN: String(s.skin),
       STREAM_MBPS: String(s.streamMbps), RATE_ADAPTIVE: s.adaptive ? '1' : '0',
       PS5_BITRATE: String(s.ps5Mbps * 1000), PS5_RES: String(s.ps5Res), PS5_FPS: String(s.ps5Fps),
+      PS5_CODEC: s.ps5Codec, OUT_CODEC: s.outCodec,
       ...rtcLogLevel(),
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
-  session = { proc, audioHeader: null, source, ps5: { mbps: s.ps5Mbps, res: s.ps5Res, fps: s.ps5Fps } };
+  session = { proc, audioHeader: null, source, video: null,
+    ps5: { mbps: s.ps5Mbps, res: s.ps5Res, fps: s.ps5Fps, codec: s.ps5Codec, out: s.outCodec } };
   let pending = Buffer.alloc(0);
   proc.stdout.on('data', (chunk) => {
     pending = pending.length ? Buffer.concat([pending, chunk]) : chunk;
@@ -296,6 +306,7 @@ function startSession(source, opts = {}) {
         const text = msg.subarray(5).toString();
         console.log('[core]', text);
         if (session && text.includes('"session":"quit"')) session.quitReason = text;
+        if (session && text.startsWith('{"video":')) { try { session.video = JSON.parse(text).video; } catch {} }
         if (text.includes('"session":"connected"')) {
           retries = 0;
           if (opts.rest) {

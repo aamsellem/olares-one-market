@@ -68,6 +68,7 @@
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
   .seg button { background: transparent; border: 0; padding: 7px 11px; cursor: pointer; color: var(--muted); }
   .seg button.on { background: #1f2835; color: var(--text); }
+  .seg button:disabled { opacity: .4; cursor: not-allowed; }
   .lbl { color: var(--muted); font-size: 13px; }
   input[type=range] { accent-color: var(--accent); width: 130px; }
   .spacer { flex: 1; }
@@ -226,7 +227,10 @@
         <div class="set"><div><b>DLSS 5</b><p data-i18n="set.dlssHint"></p></div>
           <label class="switch"><input id="nr2" type="checkbox" checked><span class="track"></span></label></div>
         <div class="set col"><div class="top"><b data-i18n="bar.intensity"></b><output id="ival">×2</output></div>
-          <input id="intensity" type="range" min="1" max="2.5" step="0.25" value="2"></div>
+          <input id="intensity" type="range" min="0.5" max="2.5" step="0.25" value="1"><p data-i18n="set.intensityHint"></p></div>
+        <div class="set col"><div class="top" style="align-items:center"><b data-i18n="set.faces"></b>
+          <span class="seg" id="skin"><button data-v="0" data-i18n="set.facesKeep"></button><button data-v="0.5" data-i18n="set.facesSoft"></button><button data-v="1" data-i18n="set.facesFree"></button></span></div>
+          <p style="margin-top:8px" data-i18n="set.facesHint"></p></div>
         <div class="set"><div><b data-i18n="bar.style"></b><p data-i18n="set.styleHint"></p></div>
           <span class="seg" id="style"><button data-v="0" data-i18n="bar.none"></button><button data-v="1">1</button><button data-v="2">2</button></span></div>
 
@@ -247,6 +251,12 @@
           <span class="seg" id="ps5Res"><button data-v="720">720p</button><button data-v="1080">1080p</button></span></div>
         <div class="set"><div><b data-i18n="set.fps"></b></div>
           <span class="seg" id="ps5Fps"><button data-v="30">30</button><button data-v="60">60</button></span></div>
+        <div class="set col"><div class="top" style="align-items:center"><b data-i18n="set.ps5Codec"></b>
+          <span class="seg" id="ps5Codec"><button data-v="h264">H.264</button><button data-v="hevc">HEVC</button></span></div>
+          <p style="margin-top:8px" data-i18n="set.ps5CodecHint"></p></div>
+        <div class="set col"><div class="top" style="align-items:center"><b data-i18n="set.outCodec"></b>
+          <span class="seg" id="outCodec"><button data-v="h264">H.264</button><button data-v="av1">AV1</button></span></div>
+          <p style="margin-top:8px" id="outCodecHint" data-i18n="set.outCodecHint"></p></div>
         <div class="set col"><div class="top"><b data-i18n="set.ps5Mbps"></b><output id="ps5MbpsVal"></output></div>
           <input id="ps5Mbps" type="range" min="4" max="30" step="1" value="15"><p data-i18n="set.ps5MbpsHint"></p></div>
         <div class="set col"><div class="top"><b data-i18n="set.streamMbps"></b><output id="streamMbpsVal"></output></div>

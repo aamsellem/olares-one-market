@@ -1,4 +1,4 @@
-// rpnr-core: PS5 Remote Play (libchiaki) -> decode -> DLSS 5 NR (LiveNr) -> NVENC H.264.
+// rpnr-core: PS5 Remote Play (libchiaki, H.264 or HEVC) -> decode -> DLSS 5 NR (LiveNr) -> NVENC (H.264 or AV1).
 //
 //   rpnr-core probe  <host>                         -> JSON {"state":"ready|standby|unknown",...}
 //   rpnr-core wake   <host> <regist_key_hex>
@@ -7,10 +7,10 @@
 //   rpnr-core file   <video>                        (same pipeline, a local video replaces the PS5)
 //
 // stream/file speak a framed protocol: [u8 type][u32 len LE][payload].
-//   out 1 video  [u8 keyframe][u64 pts_us][H.264 Annex B] (NVENC, or the console's own stream in direct mode)
+//   out 1 video  [u8 keyframe][u64 pts_us][H.264 Annex B or AV1 OBUs] (NVENC, or the console's own stream in direct mode)
 //   out 2 audio header JSON, out 3 opus packet, out 4 status JSON
 //   in  1 controller [u32 buttons][u8 l2][u8 r2][i16 lx ly rx ry]
-//   in  2 settings JSON {"nr":bool,"intensity":f,"style":n}, in 3 request IDR, in 4 PS home, in 5 quit, in 6 rest mode
+//   in  2 settings JSON {"nr":bool,"intensity":f,"style":n,"skin":f}, in 3 request IDR, in 4 PS home, in 5 quit, in 6 rest mode
 //   in  7 WebRTC open {"id":n} (the core answers {"rtc":{"id":n,"type":"offer","sdp":".."}}),
 //       8 WebRTC answer {"id":n,"sdp":".."}, 9 WebRTC close {"id":n} (see rtc_out.hpp)
 #include "rtc_out.hpp"
@@ -198,37 +198,59 @@ int gpuUtilization() {
   return int(u.gpu);
 }
 
-// NAL unit types present in an Annex B access unit, as a bit mask (1 << type).
-uint32_t nalTypes(const uint8_t* p, size_t n) {
-  uint32_t m = 0;
+// What an Annex B access unit holds: a picture (slice), a keyframe, parameter sets (H.264 or HEVC NAL types).
+struct AuInfo {
+  bool slice = false, key = false, params = false;
+};
+AuInfo inspect(const uint8_t* p, size_t n, bool hevc) {
+  AuInfo a;
   for (size_t i = 0; i + 3 < n; ++i) {
-    if (p[i] == 0 && p[i + 1] == 0 && p[i + 2] == 1) {
-      m |= 1u << (p[i + 3] & 0x1f);
-      i += 2;
+    if (p[i] || p[i + 1] || p[i + 2] != 1) continue;
+    if (hevc) {
+      const int t = (p[i + 3] >> 1) & 0x3f;
+      if (t <= 21) a.slice = true;              // coded slices: 0-9 ordinary pictures, 16-21 random access points
+      if (t >= 16 && t <= 21) a.key = true;     // BLA, IDR, CRA
+      if (t >= 32 && t <= 34) a.params = true;  // VPS, SPS, PPS
+    } else {
+      const int t = p[i + 3] & 0x1f;
+      if (t == 1 || t == 5) a.slice = true;
+      if (t == 5) a.key = true;
+      if (t == 7 || t == 8) a.params = true;
     }
+    i += 2;
   }
-  return m;
+  return a;
 }
 std::atomic<uint32_t> gButtons{0};
 
-// ---------- pipeline: H.264/HEVC access units -> decode -> NR -> NVENC ----------
+// ---------- pipeline: H.264/HEVC access units -> decode -> NR -> NVENC (H.264 or AV1) ----------
 // Two threads: the decoder queues pictures in `ready` (two at most, the oldest goes first), the NR thread
 // takes them, runs NR and encodes. Two, not one: Wi-Fi often delivers frames in pairs, and keeping only the
-// newest threw half of them away (30 fps out of 60 at 12 ms a frame); NR catches up a pair in a few frames. NVENC takes RGBA and converts on the GPU, so no CPU colour conversion on the hot path.
+// newest threw half of them away (30 fps out of 60 at 12 ms a frame); NR catches up a pair in a few frames.
+// The picture stays in the decoder's YUV planes up to the GPU, which turns it into RGB itself (live_yuv.comp),
+// and NVENC reads NR's result where it lies and converts back to YUV on the GPU: no colour conversion and no
+// full-frame copy on the CPU (measured 1080p: swscale 2-3 ms and two 8 MB copies a frame before).
 struct Pipeline {
   std::string modelDir, kernelDir, shaderDir;
   std::atomic<bool> nrOn{true}, idr{false}, quit{false}, paramsDirty{true};
-  // Direct mode: the console's own H.264 goes to the browser untouched, no GPU at all. Used when DLSS is
-  // off and, by itself, while another app keeps the GPU busy: Olares time-slices the GPU, NR then waits up
-  // to 600 ms for its turn and the frame rate collapses. DLSS comes back once the GPU has been quiet.
+  // Without DLSS (switched off, or by itself while another app keeps the GPU busy: Olares time-slices the GPU,
+  // NR then waits up to 600 ms for its turn and the frame rate collapses; DLSS comes back once the GPU has
+  // been quiet), the console's own stream goes to the browser untouched, no GPU at all. That needs a stream
+  // the browser's decoder for this session takes as it is: H.264 from the console and H.264 to the browser.
+  // With HEVC from the console or AV1 to the browser, the picture is decoded and encoded again, without NR.
   std::atomic<bool> autoDirect{false}, wasDirect{false};
+  AVCodecID srcCodec = AV_CODEC_ID_H264;
+  std::string outCodec = "h264";  // what the encoder produces
+  bool passthroughOk() const { return srcCodec == AV_CODEC_ID_H264 && outCodec == "h264"; }
+  bool bypass() const { return !nrOn || autoDirect; }
+  bool direct() const { return bypass() && passthroughOk(); }
   bool directWaitKey = true, nrWaitKey = false;
-  std::vector<uint8_t> paramSets;  // the console sends SPS/PPS once, as a sample of their own
+  std::vector<uint8_t> paramSets;  // the console sends its parameter sets once, as a sample of their own
   int64_t srcIndex = 0;  // console frames received: the 60 fps timeline both streams' timestamps follow
   int slowSecs = 0, quietSecs = 0, directSecs = 0;
   std::mutex statsM;
-  bool direct() const { return !nrOn || autoDirect; }
-  std::atomic<float> intensity{2.f}, style{1.f};
+  // skin: how far the model may reshape skin, 0 (faces stay as the game drew them) to 1; negative: like the rest.
+  std::atomic<float> intensity{1.f}, style{1.f}, skin{-1.f};
   // NVENC bitrate follows the browsers' WebRTC loss reports (AIMD): -25 % above 5 % loss, -8 % above 2 %,
   // +0.4 Mb/s per report under 1 %, between 3 Mb/s and STREAM_MBPS.
   std::atomic<int64_t> rateTarget{0};
@@ -264,12 +286,13 @@ struct Pipeline {
   std::thread worker, nrThread;
   std::mutex fm;
   std::condition_variable fcv;
-  std::deque<std::vector<uint8_t>> ready, pool;  // decoded pictures for NR, spare buffers
+  std::deque<AVFrame*> ready;      // decoded pictures for NR, still in the decoder's own buffers
   std::deque<int64_t> readyIndex;  // their place in the source sequence: the pts, so skipped frames leave gaps
   int64_t curIndex = 0, workIndex = 0;
-  std::vector<uint8_t> work = std::vector<uint8_t>(size_t(W) * H * 4);
   std::unique_ptr<LiveNr> nr;
   std::string nrError;
+  // GPU_CONVERT=0 keeps the colour conversion on the CPU (swscale), as before 0.1.23, to compare or as a way out.
+  bool gpuConvert = !(getenv("GPU_CONVERT") && std::string(getenv("GPU_CONVERT")) == "0");
 
   AVCodecContext* dec = nullptr;
   AVCodecContext* enc = nullptr;
@@ -278,15 +301,18 @@ struct Pipeline {
   AVFrame* frame = av_frame_alloc();
   AVFrame* encFrame = av_frame_alloc();
   AVPacket* pkt = av_packet_alloc();
-  std::vector<uint8_t> rgba = std::vector<uint8_t>(size_t(W) * H * 4);
+  AVPacket* encPkt = av_packet_alloc();
+  std::vector<uint8_t> rgba;  // the CPU conversion's picture, when it is used
   int fps = 60;
   Clock::time_point statsAt = Clock::now();
   int statsFrames = 0;
   std::atomic<int> statsDecoded{0};
-  double statsNr = 0, statsTotal = 0;
+  std::atomic<int64_t> statsDecUs{0};  // time in the decoder since the last stats line
+  double statsNr = 0, statsTotal = 0, statsPrep = 0, statsEnc = 0;
 
   void start(AVCodecID codec, int fpsIn) {
     fps = fpsIn;
+    srcCodec = codec;
     const AVCodec* d = avcodec_find_decoder(codec);
     dec = avcodec_alloc_context3(d);
     // One thread: slice threading crashed (heap corruption) on the damaged frames the console sends over a lossy
@@ -295,30 +321,40 @@ struct Pipeline {
     dec->flags |= AV_CODEC_FLAG_LOW_DELAY;
     if (avcodec_open2(dec, d, nullptr) < 0) throw std::runtime_error("decoder open failed");
     openEncoder();
+    rtcout::setCodec(outCodec);
+    status(std::string("{\"video\":{\"codec\":\"") + outCodec + "\",\"source\":\"" + (codec == AV_CODEC_ID_HEVC ? "hevc" : "h264") + "\"}}");
     worker = std::thread([this] { run(); });
     nrThread = std::thread([this] { nrLoop(); });
   }
 
   void openEncoder() {
-    const AVCodec* e = avcodec_find_encoder_by_name("h264_nvenc");
-    if (!e) throw std::runtime_error("h264_nvenc not available");
     // First with the quality options (preset p4, spatial AQ: more bits where the eye sees them, which shows at
     // 6-10 Mb/s); if this driver refuses the combination, the plain low-latency setup that always worked.
-    if (!tryOpenEncoder(e, true)) {
-      fprintf(stderr, "[rpnr] NVENC quality options refused, using the basic setup\n");
-      if (!tryOpenEncoder(e, false)) throw std::runtime_error("h264_nvenc open failed");
+    // AV1 (OUT_CODEC=av1) when asked for; H.264 if this GPU or driver has no AV1 encoder.
+    const std::string want = getenv("OUT_CODEC") ? getenv("OUT_CODEC") : "h264";
+    if (want == "av1") {
+      if (const AVCodec* e = avcodec_find_encoder_by_name("av1_nvenc"); e && (tryOpenEncoder(e, true) || tryOpenEncoder(e, false)))
+        outCodec = "av1";
+      else
+        fprintf(stderr, "[rpnr] av1_nvenc unavailable, encoding H.264\n");
     }
-    encFrame->format = AV_PIX_FMT_RGBA;
-    encFrame->width = W;
-    encFrame->height = H;
-    av_frame_get_buffer(encFrame, 32);
+    if (!enc) {
+      const AVCodec* e = avcodec_find_encoder_by_name("h264_nvenc");
+      if (!e) throw std::runtime_error("h264_nvenc not available");
+      if (!tryOpenEncoder(e, true)) {
+        fprintf(stderr, "[rpnr] NVENC quality options refused, using the basic setup\n");
+        if (!tryOpenEncoder(e, false)) throw std::runtime_error("h264_nvenc open failed");
+      }
+      outCodec = "h264";
+    }
     // FFmpeg labels NVENC's RGB-input streams BT.601, but the YUV in them is the console's own (BT.709 in HD,
-    // see the colour note in run()). Label them BT.709 so decoders that follow the label (not Chrome's
-    // WebCodecs, which assumes BT.709 for HD anyway) show the same colours.
-    if (const AVBitStreamFilter* f = av_bsf_get_by_name("h264_metadata"); f && av_bsf_alloc(f, &vui) == 0) {
+    // see the colour note in toRgbaCpu()). Label them BT.709 so decoders that follow the label (not Chrome's
+    // WebCodecs for H.264, which assumes BT.709 for HD anyway) show the same colours.
+    const bool av1 = outCodec == "av1";
+    if (const AVBitStreamFilter* f = av_bsf_get_by_name(av1 ? "av1_metadata" : "h264_metadata"); f && av_bsf_alloc(f, &vui) == 0) {
       avcodec_parameters_from_context(vui->par_in, enc);
       vui->time_base_in = enc->time_base;
-      av_opt_set(vui->priv_data, "colour_primaries", "1", 0);
+      av_opt_set(vui->priv_data, av1 ? "color_primaries" : "colour_primaries", "1", 0);
       av_opt_set(vui->priv_data, "transfer_characteristics", "1", 0);
       av_opt_set(vui->priv_data, "matrix_coefficients", "1", 0);
       if (av_bsf_init(vui) < 0) av_bsf_free(&vui);
@@ -326,6 +362,7 @@ struct Pipeline {
   }
 
   bool tryOpenEncoder(const AVCodec* e, bool quality) {
+    const bool h264 = std::string(e->name) == "h264_nvenc";
     enc = avcodec_alloc_context3(e);
     enc->width = W;
     enc->height = H;
@@ -343,15 +380,20 @@ struct Pipeline {
     // that clogs Wi-Fi for several frames. IDRs still come on request (new viewer, decoder restart).
     enc->gop_size = fps / 2;
     enc->max_b_frames = 0;
+    if (h264) {
 #ifdef AV_PROFILE_H264_HIGH
-    enc->profile = AV_PROFILE_H264_HIGH;
+      enc->profile = AV_PROFILE_H264_HIGH;
 #else
-    enc->profile = FF_PROFILE_H264_HIGH;
+      enc->profile = FF_PROFILE_H264_HIGH;
 #endif
-    av_opt_set(enc->priv_data, "preset", quality ? "p4" : "p3", 0);
+    }
+    // NVENC_PRESET (p1 fastest to p7) and NVENC_AQ=0 override the quality setup, to trade picture for encode time.
+    const char* preset = getenv("NVENC_PRESET");
+    const bool aq = !(getenv("NVENC_AQ") && std::string(getenv("NVENC_AQ")) == "0");
+    av_opt_set(enc->priv_data, "preset", quality ? (preset && *preset ? preset : "p4") : "p3", 0);
     if (quality) {
-      av_opt_set(enc->priv_data, "spatial-aq", "1", 0);
-      av_opt_set(enc->priv_data, "profile", "high", 0);  // h264_nvenc's own option; it defaulted to Main
+      if (aq) av_opt_set(enc->priv_data, "spatial-aq", "1", 0);
+      if (h264) av_opt_set(enc->priv_data, "profile", "high", 0);  // h264_nvenc's own option; it defaulted to Main
     }
     av_opt_set(enc->priv_data, "tune", "ull", 0);
     av_opt_set(enc->priv_data, "rc", "cbr", 0);
@@ -363,6 +405,7 @@ struct Pipeline {
       avcodec_free_context(&enc);
       return false;
     }
+    fprintf(stderr, "[rpnr] encoder %s (%s options)\n", e->name, quality ? "quality" : "basic");
     return true;
   }
 
@@ -378,9 +421,9 @@ struct Pipeline {
   }
 
   void push(const uint8_t* buf, size_t n) {
-    const uint32_t t = nalTypes(buf, n);
-    const bool hasSlice = t & ((1u << 1) | (1u << 5)), key = t & (1u << 5);
-    if (!hasSlice && (t & ((1u << 7) | (1u << 8)))) paramSets.assign(buf, buf + n);  // in either mode, for later
+    const AuInfo au = inspect(buf, n, srcCodec == AV_CODEC_ID_HEVC);
+    const bool hasSlice = au.slice, key = au.key;
+    if (!hasSlice && au.params) paramSets.assign(buf, buf + n);  // in either mode, for later
     const int64_t index = hasSlice ? srcIndex++ : -1;
     if (direct()) {
       if (!wasDirect.exchange(true)) {
@@ -392,13 +435,13 @@ struct Pipeline {
       if (directWaitKey && !key) return;
       directWaitKey = false;
       // The browser's decoder needs SPS/PPS in each keyframe it may restart from; IDRs from the console lack them.
-      std::vector<uint8_t> au;
-      if (key && !(t & (1u << 7)) && !paramSets.empty()) {
-        au.reserve(paramSets.size() + n);
-        au.insert(au.end(), paramSets.begin(), paramSets.end());
-        au.insert(au.end(), buf, buf + n);
-        buf = au.data();
-        n = au.size();
+      std::vector<uint8_t> withSets;
+      if (key && !au.params && !paramSets.empty()) {
+        withSets.reserve(paramSets.size() + n);
+        withSets.insert(withSets.end(), paramSets.begin(), paramSets.end());
+        withSets.insert(withSets.end(), buf, buf + n);
+        buf = withSets.data();
+        n = withSets.size();
       }
       uint8_t head[9];
       head[0] = key ? 1 : 0;
@@ -407,7 +450,7 @@ struct Pipeline {
       emit(1, head, 9, buf, n);
       rtcout::video(buf, n, key, double(index) / fps);
       ++statsDecoded;
-      tickStats(0, 0, true);
+      tickStats(0, 0, 0, 0, true);
       return;
     }
     if (wasDirect.exchange(false)) {  // back to DLSS: the decoder restarts on a console keyframe
@@ -454,38 +497,26 @@ struct Pipeline {
       for (size_t b = 0; b < batch.size(); ++b) {
         auto& au = batch[b];
         if (batchIndex[b] >= 0) curIndex = batchIndex[b];  // low-delay decoder: the picture is this unit's
+        const auto t0 = Clock::now();
         pkt->data = au.data();
         pkt->size = int(au.size());
         if (avcodec_send_packet(dec, pkt) < 0) continue;
         while (avcodec_receive_frame(dec, frame) == 0) {
           ++statsDecoded;
-          const bool scaled = frame->width != int(W) || frame->height != int(H);
-          toRgba = sws_getCachedContext(toRgba, frame->width, frame->height, AVPixelFormat(frame->format), W, H,
-                                        AV_PIX_FMT_RGBA, scaled ? SWS_BICUBIC : SWS_BILINEAR, nullptr, nullptr, nullptr);
-          // Colour: swscale turns YUV into RGB with the BT.601 matrix (its default) and NVENC turns RGB back
-          // into YUV with BT.601 too (measured: it has no other for RGB input), so the console's YUV values come
-          // out unchanged, whatever matrix they are in. Do not "correct" one side only: Chrome reads HD as BT.709
-          // whatever the stream says, and a true-RGB conversion here shifted saturated colours by up to 34/255.
           srcHeight = frame->height;
-          uint8_t* dst[1] = {rgba.data()};
-          int stride[1] = {int(W * 4)};
-          sws_scale(toRgba, frame->data, frame->linesize, 0, frame->height, dst, stride);
+          AVFrame* f = av_frame_alloc();
+          av_frame_move_ref(f, frame);  // the picture stays in the decoder's buffer until NR has taken it
           std::lock_guard<std::mutex> lock(fm);
           if (ready.size() >= 2) {  // NR is further behind than a burst: drop the oldest
-            pool.push_back(std::move(ready.front()));
+            av_frame_free(&ready.front());
             ready.pop_front();
             readyIndex.pop_front();
           }
-          ready.push_back(std::move(rgba));
+          ready.push_back(f);
           readyIndex.push_back(curIndex);
-          if (!pool.empty()) {
-            rgba = std::move(pool.back());
-            pool.pop_back();
-          } else {
-            rgba.assign(size_t(W) * H * 4, 0);
-          }
           fcv.notify_one();
         }
+        statsDecUs += std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - t0).count();
       }
     }
   }
@@ -493,40 +524,75 @@ struct Pipeline {
   void nrLoop() {
     loadNr();
     while (!quit) {
+      AVFrame* f = nullptr;
       {
         std::unique_lock<std::mutex> lock(fm);
         fcv.wait(lock, [this] { return quit.load() || !ready.empty(); });
         if (quit) break;
-        pool.push_back(std::move(work));
-        work = std::move(ready.front());
+        f = ready.front();
         ready.pop_front();
         workIndex = readyIndex.front();
         readyIndex.pop_front();
       }
-      processAndEncode(work.data());
+      processAndEncode(f);
+      av_frame_free(&f);
     }
   }
 
-  void processAndEncode(const uint8_t* src) {
-    auto t0 = Clock::now();
-    const uint8_t* out = src;
+  // The picture as RGBA on the CPU: for pictures the GPU pass does not take (not 8-bit 4:2:0, or not 1080p and
+  // so scaled here, bicubic) and for the stream without DLSS.
+  // Colour: swscale turns YUV into RGB with the BT.601 matrix (its default) and NVENC turns RGB back into YUV
+  // with BT.601 too (measured: it has no other for RGB input), so the console's YUV values come out unchanged,
+  // whatever matrix they are in. Do not "correct" one side only: Chrome reads HD as BT.709 whatever the stream
+  // says, and a true-RGB conversion here shifted saturated colours by up to 34/255. live_yuv.comp does the same.
+  const uint8_t* toRgbaCpu(const AVFrame* f) {
+    if (rgba.empty()) rgba.assign(size_t(W) * H * 4, 0);
+    const bool scaled = f->width != int(W) || f->height != int(H);
+    toRgba = sws_getCachedContext(toRgba, f->width, f->height, AVPixelFormat(f->format), W, H, AV_PIX_FMT_RGBA,
+                                  scaled ? SWS_BICUBIC : SWS_BILINEAR, nullptr, nullptr, nullptr);
+    uint8_t* dst[1] = {rgba.data()};
+    int stride[1] = {int(W * 4)};
+    sws_scale(toRgba, f->data, f->linesize, 0, f->height, dst, stride);
+    return rgba.data();
+  }
+
+  void processAndEncode(const AVFrame* f) {
+    const auto t0 = Clock::now();
+    const uint8_t* out = nullptr;
     double nrMs = 0;
-    if (nr && nrOn) {
-      if (paramsDirty.exchange(false)) nr->setParams(intensity, style);
+    if (nr && !bypass()) {
+      if (paramsDirty.exchange(false)) nr->setParams(intensity, style, skin);
       try {
-        out = nr->process(src);
+        const bool planar = f->format == AV_PIX_FMT_YUV420P || f->format == AV_PIX_FMT_YUVJ420P;
+        if (gpuConvert && planar && f->width == int(W) && f->height == int(H))
+          out = nr->processYuv(f->data, f->linesize, f->format == AV_PIX_FMT_YUVJ420P);
+        else
+          out = nr->process(toRgbaCpu(f));
         nrMs = nr->gpuMs();
       } catch (const std::exception& ex) {
-        fprintf(stderr, "[rpnr] NR failed: %s\n", ex.what());
-        status("{\"nr\":\"error\",\"error\":" + jstr(ex.what()) + "}");
-        nr.reset();
+        if (gpuConvert && std::string(ex.what()).find("colour conversion") != std::string::npos) {
+          gpuConvert = false;  // shaders without the YUV pass: the CPU converts from now on
+        } else {
+          fprintf(stderr, "[rpnr] NR failed: %s\n", ex.what());
+          status("{\"nr\":\"error\",\"error\":" + jstr(ex.what()) + "}");
+          nr.reset();
+        }
+        out = nullptr;
       }
     } else if (nr) {
       nr->resetHistory();
     }
-    av_frame_make_writable(encFrame);
-    for (uint32_t y = 0; y < H; ++y)
-      std::memcpy(encFrame->data[0] + size_t(y) * encFrame->linesize[0], out + size_t(y) * W * 4, size_t(W) * 4);
+    if (!out) out = toRgbaCpu(f);  // no DLSS on this frame: the decoded picture goes to the encoder
+    const auto t1 = Clock::now();
+    // NVENC reads the picture where it lies (NR's readback buffer, or the CPU conversion's): the frame only
+    // points at it. Both stay valid until the packet loop below has run, which is when NVENC uploads it.
+    av_frame_unref(encFrame);
+    encFrame->format = AV_PIX_FMT_RGBA;
+    encFrame->width = W;
+    encFrame->height = H;
+    encFrame->buf[0] = av_buffer_create(const_cast<uint8_t*>(out), size_t(W) * H * 4, [](void*, uint8_t*) {}, nullptr, AV_BUFFER_FLAG_READONLY);
+    encFrame->data[0] = const_cast<uint8_t*>(out);
+    encFrame->linesize[0] = int(W * 4);
     // pts = the source frame's place at 60 fps, so the browser can show frames on a steady timeline.
     encFrame->pts = av_rescale_q(workIndex, AVRational{1, fps}, enc->time_base);
     encFrame->pict_type = idr.exchange(false) ? AV_PICTURE_TYPE_I : AV_PICTURE_TYPE_NONE;
@@ -536,36 +602,45 @@ struct Pipeline {
       enc->rc_buffer_size = int(r / fps);
     }
     if (avcodec_send_frame(enc, encFrame) == 0) {
-      while (avcodec_receive_packet(enc, pkt) == 0) {
-        if (direct()) { av_packet_unref(pkt); continue; }  // switched to direct while this frame waited for the GPU
-        if (vui && (av_bsf_send_packet(vui, pkt) < 0 || av_bsf_receive_packet(vui, pkt) < 0)) {
-          av_packet_unref(pkt);
+      while (avcodec_receive_packet(enc, encPkt) == 0) {
+        if (direct()) { av_packet_unref(encPkt); continue; }  // switched to direct while this frame waited for the GPU
+        if (vui && (av_bsf_send_packet(vui, encPkt) < 0 || av_bsf_receive_packet(vui, encPkt) < 0)) {
+          av_packet_unref(encPkt);
           continue;
         }
         uint8_t head[9];
-        head[0] = (pkt->flags & AV_PKT_FLAG_KEY) ? 1 : 0;
-        uint64_t pts = uint64_t(pkt->pts);
+        head[0] = (encPkt->flags & AV_PKT_FLAG_KEY) ? 1 : 0;
+        uint64_t pts = uint64_t(encPkt->pts);
         std::memcpy(head + 1, &pts, 8);
-        emit(1, head, 9, pkt->data, size_t(pkt->size));
-        rtcout::video(pkt->data, size_t(pkt->size), head[0] == 1, double(workIndex) / fps);
-        av_packet_unref(pkt);
+        emit(1, head, 9, encPkt->data, size_t(encPkt->size));
+        rtcout::video(encPkt->data, size_t(encPkt->size), head[0] == 1, double(workIndex) / fps);
+        av_packet_unref(encPkt);
       }
     }
-    tickStats(nrMs, std::chrono::duration<double, std::milli>(Clock::now() - t0).count(), false);
+    av_frame_unref(encFrame);
+    const auto t2 = Clock::now();
+    auto ms = [](Clock::duration d) { return std::chrono::duration<double, std::milli>(d).count(); };
+    tickStats(nrMs, ms(t2 - t0), std::max(0.0, ms(t1 - t0) - nrMs), ms(t2 - t1), false);
   }
 
-  void tickStats(double nrMs, double frameMs, bool isDirect) {
+  // prepMs: the CPU's share before the encoder (copy to the GPU, or colour conversion), encMs: NVENC.
+  void tickStats(double nrMs, double frameMs, double prepMs, double encMs, bool isDirect) {
     std::lock_guard<std::mutex> lock(statsM);
     ++statsFrames;
     statsNr += nrMs;
     statsTotal += frameMs;
+    statsPrep += prepMs;
+    statsEnc += encMs;
     if (Clock::now() - statsAt <= std::chrono::seconds(1)) return;
     double secs = std::chrono::duration<double>(Clock::now() - statsAt).count();
-    const double fpsIn = statsDecoded.exchange(0) / secs, fpsOut = statsFrames / secs;
+    const int decoded = statsDecoded.exchange(0);
+    const double fpsIn = decoded / secs, fpsOut = statsFrames / secs;
     const double avgMs = statsFrames ? statsTotal / statsFrames : 0.0;
+    const double decMs = (!isDirect && decoded) ? statsDecUs.exchange(0) / 1000.0 / decoded : (statsDecUs = 0, 0.0);
+    const bool withNr = !isDirect && nr && !bypass();
     int util = -1;
-    if (!isDirect && nr && nrOn) {
-      // GPU contended: frames wait for the GPU, 25 ms and more instead of ~12.
+    if (withNr) {
+      // GPU contended: frames wait for the GPU, 25 ms and more instead of ~10.
       // The time per frame tells: a low output rate alone also comes from Wi-Fi bursts. Over 25 ms is a GPU
       // someone else holds; over the frame period with frames going missing is a GPU someone else shares
       // (measured: DLSS at 12-16 ms instead of 8, 50 fps out of 60).
@@ -574,10 +649,11 @@ struct Pipeline {
       if (slowSecs >= 2) {
         autoDirect = true;
         slowSecs = quietSecs = directSecs = 0;
-        fprintf(stderr, "[rpnr] GPU busy (%.0f fps out of %.0f, %.1f ms/frame): direct stream\n", fpsOut, fpsIn, avgMs);
+        fprintf(stderr, "[rpnr] GPU busy (%.0f fps out of %.0f, %.1f ms/frame): stream without DLSS\n", fpsOut, fpsIn, avgMs);
       }
-    } else if (isDirect && autoDirect) {
-      // In direct mode this app uses no GPU: any load is someone else's. Without NVML, retry after a minute.
+    } else if (autoDirect) {
+      // Without NR this app's GPU load is small (none in direct mode, NVENC otherwise): the rest is someone
+      // else's. Without NVML, retry after a minute.
       ++directSecs;
       util = gpuUtilization();
       quietSecs = (util >= 0 && util < 25) ? quietSecs + 1 : 0;
@@ -586,17 +662,19 @@ struct Pipeline {
         fprintf(stderr, "[rpnr] GPU free again (util %d %%): DLSS back on\n", util);
       }
     }
-    const char* mode = isDirect ? (autoDirect ? "busy" : "direct") : "nr";
-    char s[512];
+    const char* mode = bypass() ? (autoDirect ? "busy" : "direct") : "nr";  // "nr" also while the model loads
+    char s[640];
     snprintf(s, sizeof s,
-             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"nr\":%s,\"mode\":\"%s\",\"gpu\":%d,\"mbps\":%.1f,\"loss\":%.1f,\"lost\":%d,\"src\":%d,\"inputs\":%d,\"buttons\":%u}}",
-             fpsIn, fpsOut, statsFrames ? statsNr / statsFrames : 0.0, avgMs, (!isDirect && nr && nrOn) ? "true" : "false", mode,
+             "{\"stats\":{\"fps_in\":%.1f,\"fps_out\":%.1f,\"nr_ms\":%.2f,\"frame_ms\":%.2f,\"dec_ms\":%.2f,\"prep_ms\":%.2f,\"enc_ms\":%.2f,"
+             "\"nr\":%s,\"mode\":\"%s\",\"enc\":%s,\"gpu\":%d,\"mbps\":%.1f,\"loss\":%.1f,\"lost\":%d,\"src\":%d,\"inputs\":%d,\"buttons\":%u}}",
+             fpsIn, fpsOut, statsFrames ? statsNr / statsFrames : 0.0, avgMs, decMs, statsFrames ? statsPrep / statsFrames : 0.0,
+             statsFrames ? statsEnc / statsFrames : 0.0, withNr ? "true" : "false", mode, isDirect ? "false" : "true",
              util, (isDirect || !enc) ? 0.0 : enc->bit_rate / 1e6, lossPermille.exchange(-1) / 10.0, srcLost.exchange(0),
              srcHeight.load(), gInputs.exchange(0), gButtons.load());
     status(s);
     statsAt = Clock::now();
     statsFrames = 0;
-    statsNr = statsTotal = 0;
+    statsNr = statsTotal = statsPrep = statsEnc = 0;
   }
 
   void applySettings(const std::string& j) {
@@ -605,6 +683,7 @@ struct Pipeline {
     if (nrOn && !was) autoDirect = false;  // the viewer turned DLSS on again: try it now
     intensity = jnum(j, "intensity", intensity);
     style = jnum(j, "style", style);
+    skin = jnum(j, "skin", skin);
     paramsDirty = true;
     const float mbps = jnum(j, "streamMbps", 0);
     if (mbps >= 1) setRate(mbps, jnum(j, "adaptive", 1) > 0.5f);
@@ -618,13 +697,33 @@ void setDirs() {
   pipeline.modelDir = env("NR_MODEL_DIR", "/models/nr");
   pipeline.kernelDir = env("NR_KERNEL_DIR", "/opt/rpnr/shaders");
   pipeline.shaderDir = env("NR_SHADER_DIR", "/opt/rpnr/data/shaders");
-  pipeline.intensity = float(atof(env("NR_INTENSITY", "2").c_str()));
+  pipeline.intensity = float(atof(env("NR_INTENSITY", "1").c_str()));
   pipeline.style = float(atof(env("NR_STYLE", "1").c_str()));
+  pipeline.skin = float(atof(env("NR_SKIN", "-1").c_str()));
   pipeline.nrOn = env("NR_ENABLED", "1") != "0";
 }
 
+// ---------- controller ----------
+// [u32 buttons][u8 l2][u8 r2][i16 lx ly rx ry], from the WebSocket (stdin) or a peer's WebRTC data channel.
+void controller(const uint8_t* buf, size_t len) {
+  if (len < 14) return;
+  ++gInputs;
+  gButtons = uint32_t(buf[0] | buf[1] << 8 | buf[2] << 16 | uint32_t(buf[3]) << 24);
+  ChiakiSession* session = gSession;
+  if (!session) return;
+  ChiakiControllerState st;
+  chiaki_controller_state_set_idle(&st);
+  std::memcpy(&st.buttons, buf, 4);
+  st.l2_state = buf[4];
+  st.r2_state = buf[5];
+  std::memcpy(&st.left_x, buf + 6, 2);
+  std::memcpy(&st.left_y, buf + 8, 2);
+  std::memcpy(&st.right_x, buf + 10, 2);
+  std::memcpy(&st.right_y, buf + 12, 2);
+  chiaki_session_set_controller_state(session, &st);
+}
+
 // ---------- stdin commands ----------
-using ControllerFn = void (*)(const ChiakiControllerState&);
 void readStdin(ChiakiSession* session) {
   std::vector<uint8_t> buf;
   uint8_t head[5];
@@ -633,21 +732,7 @@ void readStdin(ChiakiSession* session) {
     buf.resize(len);
     if (len && fread(buf.data(), 1, len, stdin) != len) break;
     switch (head[0]) {
-      case 1:
-        if (len >= 14) ++gInputs, gButtons = uint32_t(buf[0] | buf[1] << 8 | buf[2] << 16 | uint32_t(buf[3]) << 24);
-        if (session && len >= 14) {
-          ChiakiControllerState st;
-          chiaki_controller_state_set_idle(&st);
-          std::memcpy(&st.buttons, buf.data(), 4);
-          st.l2_state = buf[4];
-          st.r2_state = buf[5];
-          std::memcpy(&st.left_x, buf.data() + 6, 2);
-          std::memcpy(&st.left_y, buf.data() + 8, 2);
-          std::memcpy(&st.right_x, buf.data() + 10, 2);
-          std::memcpy(&st.right_y, buf.data() + 12, 2);
-          chiaki_session_set_controller_state(session, &st);
-        }
-        break;
+      case 1: controller(buf.data(), len); break;
       case 2: pipeline.applySettings(std::string(buf.begin(), buf.end())); break;
       case 3:
         pipeline.idr = true;
@@ -802,7 +887,10 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
                                       : res <= 720 ? CHIAKI_VIDEO_RESOLUTION_PRESET_720p : CHIAKI_VIDEO_RESOLUTION_PRESET_1080p,
                                       fps == 30 ? CHIAKI_VIDEO_FPS_PRESET_30 : CHIAKI_VIDEO_FPS_PRESET_60);
   ci.video_profile.bitrate = unsigned(atoi(getenv("PS5_BITRATE") ? getenv("PS5_BITRATE") : "30000"));
-  ci.video_profile.codec = CHIAKI_CODEC_H264;
+  // HEVC (PS5_CODEC=hevc): about the same picture at half the bitrate, so half the data on the console's Wi-Fi
+  // link. The One decodes it either way; without DLSS it is encoded again, the browser's stream staying H.264 or AV1.
+  const bool hevc = getenv("PS5_CODEC") && std::string(getenv("PS5_CODEC")) == "hevc";
+  ci.video_profile.codec = hevc ? CHIAKI_CODEC_H265 : CHIAKI_CODEC_H264;
   ci.video_profile_auto_downgrade = true;
   ci.enable_keyboard = false;
   ci.enable_dualsense = false;
@@ -862,7 +950,7 @@ int stream(const char* host, const char* registKey, const char* rpKey, const cha
   };
   chiaki_session_set_audio_sink(&session, &sink);
 
-  pipeline.start(AV_CODEC_ID_H264, fps);
+  pipeline.start(hevc ? AV_CODEC_ID_HEVC : AV_CODEC_ID_H264, fps);
   gSession = &session;
   if (chiaki_session_start(&session) != CHIAKI_ERR_SUCCESS) {
     status("{\"error\":\"session start failed\"}");
@@ -954,7 +1042,7 @@ int main(int argc, char** argv) {
     } else {
       pipeline.idr = true;
     }
-  }, [](double loss) { pipeline.onLoss(loss); });
+  }, [](double loss) { pipeline.onLoss(loss); }, controller);
   std::string mode = argv[1];
   try {
     if (mode == "probe" && argc >= 3) return probe(argv[2]);

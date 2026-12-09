@@ -63,7 +63,9 @@ $('restbar').onclick = () => rest(true);
 // ---------- settings ----------
 // Shared ones live on the server (every viewer's panel follows); smoothing, the video link and the stats line
 // belong to this browser.
-let settings = { nr: true, intensity: 2, style: 1, streamMbps: 10, adaptive: true, ps5Mbps: 15, ps5Res: 1080, ps5Fps: 60 };
+let settings = { nr: true, intensity: 1, style: 1, skin: 0, streamMbps: 10, adaptive: true, ps5Mbps: 15, ps5Res: 1080, ps5Fps: 60,
+  ps5Codec: 'h264', outCodec: 'h264' };
+let videoCodec = 'h264';  // what the running session encodes for this browser
 let sessionPs5 = null;  // what the running session asked the console for
 let live = false;       // a session is streaming
 const pref = (k, d) => { try { return localStorage.getItem('npo.' + k) ?? d; } catch { return d; } };
@@ -79,6 +81,8 @@ function applySettingsUi(s) {
   $('intensity').value = s.intensity;
   $('ival').textContent = '×' + s.intensity;
   segSet('style', s.style);
+  segSet('skin', s.skin);
+  segSet('ps5Codec', s.ps5Codec); segSet('outCodec', s.outCodec);
   $('streamMbps').value = s.streamMbps; $('streamMbpsVal').textContent = s.streamMbps + ' Mb/s';
   $('ps5Mbps').value = s.ps5Mbps; $('ps5MbpsVal').textContent = s.ps5Mbps + ' Mb/s';
   $('adaptive').checked = s.adaptive;
@@ -86,7 +90,8 @@ function applySettingsUi(s) {
   for (const b of $('presets').children)
     b.classList.toggle('on', +b.dataset.res === s.ps5Res && +b.dataset.ps5 === s.ps5Mbps && +b.dataset.out === s.streamMbps);
   $('pending').hidden = !(live && sessionPs5
-    && (sessionPs5.res !== s.ps5Res || sessionPs5.fps !== s.ps5Fps || sessionPs5.mbps !== s.ps5Mbps));
+    && (sessionPs5.res !== s.ps5Res || sessionPs5.fps !== s.ps5Fps || sessionPs5.mbps !== s.ps5Mbps
+      || (sessionPs5.codec || 'h264') !== s.ps5Codec || (sessionPs5.out || 'h264') !== s.outCodec));
   $('badge').textContent = s.nr ? `DLSS 5 ×${s.intensity}${s.style ? ' · ' + t('bar.style').toLowerCase() + ' ' + s.style : ''}` : t('badge.original');
   $('badge').classList.toggle('off', !s.nr);
 }
@@ -101,6 +106,17 @@ $('nr2').onchange = () => pushSettings({ nr: $('nr2').checked });
 $('intensity').oninput = () => { $('ival').textContent = '×' + $('intensity').value; };
 $('intensity').onchange = () => pushSettings({ intensity: Number($('intensity').value) });
 segBind('style', (v) => pushSettings({ style: Number(v) }));
+segBind('skin', (v) => pushSettings({ skin: Number(v) }));
+segBind('ps5Codec', (v) => pushSettings({ ps5Codec: v }));
+segBind('outCodec', (v) => { if (v !== 'av1' || av1Ok) pushSettings({ outCodec: v }); });
+// AV1 only where this browser can decode it (WebRTC or WebCodecs).
+let av1Ok = false;
+(async () => {
+  try { av1Ok = RTCRtpReceiver.getCapabilities('video').codecs.some((c) => /av1/i.test(c.mimeType)); } catch {}
+  try { av1Ok ||= (await VideoDecoder.isConfigSupported({ codec: 'av01.0.09M.08' })).supported; } catch {}
+  $('outCodec').querySelector('[data-v="av1"]').disabled = !av1Ok;
+  if (!av1Ok) { $('outCodecHint').removeAttribute('data-i18n'); $('outCodecHint').textContent = t('set.av1No'); }
+})();
 $('streamMbps').oninput = () => { $('streamMbpsVal').textContent = $('streamMbps').value + ' Mb/s'; };
 $('streamMbps').onchange = () => pushSettings({ streamMbps: Number($('streamMbps').value) });
 $('ps5Mbps').oninput = () => { $('ps5MbpsVal').textContent = $('ps5Mbps').value + ' Mb/s'; };
@@ -139,6 +155,7 @@ panel.addEventListener('keyup', (e) => e.stopPropagation());
 // The picture's path with live figures: PS5 -> One -> screen.
 function updateChain(st, fpsShown) {
   const ps5 = sessionPs5 || { mbps: settings.ps5Mbps, res: settings.ps5Res, fps: settings.ps5Fps };
+  const enc = st.enc ?? st.mode === 'nr';  // the One encodes the stream (else: the console's own, passed on)
   $('cSrc').textContent = (st.src || ps5.res) + 'p';
   $('cSrcFps').textContent = t('chain.fps', { n: Math.round(st.fps_in) });
   $('cInRate').textContent = ps5.mbps + ' Mb/s';
@@ -146,8 +163,9 @@ function updateChain(st, fpsShown) {
   $('cIn').className = 'link ' + (inBad ? 'bad' : inWarn ? 'warn' : 'ok');
   $('cInQ').textContent = lost ? t('chain.lost', { n: lost }) : t('chain.clean');
   $('cOne').textContent = st.mode === 'nr' ? 'DLSS' : t(st.mode === 'busy' ? 'chain.busy' : 'chain.direct');
-  $('cOneMs').textContent = st.mode === 'nr' ? st.nr_ms.toFixed(1) + ' ms' : '\u00a0';
-  $('cOutRate').textContent = (st.mode === 'nr' ? st.mbps : ps5.mbps) + ' Mb/s';
+  // time in the One: decoding, DLSS, encoding
+  $('cOneMs').textContent = enc ? ((st.dec_ms || 0) + st.frame_ms).toFixed(0) + ' ms' : '\u00a0';
+  $('cOutRate').textContent = (enc ? st.mbps : ps5.mbps) + ' Mb/s';
   let q, cls;
   if (rtcActive) {
     const l = st.loss >= 0 ? st.loss : 0;
@@ -193,7 +211,10 @@ function newDecoder() {
       askIdr();
     },
   });
-  d.configure({ codec: 'avc1.64002A', optimizeForLatency: true, hardwareAcceleration: softDecode ? 'prefer-software' : 'prefer-hardware' });
+  // AV1: main profile, level 4.1 (1080p60), 8 bits; software decoding where the device has no AV1 hardware.
+  const av1 = videoCodec === 'av1';
+  d.configure({ codec: av1 ? 'av01.0.09M.08' : 'avc1.64002A', optimizeForLatency: true,
+    ...(av1 ? {} : { hardwareAcceleration: softDecode ? 'prefer-software' : 'prefer-hardware' }) });
   needKey = true;
   return d;
 }
@@ -288,16 +309,23 @@ function onVideo(p, view) {
   if (waitingVideo) { waitingVideo = false; overlay(false); }
 }
 
+function setVideoCodec(c) {
+  if (c === videoCodec) return;
+  videoCodec = c;
+  dropDecoder();
+}
 function onStatus(s) {
   if (s.hello) {
     rtcAvail = !!s.hello.rtc;
     live = !!s.hello.streaming;
     sessionPs5 = s.hello.sessionPs5 || null;
+    if (s.hello.video) setVideoCodec(s.hello.video.codec);
     if (s.hello.settings) applySettingsUi(s.hello.settings);
     if (live) startRtc();
     return;
   }
   if (s.settings) { applySettingsUi(s.settings); return; }
+  if (s.video) { setVideoCodec(s.video.codec); return; }
   if (s.rtc) { onRtc(s.rtc); return; }
   if (s.viewer) { viewerNet = s.viewer; return; }
   if (s.stats) {
@@ -334,6 +362,7 @@ function onStatus(s) {
   if (s.session === 'ended') { if (!resting) overlay(true, t('sess.ended'), ''); dropDecoder(); }
   if (s.nr === 'error') $('badge').textContent = t('badge.unavailable');
   if (s.error) overlay(true, t('err.title'), te(s.error));
+  if (s.session === 'connected' && videoCodec === 'av1' && !av1Ok) overlay(true, t('err.title'), t('set.av1No'));
 }
 
 // ---------- audio (Opus from the PS5, decoded in the browser) ----------
@@ -390,7 +419,7 @@ const B = { CROSS: 1, MOON: 2, BOX: 4, PYRAMID: 8, LEFT: 16, RIGHT: 32, UP: 64, 
   L3: 1024, R3: 2048, OPTIONS: 4096, SHARE: 8192, TOUCHPAD: 16384, PS: 32768 };
 const padMap = [B.CROSS, B.MOON, B.BOX, B.PYRAMID, B.L1, B.R1, 0, 0, B.SHARE, B.OPTIONS, B.L3, B.R3, B.UP, B.DOWN, B.LEFT, B.RIGHT, B.PS, B.TOUCHPAD];
 const keys = new Set();
-let psPulse = 0, lastSent = '', lastAt = 0;
+let psPulse = 0, lastSent = '', lastAt = 0, padShown = null;
 addEventListener('keydown', (e) => { if (e.target.tagName !== 'INPUT') { keys.add(e.code); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); } });
 addEventListener('keyup', (e) => keys.delete(e.code));
 $('ps').onclick = () => { psPulse = performance.now() + 150; };
@@ -415,27 +444,43 @@ function readInput() {
   if (k('KeyW') || k('KeyZ')) ly = -32767; if (k('KeyS')) ly = 32767;
   if (k('KeyA') || k('KeyQ')) lx = -32767; if (k('KeyD')) lx = 32767;
   if (performance.now() < psPulse) buttons |= B.PS;
-  const short = name ? name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : '';
-  $('pad').textContent = name ? '🎮 ' + short : t('pad.none');
-  $('pad').classList.toggle('on', !!name);
-  $('padState').textContent = name ? t('pad.detected', { name: short }) : t('pad.waiting');
-  $('padState').classList.toggle('on', !!name);
+  if (name !== padShown) {  // this runs 250 times a second: touch the page only when the controller changes
+    padShown = name;
+    const short = name ? name.replace(/\(.*?\)/g, '').trim().slice(0, 28) : '';
+    $('pad').textContent = name ? '🎮 ' + short : t('pad.none');
+    $('pad').classList.toggle('on', !!name);
+    $('padState').textContent = name ? t('pad.detected', { name: short }) : t('pad.waiting');
+    $('padState').classList.toggle('on', !!name);
+  }
   return { buttons, l2, r2, lx, ly, rx, ry };
 }
-function inputLoop() {
+// The controller is read every 4 ms, not once per displayed frame (up to 16 ms late), and a change leaves at once.
+// With WebRTC it goes on the "input" data channel, which never retransmits: a packet lost on Wi-Fi delays nothing
+// behind it (over the WebSocket, TCP held every later state until the lost one was resent). So each change is sent
+// three times, 4 ms apart, with a sequence number; the core keeps the newest. Otherwise, the WebSocket.
+let inputDc = null, inputSeq = 0, inputRepeat = 0;
+function inputTick() {
   const s = readInput();
-  const sig = Object.values(s).join(',');
+  const sig = s.buttons + ',' + s.l2 + ',' + s.r2 + ',' + s.lx + ',' + s.ly + ',' + s.rx + ',' + s.ry;
   const now = performance.now();
-  if (sig !== lastSent || now - lastAt > 200) {
-    const b = new ArrayBuffer(15), v = new DataView(b);
-    v.setUint8(0, 1); v.setUint32(1, s.buttons, true); v.setUint8(5, s.l2); v.setUint8(6, s.r2);
-    v.setInt16(7, s.lx, true); v.setInt16(9, s.ly, true); v.setInt16(11, s.rx, true); v.setInt16(13, s.ry, true);
-    wsSend(b);
-    lastSent = sig; lastAt = now;
+  const dc = inputDc && inputDc.readyState === 'open' ? inputDc : null;
+  const changed = sig !== lastSent;
+  if (changed) inputRepeat = dc ? 2 : 0;
+  else if (inputRepeat > 0) inputRepeat--;
+  else if (now - lastAt < 100) return;
+  const b = new ArrayBuffer(16), v = new DataView(b);
+  v.setUint32(2, s.buttons, true); v.setUint8(6, s.l2); v.setUint8(7, s.r2);
+  v.setInt16(8, s.lx, true); v.setInt16(10, s.ly, true); v.setInt16(12, s.rx, true); v.setInt16(14, s.ry, true);
+  if (dc) {
+    v.setUint16(0, inputSeq = (inputSeq + 1) & 0xffff, true);
+    try { dc.send(b); } catch {}
+  } else {
+    v.setUint8(1, 1);  // WebSocket framing: [1][14 bytes of state]
+    wsSend(b.slice(1));
   }
-  requestAnimationFrame(inputLoop);
+  lastSent = sig; lastAt = now;
 }
-requestAnimationFrame(inputLoop);
+setInterval(inputTick, 4);
 
 // ---------- WebRTC ----------
 // Video and audio as RTP tracks straight from the core: the browser's WebRTC stack absorbs jitter, asks for
@@ -449,6 +494,7 @@ function startRtc() {
   if (!rtcAvail || !('RTCPeerConnection' in window) || rtcFails >= 2 || transport === 'ws' || /[?&]rtc=0/.test(location.search)) return;
   stopRtc();
   const p = pc = new RTCPeerConnection({ bundlePolicy: 'max-bundle' });
+  p.ondatachannel = (e) => { if (p === pc && e.channel.label === 'input') inputDc = e.channel; };
   p.ontrack = (e) => {
     if (!rtcv.srcObject) rtcv.srcObject = new MediaStream();
     rtcv.srcObject.addTrack(e.track);
@@ -502,6 +548,7 @@ if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
 }
 function stopRtc() {
   clearTimeout(rtcTimer);
+  inputDc = null;
   if (pc) { const p = pc; pc = null; try { p.close(); } catch {} }
   if (rtcv.srcObject) { for (const tr of rtcv.srcObject.getTracks()) tr.stop(); rtcv.srcObject = null; }
   const was = rtcActive;

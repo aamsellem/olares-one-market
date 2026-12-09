@@ -11,6 +11,7 @@
 #include <memory>
 #include <mutex>
 #include <sstream>
+#include <variant>
 #include <vector>
 
 namespace rtcout {
@@ -20,6 +21,8 @@ struct Peer {
   int id = 0;
   std::shared_ptr<rtc::PeerConnection> pc;
   std::shared_ptr<rtc::Track> video, audio;
+  std::shared_ptr<rtc::DataChannel> input;
+  int lastSeq = -1;  // sequence of the last controller state taken (the channel is unordered)
   std::atomic<bool> needKey{true};  // a peer starts on a keyframe
   bool offered = false;
   // Diagnostics, printed every 5 s: frames handed to each track, sends that threw, frames held for a key.
@@ -32,6 +35,8 @@ std::map<int, std::shared_ptr<Peer>> peers;
 std::function<void(const std::string&)> statusFn;
 std::function<void()> keyframeFn;
 std::function<void(double)> lossFn;
+std::function<void(const uint8_t*, size_t)> inputFn;
+bool av1 = false;
 
 // Reads the browser's RTCP receiver reports (RR, or SR report blocks) for the fraction of packets lost.
 class LossReader final : public rtc::MediaHandler {
@@ -162,10 +167,14 @@ std::vector<std::shared_ptr<Peer>> snapshot() {
 
 }  // namespace
 
-void init(std::function<void(const std::string&)> status, std::function<void()> keyframe, std::function<void(double)> loss) {
+void setCodec(const std::string& codec) { av1 = codec == "av1"; }
+
+void init(std::function<void(const std::string&)> status, std::function<void()> keyframe, std::function<void(double)> loss,
+          std::function<void(const uint8_t*, size_t)> input) {
   statusFn = std::move(status);
   keyframeFn = std::move(keyframe);
   lossFn = std::move(loss);
+  inputFn = std::move(input);
   if (const char* e = getenv("RTC_PUBLIC_IP")) publicIp = e;
   if (const char* e = getenv("RTC_PUBLIC_PORT")) publicPort = e;
   if (const char* e = getenv("RTC_PORT")) localPort = uint16_t(atoi(e));
@@ -196,19 +205,24 @@ void open(int id) {
     const uint32_t vssrc = 0x4e500000u + uint32_t(id) * 2, assrc = vssrc + 1;
     const std::string cname = "neuralplayone", msid = "ps5";
 
-    // High profile: NVENC and the PS5 both send it. Any level, the browser decodes what comes.
+    // H.264 High profile: NVENC and the PS5 both send it. Any level, the browser decodes what comes.
+    // AV1 (main profile, level 4.1 covers 1080p60) when the session encodes it.
+    const int vpt = av1 ? 45 : 102;
     auto vdesc = rtc::Description::Video("video", rtc::Description::Direction::SendOnly);
-    vdesc.addH264Codec(102, "profile-level-id=640034;packetization-mode=1;level-asymmetry-allowed=1");
+    if (av1) vdesc.addAV1Codec(vpt, "level-idx=9;profile=0;tier=0");
+    else vdesc.addH264Codec(vpt, "profile-level-id=640034;packetization-mode=1;level-asymmetry-allowed=1");
     vdesc.addSSRC(vssrc, cname, msid, "video");
     vdesc.addExtMap(rtc::Description::Entry::ExtMap(3, "http://www.webrtc.org/experiments/rtp-hdrext/playout-delay"));
     p->video = p->pc->addTrack(vdesc);
-    auto vcfg = std::make_shared<rtc::RtpPacketizationConfig>(vssrc, cname, 102, rtc::H264RtpPacketizer::ClockRate);
+    auto vcfg = std::make_shared<rtc::RtpPacketizationConfig>(vssrc, cname, vpt, rtc::H264RtpPacketizer::ClockRate);
     // Playout delay extension: tells the browser to show frames within 0-60 ms instead of growing its jitter
     // buffer on a lossy Wi-Fi link (what game streaming services send).
     vcfg->playoutDelayId = 3;
     vcfg->playoutDelayMin = 0;
     vcfg->playoutDelayMax = 6;  // in 10 ms units
-    auto vpack = std::make_shared<rtc::H264RtpPacketizer>(rtc::NalUnit::Separator::StartSequence, vcfg);
+    std::shared_ptr<rtc::RtpPacketizer> vpack;
+    if (av1) vpack = std::make_shared<rtc::AV1RtpPacketizer>(rtc::AV1RtpPacketizer::Packetization::TemporalUnit, vcfg);
+    else vpack = std::make_shared<rtc::H264RtpPacketizer>(rtc::NalUnit::Separator::StartSequence, vcfg);
     vpack->addToChain(std::make_shared<rtc::RtcpSrReporter>(vcfg));
     vpack->addToChain(std::make_shared<rtc::RtcpNackResponder>(4096));  // ~2 s of packets at 20 Mb/s
     vpack->addToChain(std::make_shared<LossReader>());
@@ -229,6 +243,21 @@ void open(int id) {
     p->audio->setMediaHandler(apack);
 
     std::weak_ptr<Peer> wp = p;
+    // Controller states: the newest wins, a late or repeated one is dropped (16-bit sequence, wrapping).
+    rtc::DataChannelInit dci;
+    dci.reliability.unordered = true;
+    dci.reliability.maxRetransmits = 0;
+    p->input = p->pc->createDataChannel("input", dci);
+    p->input->onMessage([wp](rtc::message_variant m) {
+      auto q = wp.lock();
+      const auto* b = std::get_if<rtc::binary>(&m);
+      if (!q || !b || b->size() < 16 || !inputFn) return;
+      const auto* d = reinterpret_cast<const uint8_t*>(b->data());
+      const int seq = d[0] | d[1] << 8;
+      if (q->lastSeq >= 0 && int16_t(uint16_t(seq - q->lastSeq)) <= 0) return;
+      q->lastSeq = seq;
+      inputFn(d + 2, b->size() - 2);
+    });
     p->video->onOpen([wp] {
       if (auto q = wp.lock()) {
         live++;
