@@ -11,7 +11,7 @@ metadata:
   description: "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side."
   appid: anaelithdeepseekworker
   title: Anaelith DeepSeek Duo Worker
-  version: '1.0.3'
+  version: '1.0.4'
   categories:
     - Multi-Device
   tags:
@@ -33,6 +33,7 @@ ports:   # the link from the master: the first One connects to this One's Thunde
 spec:
   versionName: '0.7.2-anaelith.27'
   upgradeDescription: |
+    v1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.
     v1.0.3: anaelith 0.7.2-anaelith.27. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo
@@ -116,9 +117,9 @@ envs:
     editable: true
     applyOnChange: true
     default: "fast"
-    description: "How the model picks its experts. Fast prefers the experts already on the graphics card: about 17 % more tokens a second, and about 5 % of the token choices differ from the exact model. Exact is the model as published. Set the same value in the master app."
+    description: "How the model picks its experts. Fast prefers the experts already on the graphics card: about a quarter more tokens a second (73 against 59 on an agent's thinking load), and a few more token choices differ from the exact model (8.7 % against 6.3 % in our test). Exact is the model as published. Set the same value in the master app."
     options:
-      - title: Fast - about 17 % quicker
+      - title: Fast - about a quarter quicker
         value: fast
       - title: Exact - the model as published
         value: exact
