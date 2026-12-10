@@ -1,0 +1,134 @@
+{{- $oe := .Values.olaresEnv | default dict -}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    io.kompose.service: anaelithdeepseekworker
+  name: anaelithdeepseekworker
+  namespace: "{{ .Release.Namespace }}"
+  annotations:
+    applications.app.bytetrade.io/gpu-inject: "true"
+spec:
+  replicas: {{ .Values.workloads.anaelithdeepseekworker.replicaCount }}
+  selector:
+    matchLabels:
+      io.kompose.service: anaelithdeepseekworker
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        io.kompose.service: anaelithdeepseekworker
+      annotations:
+        # the link from the master goes straight to the engine, not through the mesh proxy
+        config.linkerd.io/skip-inbound-ports: "8092"
+        checksum/wrapper: {{ include (print $.Template.BasePath "/wrapper.yaml") . | sha256sum | trunc 16 }}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      initContainers:
+        - name: prepare-data
+          image: "docker.io/beclab/aboveos-busybox:1.37.0"
+          command: ["sh", "-c", "mkdir -p /data/models /data/logs /data/home && chown 1000:1000 /data /data/models /data/logs /data/home"]
+          securityContext:
+            runAsUser: 0
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - mountPath: /data
+              name: data
+      containers:
+        - name: worker
+          image: "docker.io/aamsellem/basalt:0.7.2-anaelith.24-cuda13"
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/bash", "/wrappers/worker.sh"]
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+          env:
+            - name: HOME
+              value: /data/home
+            - name: MODEL_FILE
+              value: {{ $oe.MODEL_FILE | default "" | quote }}
+            - name: ENGINE_ARGS
+              value: {{ $oe.ENGINE_ARGS | default "" | quote }}
+            - name: HF_ENDPOINT
+              value: {{ $oe.HF_ENDPOINT | default "" | quote }}
+            - name: HF_TOKEN
+              value: {{ $oe.HF_TOKEN | default "" | quote }}
+            # the two nodes may run two packs that differ only in this node's layers: one name for the pair
+            - name: BASALT_NODE_PACK_ID
+              value: "deepseek-v4.1-flash-stq"
+          ports:
+            - containerPort: 8080
+            - containerPort: 8092
+          startupProbe:
+            exec:
+              command: ["/bin/bash", "-ec", "kill -0 1"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          resources:
+            limits:
+              cpu: "20"
+              memory: 88Gi
+            requests:
+              cpu: 3800m
+              memory: 60Gi
+          volumeMounts:
+            - mountPath: /data
+              name: data
+            - mountPath: /wrappers
+              name: wrapper
+              readOnly: true
+            - mountPath: /dev/shm
+              name: shm
+      volumes:
+        - name: data
+          hostPath:
+            path: "{{ .Values.userspace.appCache }}/anaelith-duo"
+            type: DirectoryOrCreate
+        - name: wrapper
+          configMap:
+            name: worker-wrapper
+            defaultMode: 0555
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+      restartPolicy: Always
+---
+# The status page, the app's entrance.
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: anaelithdeepseekworker
+  name: anaelithdeepseekworker
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: web
+      port: 8080
+      targetPort: 8080
+  selector:
+    io.kompose.service: anaelithdeepseekworker
+---
+# The link the master connects to (the manifest's `ports` entry exposes it on the One's addresses, port 48092).
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    io.kompose.service: anaelithdeepseekworker
+  name: anaelithdeepseekworker-link
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  ports:
+    - name: link
+      port: 8092
+      targetPort: 8092
+      protocol: TCP
+  selector:
+    io.kompose.service: anaelithdeepseekworker

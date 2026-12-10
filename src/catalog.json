@@ -1,6 +1,6 @@
 {
-  "hash": "764a3089887596c42622834dc6183cd9",
-  "generated_at": 1796746523802,
+  "hash": "8789979417b8ee579d6d0322d00d02e2",
+  "generated_at": 1796909310600,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -54,7 +54,45 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
+    },
+    "b7475d63": {
+      "id": "b7475d63",
+      "name": "anaelithdeepseekmaster",
+      "version": "1.0.0",
+      "category": "Multi-Device",
+      "categories": [
+        "Multi-Device"
+      ],
+      "description": "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router.",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekmaster.png",
+      "screenshots": null,
+      "tags": [
+        "deepseek",
+        "anaelith"
+      ],
+      "metadata": null,
+      "source": 1,
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
+    },
+    "5cc6d0e3": {
+      "id": "5cc6d0e3",
+      "name": "anaelithdeepseekworker",
+      "version": "1.0.0",
+      "category": "Multi-Device",
+      "categories": [
+        "Multi-Device"
+      ],
+      "description": "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side.",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png",
+      "screenshots": null,
+      "tags": [
+        "deepseek",
+        "anaelith"
+      ],
+      "metadata": null,
+      "source": 1,
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -73,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -92,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -111,7 +149,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -130,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -149,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -168,7 +206,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -187,7 +225,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -206,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -225,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -244,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -263,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -282,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -301,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -320,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -339,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -358,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -377,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -396,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -415,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -434,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -453,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -472,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -491,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -510,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -529,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -548,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -567,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -586,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -605,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -624,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -643,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -662,7 +700,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -681,7 +719,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -700,12 +738,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
       "name": "neuralplayone",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "category": "Games",
       "categories": [
         "Games"
@@ -719,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -738,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -757,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -776,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -795,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -814,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -833,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -852,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -871,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -890,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -909,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -928,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -947,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -966,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -985,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -1004,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1023,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1042,7 +1080,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1061,7 +1099,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1080,7 +1118,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     }
   },
   "details": {
@@ -1199,7 +1237,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1209,7 +1247,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1343,7 +1381,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1353,7 +1391,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1512,14 +1550,432 @@
           "appName": "aerisstudio",
           "version": "0.4.49",
           "versionName": "0.4.49",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
+    },
+    "b7475d63": {
+      "id": "b7475d63",
+      "name": "anaelithdeepseekmaster",
+      "cfgType": "app",
+      "apiVersion": "v3",
+      "accelerator": [
+        {
+          "mode": "nvidia",
+          "supportMultiCard": false,
+          "supportMultiNodes": false,
+          "requiredCpu": "4",
+          "limitedCpu": "22",
+          "requiredMemory": "56Gi",
+          "limitedMemory": "74Gi",
+          "requiredDisk": "50Gi",
+          "limitedDisk": "60Gi",
+          "requiredGPUMemory": "20Gi",
+          "limitedGPUMemory": "23Gi"
+        }
+      ],
+      "envs": [
+        {
+          "envName": "MODEL_SOURCE",
+          "required": true,
+          "type": "string",
+          "editable": false,
+          "applyOnChange": false,
+          "default": "hf://florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt --revision e4e73980cd0ff22008cfaa18cfa9fe6177437d56 --include DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt",
+          "description": "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository (299 GB)."
+        },
+        {
+          "envName": "MODEL_NAME",
+          "required": true,
+          "type": "string",
+          "editable": false,
+          "applyOnChange": false,
+          "default": "aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ",
+          "description": "The model's name in Router and on the API."
+        },
+        {
+          "envName": "MODEL_MODE",
+          "required": true,
+          "type": "string",
+          "editable": false,
+          "applyOnChange": false,
+          "default": "chat"
+        },
+        {
+          "envName": "MODEL_SUPPORTS",
+          "required": true,
+          "type": "string",
+          "editable": false,
+          "applyOnChange": false,
+          "default": "thinking,tools"
+        },
+        {
+          "envName": "MODEL_REASONING_EFFORT",
+          "required": false,
+          "type": "string",
+          "editable": false,
+          "applyOnChange": false,
+          "default": "none,low,medium,high,xhigh,max",
+          "description": "The reasoning_effort values the server accepts. none turns thinking off."
+        },
+        {
+          "envName": "ENGINE_ARGS",
+          "required": true,
+          "type": "string",
+          "editable": true,
+          "applyOnChange": true,
+          "default": "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092",
+          "description": "Options of basalt serve. --node-peer is the worker: the second One's Thunderbolt address and the port its app exposes (48092). --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the worker app's settings."
+        },
+        {
+          "envName": "LOG_LEVEL",
+          "required": false,
+          "type": "string",
+          "editable": true,
+          "applyOnChange": true,
+          "default": "info",
+          "options": [
+            {
+              "title": "Debug",
+              "value": "debug"
+            },
+            {
+              "title": "Info",
+              "value": "info"
+            },
+            {
+              "title": "Warn",
+              "value": "warn"
+            },
+            {
+              "title": "Error",
+              "value": "error"
+            }
+          ]
+        },
+        {
+          "envName": "HF_ENDPOINT",
+          "required": false,
+          "applyOnChange": true,
+          "valueFrom": {
+            "envName": "OLARES_SYSTEM_HUGGINGFACE_SERVICE"
+          }
+        },
+        {
+          "envName": "HF_TOKEN",
+          "required": false,
+          "applyOnChange": true,
+          "valueFrom": {
+            "envName": "OLARES_SYSTEM_HUGGINGFACE_TOKEN"
+          }
+        }
+      ],
+      "chartName": "anaelithdeepseekmaster-1.0.0.tgz",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekmaster.png",
+      "description": "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router.",
+      "appID": "b7475d63",
+      "title": "Anaelith DeepSeek Duo Master",
+      "version": "1.0.0",
+      "categories": [
+        "Multi-Device"
+      ],
+      "versionName": "0.7.2-anaelith.24",
+      "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)\nleaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in\ntwo: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith\nDeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half\nof the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a\nThunderbolt cable.\n\n**What you need**\n- two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side\n  (10.0.0.1 on this One and 10.0.0.2 on the second by default; set by hand for now, see the anaelith docs)\n- Anaelith DeepSeek Duo Worker installed and running on the second One, with the same context and the same number\n  of conversations as here\n- the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- about 300 GB free on each One for the pack\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your\nOlares then reach it through Router with no key.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):\n- a conversation: 62 to 64 tokens a second; one One alone: 11\n- a code edit (the model returns a file with one change): 176 to 194 tokens a second\n- a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s\n- with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in\n  conversation, 84 on structured output\n- a 1,048,576-token context costs 1 GB of VRAM on each One\n\nThe engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is\nflorian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on\nlayers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that\nrepository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.\n\nOne conversation at a time by default (--max-running 1): that is when the master prepares the next window while\nthe worker checks the current one, on copied text. With --max-running 2 or more on both apps, several\nconversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.\n",
+      "upgradeDescription": "v1.0.0: first release, on anaelith 0.7.2-anaelith.24.\n",
+      "promoteImage": [
+        "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekmaster-bento.png"
+      ],
+      "promoteVideo": "",
+      "subCategory": "",
+      "locale": [
+        "en-US"
+      ],
+      "developer": "aamsellem",
+      "requiredMemory": "0",
+      "requiredDisk": "0",
+      "supportClient": {},
+      "supportArch": [
+        "amd64"
+      ],
+      "requiredGPU": "0",
+      "requiredCPU": "0",
+      "rating": 0,
+      "target": "",
+      "permission": {
+        "appCache": true,
+        "appCommon": true
+      },
+      "entrances": [
+        {
+          "name": "basaltconsole",
+          "host": "download-svc",
+          "port": 8090,
+          "title": "DeepSeek Duo Console",
+          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekmaster.png",
+          "authLevel": "internal",
+          "invisible": false,
+          "openMethod": "window",
+          "disablePreload": false
+        },
+        {
+          "name": "basaltchat",
+          "host": "anaelithdeepseekmaster",
+          "port": 8080,
+          "title": "DeepSeek Duo Chat and API",
+          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekmaster.png",
+          "authLevel": "internal",
+          "invisible": false,
+          "openMethod": "window",
+          "disablePreload": false
+        }
+      ],
+      "middleware": null,
+      "options": {
+        "mobileSupported": true,
+        "apiTimeout": 0,
+        "LLMGatewaySupported": true,
+        "shared": true,
+        "templateOnly": false,
+        "dependencies": [
+          {
+            "name": "olares",
+            "version": ">=1.12.7-0",
+            "type": "system"
+          }
+        ]
+      },
+      "submitter": "aamsellem",
+      "doc": "",
+      "website": "https://github.com/aamsellem/olares-one-market",
+      "featuredImage": "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekmaster-bento.png",
+      "sourceCode": "https://github.com/aamsellem/anaelith",
+      "license": [
+        {
+          "text": "MIT (anaelith, Basalt)",
+          "url": "https://github.com/aamsellem/anaelith/blob/one/LICENSE"
+        },
+        {
+          "text": "MIT (model, pack)",
+          "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt"
+        }
+      ],
+      "legal": null,
+      "i18n": {
+        "en-US": {
+          "metadata": {
+            "title": "Anaelith DeepSeek Duo Master",
+            "description": "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
+          },
+          "entrances": null,
+          "spec": {
+            "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)\nleaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in\ntwo: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith\nDeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half\nof the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a\nThunderbolt cable.\n\n**What you need**\n- two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side\n  (10.0.0.1 on this One and 10.0.0.2 on the second by default; set by hand for now, see the anaelith docs)\n- Anaelith DeepSeek Duo Worker installed and running on the second One, with the same context and the same number\n  of conversations as here\n- the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- about 300 GB free on each One for the pack\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your\nOlares then reach it through Router with no key.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):\n- a conversation: 62 to 64 tokens a second; one One alone: 11\n- a code edit (the model returns a file with one change): 176 to 194 tokens a second\n- a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s\n- with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in\n  conversation, 84 on structured output\n- a 1,048,576-token context costs 1 GB of VRAM on each One\n\nThe engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is\nflorian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on\nlayers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that\nrepository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.\n\nOne conversation at a time by default (--max-running 1): that is when the master prepares the next window while\nthe worker checks the current one, on copied text. With --max-running 2 or more on both apps, several\nconversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.\n",
+            "upgradeDescription": "v1.0.0: first release, on anaelith 0.7.2-anaelith.24.\n"
+          }
+        }
+      },
+      "namespace": "",
+      "onlyAdmin": true,
+      "lastCommitHash": "",
+      "createTime": 0,
+      "updateTime": 0,
+      "count": null,
+      "versionHistory": [
+        {
+          "appName": "anaelithdeepseekmaster",
+          "version": "1.0.0",
+          "versionName": "0.7.2-anaelith.24",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
+          "upgradeDescription": ""
+        }
+      ],
+      "screenshots": null,
+      "tags": [
+        "deepseek",
+        "anaelith"
+      ],
+      "metadata": null,
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
+    },
+    "5cc6d0e3": {
+      "id": "5cc6d0e3",
+      "name": "anaelithdeepseekworker",
+      "cfgType": "app",
+      "apiVersion": "v3",
+      "accelerator": [
+        {
+          "mode": "nvidia",
+          "supportMultiCard": false,
+          "supportMultiNodes": false,
+          "requiredCpu": "4",
+          "limitedCpu": "22",
+          "requiredMemory": "62Gi",
+          "limitedMemory": "90Gi",
+          "requiredDisk": "50Gi",
+          "limitedDisk": "60Gi",
+          "requiredGPUMemory": "20Gi",
+          "limitedGPUMemory": "23Gi"
+        }
+      ],
+      "envs": [
+        {
+          "envName": "MODEL_FILE",
+          "required": true,
+          "type": "string",
+          "editable": true,
+          "applyOnChange": true,
+          "default": "DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt",
+          "description": "The pack this One runs. The lighter one is the fastest; the other is the master's own, closer to the original model and about 20 % slower. Changing it downloads the other pack (254 or 279 GB).",
+          "options": [
+            {
+              "title": "Lighter and faster - 1.75 bpw - 254 GB",
+              "value": "DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt"
+            },
+            {
+              "title": "Closer to the original - 2.7 bpw - 279 GB",
+              "value": "DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt"
+            }
+          ]
+        },
+        {
+          "envName": "ENGINE_ARGS",
+          "required": true,
+          "type": "string",
+          "editable": true,
+          "applyOnChange": true,
+          "default": "--context 1048576 --max-running 1",
+          "description": "Options of the engine. --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the master app's settings."
+        },
+        {
+          "envName": "HF_ENDPOINT",
+          "required": false,
+          "applyOnChange": true,
+          "valueFrom": {
+            "envName": "OLARES_SYSTEM_HUGGINGFACE_SERVICE"
+          }
+        },
+        {
+          "envName": "HF_TOKEN",
+          "required": false,
+          "applyOnChange": true,
+          "valueFrom": {
+            "envName": "OLARES_SYSTEM_HUGGINGFACE_TOKEN"
+          }
+        }
+      ],
+      "chartName": "anaelithdeepseekworker-1.0.0.tgz",
+      "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png",
+      "description": "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side.",
+      "appID": "5cc6d0e3",
+      "title": "Anaelith DeepSeek Duo Worker",
+      "version": "1.0.0",
+      "categories": [
+        "Multi-Device"
+      ],
+      "versionName": "0.7.2-anaelith.24",
+      "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo\nMaster on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers\n20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install\nthis app on the second One, the master on the first.\n\n**What you need**\n- a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2\n  on this one by default; set by hand for now, see the anaelith docs). The master reaches this app at this One's\n  Thunderbolt address, port 48092.\n- the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- the same context and the same number of conversations in both apps' settings (--context and --max-running)\n- about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60\n  to 84 GB of RAM\n\n**Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and\nleaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master\ndownloads: closer to the original model by its author's measures (same first choice as the full-precision model\nfor 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master\nkeeps its pack either way: its layers are the same in both.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a\nconversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt\nread in 35 s, a 1,048,576-token context for 1 GB of VRAM.\n\nThis app has one page, its status: the download, then the engine waiting for the master. The first start\ndownloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One\nfirst.\n",
+      "upgradeDescription": "v1.0.0: first release, on anaelith 0.7.2-anaelith.24.\n",
+      "promoteImage": [
+        "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekworker-bento.png"
+      ],
+      "promoteVideo": "",
+      "subCategory": "",
+      "locale": [
+        "en-US"
+      ],
+      "developer": "aamsellem",
+      "requiredMemory": "0",
+      "requiredDisk": "0",
+      "supportClient": {},
+      "supportArch": [
+        "amd64"
+      ],
+      "requiredGPU": "0",
+      "requiredCPU": "0",
+      "rating": 0,
+      "target": "",
+      "permission": {
+        "appCache": true
+      },
+      "entrances": [
+        {
+          "name": "anaelithdeepseekworker",
+          "host": "anaelithdeepseekworker",
+          "port": 8080,
+          "title": "DeepSeek Duo Worker",
+          "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png",
+          "authLevel": "internal",
+          "invisible": false,
+          "openMethod": "window",
+          "disablePreload": false
+        }
+      ],
+      "middleware": null,
+      "options": {
+        "mobileSupported": true,
+        "dependencies": [
+          {
+            "name": "olares",
+            "version": ">=1.12.7-0",
+            "type": "system"
+          }
+        ]
+      },
+      "submitter": "aamsellem",
+      "doc": "",
+      "website": "https://github.com/aamsellem/olares-one-market",
+      "featuredImage": "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekworker-bento.png",
+      "sourceCode": "https://github.com/aamsellem/anaelith",
+      "license": [
+        {
+          "text": "MIT (anaelith, Basalt)",
+          "url": "https://github.com/aamsellem/anaelith/blob/one/LICENSE"
+        },
+        {
+          "text": "MIT (model, pack)",
+          "url": "https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt"
+        }
+      ],
+      "legal": null,
+      "i18n": {
+        "en-US": {
+          "metadata": {
+            "title": "Anaelith DeepSeek Duo Worker",
+            "description": "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side."
+          },
+          "entrances": null,
+          "spec": {
+            "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo\nMaster on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers\n20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install\nthis app on the second One, the master on the first.\n\n**What you need**\n- a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2\n  on this one by default; set by hand for now, see the anaelith docs). The master reaches this app at this One's\n  Thunderbolt address, port 48092.\n- the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- the same context and the same number of conversations in both apps' settings (--context and --max-running)\n- about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60\n  to 84 GB of RAM\n\n**Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and\nleaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master\ndownloads: closer to the original model by its author's measures (same first choice as the full-precision model\nfor 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master\nkeeps its pack either way: its layers are the same in both.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a\nconversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt\nread in 35 s, a 1,048,576-token context for 1 GB of VRAM.\n\nThis app has one page, its status: the download, then the engine waiting for the master. The first start\ndownloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One\nfirst.\n",
+            "upgradeDescription": "v1.0.0: first release, on anaelith 0.7.2-anaelith.24.\n"
+          }
+        }
+      },
+      "namespace": "",
+      "onlyAdmin": false,
+      "lastCommitHash": "",
+      "createTime": 0,
+      "updateTime": 0,
+      "count": null,
+      "versionHistory": [
+        {
+          "appName": "anaelithdeepseekworker",
+          "version": "1.0.0",
+          "versionName": "0.7.2-anaelith.24",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
+          "upgradeDescription": ""
+        }
+      ],
+      "screenshots": null,
+      "tags": [
+        "deepseek",
+        "anaelith"
+      ],
+      "metadata": null,
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -1760,7 +2216,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1770,7 +2226,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -2011,7 +2467,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2021,7 +2477,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2262,7 +2718,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2272,7 +2728,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -2513,7 +2969,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2523,7 +2979,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -2764,7 +3220,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2774,7 +3230,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -3015,7 +3471,7 @@
           "appName": "basaltqwen435ba3bone",
           "version": "1.0.10",
           "versionName": "0.6.2-anaelith.16",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3025,7 +3481,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3266,7 +3722,7 @@
           "appName": "basaltqwen4uncensoredone",
           "version": "1.1.2",
           "versionName": "0.7.1-anaelith.22",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3276,7 +3732,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -3393,7 +3849,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3403,7 +3859,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -3568,7 +4024,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.14",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3578,7 +4034,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -3695,7 +4151,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3705,7 +4161,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -3839,7 +4295,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3849,7 +4305,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -3966,7 +4422,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3976,7 +4432,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -4093,7 +4549,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4103,7 +4559,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -4241,7 +4697,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4251,7 +4707,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -4377,7 +4833,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4387,7 +4843,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -4513,7 +4969,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4523,7 +4979,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -4649,7 +5105,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4659,7 +5115,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -4785,7 +5241,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4795,7 +5251,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -4925,7 +5381,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4935,7 +5391,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5056,7 +5512,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5066,7 +5522,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -5183,7 +5639,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5193,7 +5649,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -5477,7 +5933,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5487,7 +5943,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -5604,7 +6060,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5614,7 +6070,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -5731,7 +6187,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5741,7 +6197,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -5867,7 +6323,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5877,7 +6333,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -6003,7 +6459,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6013,7 +6469,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -6139,7 +6595,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6149,7 +6605,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -6275,7 +6731,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6285,7 +6741,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -6411,7 +6867,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6421,7 +6877,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -6547,7 +7003,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6557,7 +7013,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -6683,7 +7139,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6693,7 +7149,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -6810,7 +7266,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6820,7 +7276,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -6946,7 +7402,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6956,7 +7412,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -7090,7 +7546,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7100,7 +7556,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -7123,18 +7579,18 @@
         }
       ],
       "envs": [],
-      "chartName": "neuralplayone-0.1.22.tgz",
+      "chartName": "neuralplayone-0.1.23.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/neuralplayone.png",
       "description": "Play your PS5 in the browser, with DLSS 5 neural rendering on the stream",
       "appID": "313be4b0",
       "title": "Neural Play One",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "categories": [
         "Games"
       ],
-      "versionName": "0.1.22",
+      "versionName": "0.1.23",
       "fullDescription": "Play your PS5 from any browser on your network, with NVIDIA's DLSS 5 neural rendering applied to the stream by the Olares One.\n\nHow it works\n- The Olares One connects to your PS5 with the Remote Play protocol (libchiaki, from chiaki-ng).\n- Each frame goes through DLSS 5 neural rendering (NR) on the RTX 5090M: about 8 ms per 1080p frame, then NVENC.\n- The browser shows the stream with WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) and sends your controller back to the PS5.\n\nWhat DLSS 5 does here\n- It works on the final image only, without the game's depth or motion data.\n- With a clean stream it changes skin, hair and lighting a lot: faces look photographed. Style 1 is the most photographic.\n- It can rewrite the art direction (hair colour, some clothes) and adds a little temporal noise. Intensity ×2 with style 1 is the recommended setting, and one switch turns it off.\n\nSetup (once)\n1. The PS5 IP address (the PS5 must be on the same network, on or in rest mode).\n2. Sign in to PlayStation Network (to read your account id, as the official Remote Play app does).\n3. The 8-digit pairing code from the PS5: Settings, System, Remote Play, Pair Device.\n\nWeights\n- The DLSS 5 NR weights are not shipped. On first start the app downloads NVIDIA's official RTX Remix 1.6.1 release (about 560 MB) and extracts them on your device.\n\nController\n- Plug or pair a DualSense with the device that shows the stream (Mac, PC, iPad, Vision Pro); the browser forwards it to the PS5.\n\nLanguages\n- The interface comes in English, French and Chinese and follows your browser's language.\n",
-      "upgradeDescription": "v0.1.22: a Settings panel with every option in one place and a live view of the picture's path (PS5, One, screen: bitrate and losses on each hop); new settings: resolution and frame rate asked from the PS5, both bitrates, adaptive bitrate, video link, three network presets. Picture: DLSS frames now use the PS5's real colours (BT.709), the encoder spends its bits better at low bitrates, and 720p from the console is scaled up sharper.\nv0.1.21: no more freezes when Wi-Fi loses a frame from the PS5 (the picture carries on from an older frame instead of waiting for a keyframe), and the DLSS stream's bitrate adapts to the losses your browser reports over WebRTC (shown in the stats line).\nv0.1.20: much less WebRTC lag: audio and video timestamps stay on the wall clock (the video clock fell behind and the browser delayed playout to keep sync) and the browser is asked to show frames within 60 ms; lower bitrates (15 Mb/s from the PS5, 10 Mb/s to the browser) for the One's Wi-Fi.\nv0.1.18: WebRTC diagnostics in the app log.\nv0.1.17: steadier WebRTC: the app no longer drops to the WebSocket on a passing network blip, media always returns on the exposed port (it could leave on another port and stall), and keyframe requests no longer ask the PS5 for one while DLSS runs.\nv0.1.16: WebRTC actually starts (UDP port 47446; Olares 1.12.8 did not pass the allocated one to the app), and browsers without WebCodecs play through WebRTC instead of showing 'browser not supported'.\nv0.1.15: WebRTC: on your network (or through LarePass VPN) video and audio now arrive as WebRTC media over UDP, so a lost packet is resent or skipped instead of freezing every frame behind it; the app falls back to the WebSocket stream when WebRTC can't connect. Add ?rtc=0 to the address to turn it off.\nv0.1.14: smoother picture: a Smooth switch (on by default, +20 ms) shows frames on the console's steady 60 fps timeline instead of when Wi-Fi delivers them, and DLSS output uses intra-refresh, so no more 150-300 KB keyframes clogging the network.\nv0.1.13: switching DLSS on or off no longer breaks the picture: the browser starts a new video decoder for the other stream.\nv0.1.12: DLSS no longer drops half the frames when Wi-Fi delivers them in pairs (two pictures wait for NR instead of one), and that no longer passes for a busy GPU (only the time per frame switches to the direct stream).\nv0.1.11: turning DLSS on during a session that began in the direct stream showed nothing (the decoder had never seen the console's SPS/PPS); it now gets them and restarts on the next keyframe.\nv0.1.10: the direct stream (DLSS off, or GPU busy) shows a picture: keyframes now carry the console's SPS/PPS, which the PS5 sends only once.\nv0.1.9: when another app keeps the GPU busy, the PS5's own stream goes straight to the browser instead of stuttering through DLSS, which comes back once the GPU is free; DLSS off now uses that direct stream too. The status screen clears after a reconnection, and the sound comes back after one.\nv0.1.8: a Rest mode button puts the PS5 to sleep from the app (it opens a short Remote Play session when none is running).\nv0.1.7: fewer lost frames from the PS5 (the network thread no longer waits on the video output, a larger UDP receive buffer, 20 Mb/s from the console instead of 30) and the session reconnects by itself after a crash or while the PS5 still holds the previous one.\nv0.1.6: fixes heavy stutter: the latency guard of 0.1.4 tripped on every keyframe and kept skipping frames; it now waits for about half a second of backlog. The stats line shows how many frames reach your browser.\nv0.1.5: the app notices when you play through the Olares relay (internet) and shows your local address (and a hosts line) for lower latency at home; Safari no longer piles up video decoders after a decoding error (the crash cause), falls back to software decoding when needed, and plays audio in larger chunks.\nv0.1.4: smoother and more responsive. Decoding and DLSS 5 now run in parallel and NVENC takes the frame straight from the GPU path (12.5 ms per frame instead of 15.7, a steady 60 fps); the stream can no longer queue up behind a slow connection (it skips to the next keyframe), which removes the input lag; 15 Mb/s by default. The stats line shows the controller inputs reaching the PS5.\nv0.1.3: fixes \"Ctrl failed to connect\" after pressing Play: the Olares network proxy rewrote the PS5's control connection (TCP 9295), which the console refused. That port now bypasses the proxy; video, audio and DLSS 5 then start within a few seconds.\nv0.1.2: fixes \"Unknown Session Request Error\" when you press Play: PS5 firmware 14.x answers with lower-case HTTP headers, which libchiaki did not read. Tested on a PS5 (firmware 14.40): 60 fps from the console, DLSS 5 at 7.9 ms per frame. New \"Connect a controller\" guide in the app (DualSense on Mac, iPad, iPhone, Vision Pro, Windows or USB), with a live detection check.\nv0.1.1: the interface comes in English, French and Chinese and follows the browser's language; the store listing adds Chinese and French.\nv0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).\n",
+      "upgradeDescription": "v0.1.23: faster and more faithful. The picture now goes from the decoder to DLSS and to the encoder without a colour conversion or full-frame copies on the CPU (about 15 ms in the One instead of 18 at 1080p). The controller is read every 4 ms and travels on a WebRTC data channel, so a packet lost on Wi-Fi no longer holds back the inputs behind it. New Faces setting: Faithful (the default) keeps characters' skin and features as the game drew them, and the default intensity is now x1. Optional: HEVC from the PS5 (about half the data on the console's Wi-Fi) and AV1 to the screen (sharper at the same bitrate). Fixed: settings changed before a session started were not saved.\nv0.1.22: a Settings panel with every option in one place and a live view of the picture's path (PS5, One, screen: bitrate and losses on each hop); new settings: resolution and frame rate asked from the PS5, both bitrates, adaptive bitrate, video link, three network presets. Picture: DLSS frames now use the PS5's real colours (BT.709), the encoder spends its bits better at low bitrates, and 720p from the console is scaled up sharper.\nv0.1.21: no more freezes when Wi-Fi loses a frame from the PS5 (the picture carries on from an older frame instead of waiting for a keyframe), and the DLSS stream's bitrate adapts to the losses your browser reports over WebRTC (shown in the stats line).\nv0.1.20: much less WebRTC lag: audio and video timestamps stay on the wall clock (the video clock fell behind and the browser delayed playout to keep sync) and the browser is asked to show frames within 60 ms; lower bitrates (15 Mb/s from the PS5, 10 Mb/s to the browser) for the One's Wi-Fi.\nv0.1.18: WebRTC diagnostics in the app log.\nv0.1.17: steadier WebRTC: the app no longer drops to the WebSocket on a passing network blip, media always returns on the exposed port (it could leave on another port and stall), and keyframe requests no longer ask the PS5 for one while DLSS runs.\nv0.1.16: WebRTC actually starts (UDP port 47446; Olares 1.12.8 did not pass the allocated one to the app), and browsers without WebCodecs play through WebRTC instead of showing 'browser not supported'.\nv0.1.15: WebRTC: on your network (or through LarePass VPN) video and audio now arrive as WebRTC media over UDP, so a lost packet is resent or skipped instead of freezing every frame behind it; the app falls back to the WebSocket stream when WebRTC can't connect. Add ?rtc=0 to the address to turn it off.\nv0.1.14: smoother picture: a Smooth switch (on by default, +20 ms) shows frames on the console's steady 60 fps timeline instead of when Wi-Fi delivers them, and DLSS output uses intra-refresh, so no more 150-300 KB keyframes clogging the network.\nv0.1.13: switching DLSS on or off no longer breaks the picture: the browser starts a new video decoder for the other stream.\nv0.1.12: DLSS no longer drops half the frames when Wi-Fi delivers them in pairs (two pictures wait for NR instead of one), and that no longer passes for a busy GPU (only the time per frame switches to the direct stream).\nv0.1.11: turning DLSS on during a session that began in the direct stream showed nothing (the decoder had never seen the console's SPS/PPS); it now gets them and restarts on the next keyframe.\nv0.1.10: the direct stream (DLSS off, or GPU busy) shows a picture: keyframes now carry the console's SPS/PPS, which the PS5 sends only once.\nv0.1.9: when another app keeps the GPU busy, the PS5's own stream goes straight to the browser instead of stuttering through DLSS, which comes back once the GPU is free; DLSS off now uses that direct stream too. The status screen clears after a reconnection, and the sound comes back after one.\nv0.1.8: a Rest mode button puts the PS5 to sleep from the app (it opens a short Remote Play session when none is running).\nv0.1.7: fewer lost frames from the PS5 (the network thread no longer waits on the video output, a larger UDP receive buffer, 20 Mb/s from the console instead of 30) and the session reconnects by itself after a crash or while the PS5 still holds the previous one.\nv0.1.6: fixes heavy stutter: the latency guard of 0.1.4 tripped on every keyframe and kept skipping frames; it now waits for about half a second of backlog. The stats line shows how many frames reach your browser.\nv0.1.5: the app notices when you play through the Olares relay (internet) and shows your local address (and a hosts line) for lower latency at home; Safari no longer piles up video decoders after a decoding error (the crash cause), falls back to software decoding when needed, and plays audio in larger chunks.\nv0.1.4: smoother and more responsive. Decoding and DLSS 5 now run in parallel and NVENC takes the frame straight from the GPU path (12.5 ms per frame instead of 15.7, a steady 60 fps); the stream can no longer queue up behind a slow connection (it skips to the next keyframe), which removes the input lag; 15 Mb/s by default. The stats line shows the controller inputs reaching the PS5.\nv0.1.3: fixes \"Ctrl failed to connect\" after pressing Play: the Olares network proxy rewrote the PS5's control connection (TCP 9295), which the console refused. That port now bypasses the proxy; video, audio and DLSS 5 then start within a few seconds.\nv0.1.2: fixes \"Unknown Session Request Error\" when you press Play: PS5 firmware 14.x answers with lower-case HTTP headers, which libchiaki did not read. Tested on a PS5 (firmware 14.40): 60 fps from the console, DLSS 5 at 7.9 ms per frame. New \"Connect a controller\" guide in the app (DualSense on Mac, iPad, iPhone, Vision Pro, Windows or USB), with a live detection check.\nv0.1.1: the interface comes in English, French and Chinese and follows the browser's language; the store listing adds Chinese and French.\nv0.1.0: first release. PS5 Remote Play in the browser, DLSS 5 neural rendering at 1080p (about 8 ms per frame on the RTX 5090M).\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/neuralplayone-bento.png",
         "https://orales-one-market.aamsellem.workers.dev/screenshots/neuralplayone-promo-2.png"
@@ -7220,7 +7676,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "Joue à ta PS5 depuis n'importe quel navigateur de ton réseau, avec le rendu neuronal NVIDIA DLSS 5 appliqué au flux par l'Olares One.\n\n- L'Olares One se connecte à ta PS5 avec le protocole de lecture à distance (libchiaki, de chiaki-ng).\n- Chaque image passe par le rendu neuronal DLSS 5 sur la RTX 5090M (environ 8 ms par image en 1080p), puis par NVENC.\n- Le navigateur affiche le flux avec WebCodecs (Chrome, Edge, Safari, Apple Vision Pro) et renvoie ta manette à la PS5.\n\nDLSS 5 travaille sur l'image finale. Avec un flux propre, il change beaucoup la peau, les cheveux et la lumière : les visages ont l'air photographiés. Il peut aussi réécrire la direction artistique. Le réglage conseillé est intensité ×2 avec le style 1, et un interrupteur ramène l'image d'origine.\n\nConfiguration (une fois) : l'IP de la PS5, une connexion au PlayStation Network et le code à 8 chiffres affiché par la PS5.\nLes poids DLSS 5 ne sont pas fournis : au premier démarrage, l'app les extrait de la version officielle RTX Remix 1.6.1 de NVIDIA (environ 560 Mo).\nL'interface est en anglais, français et chinois, et suit la langue du navigateur.\n",
-            "upgradeDescription": "v0.1.22 : un panneau Réglages qui regroupe toutes les options, avec le trajet de l'image en direct (PS5, One, écran : débit et pertes sur chaque tronçon) ; nouveaux réglages : résolution et cadence demandées à la PS5, les deux débits, débit adaptatif, liaison vidéo, trois profils réseau. Image : les images DLSS reprennent les vraies couleurs de la PS5 (BT.709), l'encodeur répartit mieux ses bits à bas débit, et le 720p de la console est agrandi plus net.\nv0.1.21 : plus de gel quand le Wi‑Fi perd une image de la PS5 (l'image continue depuis une image plus ancienne au lieu d'attendre une image clé), et le débit du flux DLSS s'adapte aux pertes que ton navigateur signale en WebRTC (affiché dans la ligne de stats).\nv0.1.20 : beaucoup moins de décalage en WebRTC : les horodatages de l'image et du son restent calés sur l'horloge réelle (l'horloge vidéo prenait du retard et le navigateur retardait l'affichage pour rester synchro) et le navigateur doit afficher les images sous 60 ms ; débits réduits (15 Mb/s depuis la PS5, 10 Mb/s vers le navigateur) pour le Wi‑Fi du One.\nv0.1.18 : diagnostic WebRTC dans le journal de l'app.\nv0.1.17 : WebRTC plus stable : l'app ne repasse plus au WebSocket à la moindre micro-coupure, l'image repart toujours par le port exposé (elle pouvait partir par un autre port et se figer), et les demandes d'image clé ne sollicitent plus la PS5 quand le DLSS tourne.\nv0.1.16 : le WebRTC démarre vraiment (port UDP 47446 ; Olares 1.12.8 ne transmettait pas le port attribué à l'app), et les navigateurs sans WebCodecs passent par le WebRTC au lieu d'afficher « navigateur non compatible ».\nv0.1.15 : WebRTC : sur ton réseau (ou via le VPN LarePass), l'image et le son arrivent en WebRTC sur UDP, donc un paquet perdu est renvoyé ou sauté au lieu de figer toutes les images derrière lui ; l'app repasse au WebSocket si le WebRTC ne se connecte pas. Ajoute ?rtc=0 à l'adresse pour le couper.\nv0.1.14 : image plus fluide : un interrupteur Lissage (activé par défaut, +20 ms) affiche les images au rythme régulier de la console plutôt qu'au gré du Wi‑Fi, et la sortie DLSS utilise l'intra-refresh, donc plus d'images clés de 150-300 Ko qui encombrent le réseau.\nv0.1.13 : activer ou couper le DLSS ne casse plus l'image : le navigateur démarre un nouveau décodeur vidéo pour l'autre flux.\nv0.1.12 : le DLSS ne jette plus la moitié des images quand le Wi‑Fi les livre par deux (deux images attendent le DLSS au lieu d'une), et ce n'est plus pris pour un GPU occupé (seul le temps par image fait passer en flux direct).\nv0.1.11 : activer le DLSS pendant une session commencée en flux direct n'affichait plus rien (le décodeur n'avait jamais reçu les SPS/PPS de la console) ; il les reçoit et repart sur l'image clé suivante.\nv0.1.10 : le flux direct (DLSS désactivé ou GPU occupé) affiche enfin l'image : les images clés portent les paramètres SPS/PPS que la PS5 n'envoie qu'une fois.\nv0.1.9 : quand une autre app occupe le GPU, le flux de la PS5 part directement au navigateur au lieu de saccader dans le DLSS, qui revient dès que le GPU se libère ; DLSS désactivé utilise aussi ce flux direct. L'écran d'état disparaît après une reconnexion et le son revient.\nv0.1.8 : un bouton « Mettre en veille » met la PS5 en mode veille depuis l'app (il ouvre une courte session Remote Play si aucune n'est en cours).\nv0.1.7 : moins d'images perdues depuis la PS5 (le thread réseau n'attend plus la sortie vidéo, tampon UDP plus grand, 20 Mb/s depuis la console au lieu de 30) et la session se reconnecte toute seule après un plantage ou tant que la PS5 garde la précédente.\nv0.1.6 : corrige les fortes saccades : la protection anti-latence de la 0.1.4 se déclenchait à chaque image clé et sautait des images en boucle ; elle attend maintenant environ une demi-seconde de retard. La ligne de stats montre combien d'images arrivent à ton navigateur.\nv0.1.5 : l'app repère quand tu joues via le relais d'Olares (internet) et affiche ton adresse locale (et une ligne hosts) pour moins de latence à la maison. Safari n'empile plus les décodeurs vidéo après une erreur (la cause des plantages), passe au décodage logiciel si besoin et joue le son par blocs plus grands.\nv0.1.4 : plus fluide et plus réactif. Le décodage et DLSS 5 tournent en parallèle, et NVENC prend l'image directement (12,5 ms par image au lieu de 15,7, 60 i/s stables). Le flux ne peut plus s'accumuler derrière une connexion lente (il saute à l'image clé suivante), ce qui supprime le décalage des commandes. 15 Mb/s par défaut. La ligne de stats affiche les commandes manette qui arrivent à la PS5.\nv0.1.3 : corrige « Ctrl failed to connect » après « Jouer ». Le proxy réseau d'Olares réécrivait la connexion de contrôle avec la PS5 (TCP 9295), que la console refusait. Ce port contourne maintenant le proxy : la vidéo, le son et DLSS 5 démarrent en quelques secondes.\nv0.1.2 : corrige l'erreur « Unknown Session Request Error » au lancement. Le firmware 14.x de la PS5 répond avec des en-têtes HTTP en minuscules, que libchiaki ne lisait pas. Testé sur une PS5 (firmware 14.40) : 60 i/s depuis la console, DLSS 5 à 7,9 ms par image. Nouveau guide « Associer une manette » dans l'app (DualSense sur Mac, iPad, iPhone, Vision Pro, Windows ou en USB), avec la détection en direct.\nv0.1.1 : interface en anglais, français et chinois, choisie selon la langue du navigateur ; fiche du store en chinois et en français.\n"
+            "upgradeDescription": "v0.1.23 : plus rapide et plus fidèle. L'image passe du décodeur au DLSS puis à l'encodeur sans conversion de couleur ni copie complète sur le processeur (environ 15 ms dans le One au lieu de 18 en 1080p). La manette est lue toutes les 4 ms et voyage sur un canal de données WebRTC : un paquet perdu en Wi‑Fi ne retarde plus les commandes suivantes. Nouveau réglage Visages : Fidèles (par défaut) garde la peau et les traits des personnages tels que le jeu les a dessinés, et l'intensité par défaut passe à ×1. En option : HEVC depuis la PS5 (environ deux fois moins de données sur le Wi‑Fi de la console) et AV1 vers l'écran (plus net au même débit). Corrigé : les réglages modifiés avant de lancer une session n'étaient pas enregistrés.\nv0.1.22 : un panneau Réglages qui regroupe toutes les options, avec le trajet de l'image en direct (PS5, One, écran : débit et pertes sur chaque tronçon) ; nouveaux réglages : résolution et cadence demandées à la PS5, les deux débits, débit adaptatif, liaison vidéo, trois profils réseau. Image : les images DLSS reprennent les vraies couleurs de la PS5 (BT.709), l'encodeur répartit mieux ses bits à bas débit, et le 720p de la console est agrandi plus net.\nv0.1.21 : plus de gel quand le Wi‑Fi perd une image de la PS5 (l'image continue depuis une image plus ancienne au lieu d'attendre une image clé), et le débit du flux DLSS s'adapte aux pertes que ton navigateur signale en WebRTC (affiché dans la ligne de stats).\nv0.1.20 : beaucoup moins de décalage en WebRTC : les horodatages de l'image et du son restent calés sur l'horloge réelle (l'horloge vidéo prenait du retard et le navigateur retardait l'affichage pour rester synchro) et le navigateur doit afficher les images sous 60 ms ; débits réduits (15 Mb/s depuis la PS5, 10 Mb/s vers le navigateur) pour le Wi‑Fi du One.\nv0.1.18 : diagnostic WebRTC dans le journal de l'app.\nv0.1.17 : WebRTC plus stable : l'app ne repasse plus au WebSocket à la moindre micro-coupure, l'image repart toujours par le port exposé (elle pouvait partir par un autre port et se figer), et les demandes d'image clé ne sollicitent plus la PS5 quand le DLSS tourne.\nv0.1.16 : le WebRTC démarre vraiment (port UDP 47446 ; Olares 1.12.8 ne transmettait pas le port attribué à l'app), et les navigateurs sans WebCodecs passent par le WebRTC au lieu d'afficher « navigateur non compatible ».\nv0.1.15 : WebRTC : sur ton réseau (ou via le VPN LarePass), l'image et le son arrivent en WebRTC sur UDP, donc un paquet perdu est renvoyé ou sauté au lieu de figer toutes les images derrière lui ; l'app repasse au WebSocket si le WebRTC ne se connecte pas. Ajoute ?rtc=0 à l'adresse pour le couper.\nv0.1.14 : image plus fluide : un interrupteur Lissage (activé par défaut, +20 ms) affiche les images au rythme régulier de la console plutôt qu'au gré du Wi‑Fi, et la sortie DLSS utilise l'intra-refresh, donc plus d'images clés de 150-300 Ko qui encombrent le réseau.\nv0.1.13 : activer ou couper le DLSS ne casse plus l'image : le navigateur démarre un nouveau décodeur vidéo pour l'autre flux.\nv0.1.12 : le DLSS ne jette plus la moitié des images quand le Wi‑Fi les livre par deux (deux images attendent le DLSS au lieu d'une), et ce n'est plus pris pour un GPU occupé (seul le temps par image fait passer en flux direct).\nv0.1.11 : activer le DLSS pendant une session commencée en flux direct n'affichait plus rien (le décodeur n'avait jamais reçu les SPS/PPS de la console) ; il les reçoit et repart sur l'image clé suivante.\nv0.1.10 : le flux direct (DLSS désactivé ou GPU occupé) affiche enfin l'image : les images clés portent les paramètres SPS/PPS que la PS5 n'envoie qu'une fois.\nv0.1.9 : quand une autre app occupe le GPU, le flux de la PS5 part directement au navigateur au lieu de saccader dans le DLSS, qui revient dès que le GPU se libère ; DLSS désactivé utilise aussi ce flux direct. L'écran d'état disparaît après une reconnexion et le son revient.\nv0.1.8 : un bouton « Mettre en veille » met la PS5 en mode veille depuis l'app (il ouvre une courte session Remote Play si aucune n'est en cours).\nv0.1.7 : moins d'images perdues depuis la PS5 (le thread réseau n'attend plus la sortie vidéo, tampon UDP plus grand, 20 Mb/s depuis la console au lieu de 30) et la session se reconnecte toute seule après un plantage ou tant que la PS5 garde la précédente.\nv0.1.6 : corrige les fortes saccades : la protection anti-latence de la 0.1.4 se déclenchait à chaque image clé et sautait des images en boucle ; elle attend maintenant environ une demi-seconde de retard. La ligne de stats montre combien d'images arrivent à ton navigateur.\nv0.1.5 : l'app repère quand tu joues via le relais d'Olares (internet) et affiche ton adresse locale (et une ligne hosts) pour moins de latence à la maison. Safari n'empile plus les décodeurs vidéo après une erreur (la cause des plantages), passe au décodage logiciel si besoin et joue le son par blocs plus grands.\nv0.1.4 : plus fluide et plus réactif. Le décodage et DLSS 5 tournent en parallèle, et NVENC prend l'image directement (12,5 ms par image au lieu de 15,7, 60 i/s stables). Le flux ne peut plus s'accumuler derrière une connexion lente (il saute à l'image clé suivante), ce qui supprime le décalage des commandes. 15 Mb/s par défaut. La ligne de stats affiche les commandes manette qui arrivent à la PS5.\nv0.1.3 : corrige « Ctrl failed to connect » après « Jouer ». Le proxy réseau d'Olares réécrivait la connexion de contrôle avec la PS5 (TCP 9295), que la console refusait. Ce port contourne maintenant le proxy : la vidéo, le son et DLSS 5 démarrent en quelques secondes.\nv0.1.2 : corrige l'erreur « Unknown Session Request Error » au lancement. Le firmware 14.x de la PS5 répond avec des en-têtes HTTP en minuscules, que libchiaki ne lisait pas. Testé sur une PS5 (firmware 14.40) : 60 i/s depuis la console, DLSS 5 à 7,9 ms par image. Nouveau guide « Associer une manette » dans l'app (DualSense sur Mac, iPad, iPhone, Vision Pro, Windows ou en USB), avec la détection en direct.\nv0.1.1 : interface en anglais, français et chinois, choisie selon la langue du navigateur ; fiche du store en chinois et en français.\n"
           }
         },
         "zh-CN": {
@@ -7231,7 +7687,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "在家中网络里的任何浏览器上畅玩你的 PS5，Olares One 会对串流画面实时应用 NVIDIA DLSS 5 神经渲染。\n\n- Olares One 通过遥控游玩协议连接你的 PS5（基于 chiaki-ng 的 libchiaki）。\n- 每一帧都在 RTX 5090M 上经过 DLSS 5 神经渲染（1080p 每帧约 8 毫秒），再由 NVENC 编码。\n- 浏览器通过 WebCodecs 播放画面（Chrome、Edge、Safari、Apple Vision Pro），并把你的手柄操作传回 PS5。\n\nDLSS 5 只处理最终画面。在清晰的串流中，它会大幅改变皮肤、头发和光照，人物看起来就像照片；它也可能改变原作的美术风格。推荐使用强度 ×2 搭配风格 1，一键即可切回原始画面。\n\n首次设置：PS5 的 IP 地址、登录 PlayStation Network，以及 PS5 上显示的 8 位配对码。\n应用不包含 DLSS 5 权重：首次启动时会从 NVIDIA 官方 RTX Remix 1.6.1 发行版（约 560 MB）中提取。\n界面支持中文、英文和法文，会根据浏览器语言自动切换。\n",
-            "upgradeDescription": "v0.1.22：新增“设置”面板，集中所有选项，并实时显示画面路径（PS5、One、屏幕：每段的码率与丢失）；新设置：向 PS5 请求的分辨率和帧率、两段码率、自适应码率、视频链路、三个网络预设。画面：DLSS 画面使用 PS5 的真实色彩（BT.709），低码率下编码器分配更合理，主机 720p 画面放大更清晰。\nv0.1.21：Wi‑Fi 丢失 PS5 画面帧时不再卡住（从更早的帧继续，而不是等待关键帧）；DLSS 视频流码率会根据浏览器通过 WebRTC 上报的丢包自动调整（显示在统计栏）。\nv0.1.20：WebRTC 延迟大幅降低：音视频时间戳始终对齐真实时钟（之前视频时钟落后，浏览器为保持同步而延迟播放），并要求浏览器在 60 毫秒内显示画面；降低码率（PS5 端 15 Mb/s，浏览器端 10 Mb/s）以减轻 One 的 Wi‑Fi 负担。\nv0.1.18：应用日志中加入 WebRTC 诊断信息。\nv0.1.17：WebRTC 更稳定：短暂网络波动不再切回 WebSocket；媒体始终从开放端口返回（之前可能走其他端口而卡住）；DLSS 运行时请求关键帧不再让 PS5 发送。\nv0.1.16：WebRTC 现在会真正启用（UDP 端口 47446；Olares 1.12.8 未把分配的端口传给应用），没有 WebCodecs 的浏览器改用 WebRTC 播放，不再提示“浏览器不兼容”。\nv0.1.15：WebRTC：在本地网络（或通过 LarePass VPN）中，画面和声音改用基于 UDP 的 WebRTC 传输，丢包会被重传或跳过，不再卡住后续所有画面；无法建立 WebRTC 时自动回退到 WebSocket。在地址后加 ?rtc=0 可关闭。\nv0.1.14：画面更流畅：新增“平滑”开关（默认开启，延迟增加约 20 毫秒），按主机稳定的 60 帧节奏显示画面，不再随 Wi‑Fi 抖动；DLSS 输出改用帧内刷新，不再有占满网络的 150-300 KB 关键帧。\nv0.1.13：开关 DLSS 不再导致画面中断：浏览器会为切换后的视频流新建解码器。\nv0.1.12：Wi‑Fi 成对送达画面时，DLSS 不再丢掉一半帧（改为两帧排队等待 DLSS），也不再误判为 GPU 繁忙（仅按单帧耗时切换到直连画面）。\nv0.1.11：以直连画面开始的会话中开启 DLSS 后不再黑屏（解码器此前从未收到 PS5 的 SPS/PPS），现在会在下一个关键帧恢复。\nv0.1.10：直连画面（关闭 DLSS 或 GPU 繁忙时）现在可以正常显示：关键帧会附带 PS5 只发送一次的 SPS/PPS。\nv0.1.9：其他应用占满 GPU 时，PS5 原始画面直接发送到浏览器，不再经过 DLSS 卡顿，GPU 空闲后自动恢复 DLSS；关闭 DLSS 时同样使用直连画面。重新连接后状态界面会自动消失，声音也会恢复。\nv0.1.8：新增“进入待机”按钮，可在应用内让 PS5 进入待机模式（未在游玩时会先建立一个短暂的远程游玩会话）。\nv0.1.7：减少来自 PS5 的丢帧（网络线程不再等待视频输出，更大的 UDP 接收缓冲区，主机码率由 30 Mb/s 降为 20 Mb/s）；崩溃后或 PS5 仍占用上一个会话时会自动重新连接。\nv0.1.6：修复严重卡顿：0.1.4 的防延迟机制在每个关键帧都会触发并不断跳帧；现在要积压约半秒才会触发。统计栏会显示有多少帧到达你的浏览器。\nv0.1.5：当你通过 Olares 中继（互联网）游玩时，应用会提示并给出本地地址（以及 hosts 配置行），在家可降低延迟；修复 Safari 在解码出错后不断创建解码器导致崩溃的问题，必要时改用软件解码，并以更大的块播放声音。\nv0.1.4：画面更流畅、响应更快。解码与 DLSS 5 并行运行，NVENC 直接读取 GPU 处理后的画面（每帧 12.5 毫秒，原为 15.7 毫秒，稳定 60 帧/秒）；网络较慢时串流不再积压（直接跳到下一个关键帧），消除了操作延迟；默认码率 15 Mb/s。统计栏会显示传到 PS5 的手柄输入。\nv0.1.3：修复点击“开始游玩”后出现的 “Ctrl failed to connect”。Olares 的网络代理改写了与 PS5 的控制连接（TCP 9295），导致主机拒绝连接。该端口现已绕过代理，视频、声音和 DLSS 5 会在几秒内开始。\nv0.1.2：修复点击“开始游玩”时出现的 “Unknown Session Request Error”。PS5 14.x 固件返回小写的 HTTP 头，libchiaki 之前无法识别。已在 PS5（固件 14.40）上测试：主机输出 60 帧/秒，DLSS 5 每帧 7.9 毫秒。应用内新增“连接手柄”指南（Mac、iPad、iPhone、Vision Pro、Windows 或 USB 连接 DualSense），并实时显示手柄检测状态。\nv0.1.1：界面支持英文、法文和中文，并根据浏览器语言自动切换；商店介绍新增中文和法文。\n"
+            "upgradeDescription": "v0.1.23：更快、更忠实。画面从解码器到 DLSS 再到编码器，不再在 CPU 上做色彩转换和整帧拷贝（1080p 下 One 内约 15 毫秒，此前约 18 毫秒）。手柄每 4 毫秒读取一次，并通过 WebRTC 数据通道发送，Wi‑Fi 丢包不再拖慢后续操作。新增“面部”设置：“忠实”（默认）保留游戏原本的肤色和五官，默认强度改为 ×1。可选：PS5 使用 HEVC（主机 Wi‑Fi 数据量约减半），发送到屏幕使用 AV1（相同码率下更清晰）。修复：开始会话前修改的设置未被保存。\nv0.1.22：新增“设置”面板，集中所有选项，并实时显示画面路径（PS5、One、屏幕：每段的码率与丢失）；新设置：向 PS5 请求的分辨率和帧率、两段码率、自适应码率、视频链路、三个网络预设。画面：DLSS 画面使用 PS5 的真实色彩（BT.709），低码率下编码器分配更合理，主机 720p 画面放大更清晰。\nv0.1.21：Wi‑Fi 丢失 PS5 画面帧时不再卡住（从更早的帧继续，而不是等待关键帧）；DLSS 视频流码率会根据浏览器通过 WebRTC 上报的丢包自动调整（显示在统计栏）。\nv0.1.20：WebRTC 延迟大幅降低：音视频时间戳始终对齐真实时钟（之前视频时钟落后，浏览器为保持同步而延迟播放），并要求浏览器在 60 毫秒内显示画面；降低码率（PS5 端 15 Mb/s，浏览器端 10 Mb/s）以减轻 One 的 Wi‑Fi 负担。\nv0.1.18：应用日志中加入 WebRTC 诊断信息。\nv0.1.17：WebRTC 更稳定：短暂网络波动不再切回 WebSocket；媒体始终从开放端口返回（之前可能走其他端口而卡住）；DLSS 运行时请求关键帧不再让 PS5 发送。\nv0.1.16：WebRTC 现在会真正启用（UDP 端口 47446；Olares 1.12.8 未把分配的端口传给应用），没有 WebCodecs 的浏览器改用 WebRTC 播放，不再提示“浏览器不兼容”。\nv0.1.15：WebRTC：在本地网络（或通过 LarePass VPN）中，画面和声音改用基于 UDP 的 WebRTC 传输，丢包会被重传或跳过，不再卡住后续所有画面；无法建立 WebRTC 时自动回退到 WebSocket。在地址后加 ?rtc=0 可关闭。\nv0.1.14：画面更流畅：新增“平滑”开关（默认开启，延迟增加约 20 毫秒），按主机稳定的 60 帧节奏显示画面，不再随 Wi‑Fi 抖动；DLSS 输出改用帧内刷新，不再有占满网络的 150-300 KB 关键帧。\nv0.1.13：开关 DLSS 不再导致画面中断：浏览器会为切换后的视频流新建解码器。\nv0.1.12：Wi‑Fi 成对送达画面时，DLSS 不再丢掉一半帧（改为两帧排队等待 DLSS），也不再误判为 GPU 繁忙（仅按单帧耗时切换到直连画面）。\nv0.1.11：以直连画面开始的会话中开启 DLSS 后不再黑屏（解码器此前从未收到 PS5 的 SPS/PPS），现在会在下一个关键帧恢复。\nv0.1.10：直连画面（关闭 DLSS 或 GPU 繁忙时）现在可以正常显示：关键帧会附带 PS5 只发送一次的 SPS/PPS。\nv0.1.9：其他应用占满 GPU 时，PS5 原始画面直接发送到浏览器，不再经过 DLSS 卡顿，GPU 空闲后自动恢复 DLSS；关闭 DLSS 时同样使用直连画面。重新连接后状态界面会自动消失，声音也会恢复。\nv0.1.8：新增“进入待机”按钮，可在应用内让 PS5 进入待机模式（未在游玩时会先建立一个短暂的远程游玩会话）。\nv0.1.7：减少来自 PS5 的丢帧（网络线程不再等待视频输出，更大的 UDP 接收缓冲区，主机码率由 30 Mb/s 降为 20 Mb/s）；崩溃后或 PS5 仍占用上一个会话时会自动重新连接。\nv0.1.6：修复严重卡顿：0.1.4 的防延迟机制在每个关键帧都会触发并不断跳帧；现在要积压约半秒才会触发。统计栏会显示有多少帧到达你的浏览器。\nv0.1.5：当你通过 Olares 中继（互联网）游玩时，应用会提示并给出本地地址（以及 hosts 配置行），在家可降低延迟；修复 Safari 在解码出错后不断创建解码器导致崩溃的问题，必要时改用软件解码，并以更大的块播放声音。\nv0.1.4：画面更流畅、响应更快。解码与 DLSS 5 并行运行，NVENC 直接读取 GPU 处理后的画面（每帧 12.5 毫秒，原为 15.7 毫秒，稳定 60 帧/秒）；网络较慢时串流不再积压（直接跳到下一个关键帧），消除了操作延迟；默认码率 15 Mb/s。统计栏会显示传到 PS5 的手柄输入。\nv0.1.3：修复点击“开始游玩”后出现的 “Ctrl failed to connect”。Olares 的网络代理改写了与 PS5 的控制连接（TCP 9295），导致主机拒绝连接。该端口现已绕过代理，视频、声音和 DLSS 5 会在几秒内开始。\nv0.1.2：修复点击“开始游玩”时出现的 “Unknown Session Request Error”。PS5 14.x 固件返回小写的 HTTP 头，libchiaki 之前无法识别。已在 PS5（固件 14.40）上测试：主机输出 60 帧/秒，DLSS 5 每帧 7.9 毫秒。应用内新增“连接手柄”指南（Mac、iPad、iPhone、Vision Pro、Windows 或 USB 连接 DualSense），并实时显示手柄检测状态。\nv0.1.1：界面支持英文、法文和中文，并根据浏览器语言自动切换；商店介绍新增中文和法文。\n"
           }
         }
       },
@@ -7244,9 +7700,9 @@
       "versionHistory": [
         {
           "appName": "neuralplayone",
-          "version": "0.1.22",
-          "versionName": "0.1.22",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "version": "0.1.23",
+          "versionName": "0.1.23",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7256,7 +7712,7 @@
         "fp8"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -7373,7 +7829,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7383,7 +7839,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -7500,7 +7956,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7510,7 +7966,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -7627,7 +8083,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7637,7 +8093,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -7754,7 +8210,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7764,7 +8220,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -7890,7 +8346,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7900,7 +8356,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -8017,7 +8473,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8027,7 +8483,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -8144,7 +8600,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8154,7 +8610,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -8280,7 +8736,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8290,7 +8746,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -8437,7 +8893,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8447,7 +8903,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -8577,7 +9033,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8587,7 +9043,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -8721,7 +9177,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8731,7 +9187,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -8865,7 +9321,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8875,7 +9331,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -9009,7 +9465,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9019,7 +9475,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -9136,7 +9592,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9146,7 +9602,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -9263,7 +9719,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9273,7 +9729,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -9399,7 +9855,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9409,7 +9865,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -9526,7 +9982,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9536,7 +9992,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -9653,7 +10109,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9663,7 +10119,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -9780,7 +10236,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-08T16:15:23.802000000Z",
+          "mergedAt": "2026-12-10T13:28:30.600000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9790,12 +10246,14 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-08T16:15:23.802000000Z"
+      "updated_at": "2026-12-10T13:28:30.600000000Z"
     }
   },
   "latest": [
     "neuralplayone",
     "aerisstudio",
+    "anaelithdeepseekmaster",
+    "anaelithdeepseekworker",
     "lfm3omnione",
     "llamacpplfm3one",
     "stratadscoderone",
@@ -9862,229 +10320,238 @@
       "rank": 2
     },
     {
-      "appId": "lfm3omnione",
+      "appId": "anaelithdeepseekmaster",
       "rank": 3
     },
     {
-      "appId": "llamacpplfm3one",
+      "appId": "anaelithdeepseekworker",
       "rank": 4
     },
     {
-      "appId": "stratadscoderone",
+      "appId": "lfm3omnione",
       "rank": 5
     },
     {
-      "appId": "stratanextone",
+      "appId": "llamacpplfm3one",
       "rank": 6
     },
     {
-      "appId": "basaltgemma426ba4bone",
+      "appId": "stratadscoderone",
       "rank": 7
     },
     {
-      "appId": "basaltinkling2unbound",
+      "appId": "stratanextone",
       "rank": 8
     },
     {
-      "appId": "basaltqwen3827bone",
+      "appId": "basaltgemma426ba4bone",
       "rank": 9
     },
     {
-      "appId": "basaltqwen435ba3bone",
+      "appId": "basaltinkling2unbound",
       "rank": 10
     },
     {
-      "appId": "basaltinkling2one",
+      "appId": "basaltqwen3827bone",
       "rank": 11
     },
     {
-      "appId": "deepseekharnessone",
+      "appId": "basaltqwen435ba3bone",
       "rank": 12
     },
     {
-      "appId": "llamacppgemma412blcone",
+      "appId": "basaltinkling2one",
       "rank": 13
     },
     {
-      "appId": "llamacppgemma412bone",
+      "appId": "deepseekharnessone",
       "rank": 14
     },
     {
-      "appId": "llamacppgemma426ba4bone",
+      "appId": "llamacppgemma412blcone",
       "rank": 15
     },
     {
-      "appId": "qwen3ttstone",
+      "appId": "llamacppgemma412bone",
       "rank": 16
     },
     {
-      "appId": "racka4bhuone",
+      "appId": "llamacppgemma426ba4bone",
       "rank": 17
     },
     {
-      "appId": "basaltqwen4uncensoredone",
+      "appId": "qwen3ttstone",
       "rank": 18
     },
     {
-      "appId": "exl3qwen35a3bone",
+      "appId": "racka4bhuone",
       "rank": 19
     },
     {
-      "appId": "llamacppcodernextq4one",
+      "appId": "basaltqwen4uncensoredone",
       "rank": 20
     },
     {
-      "appId": "llamacppqwen36a3bdflashone",
+      "appId": "exl3qwen35a3bone",
       "rank": 21
     },
     {
-      "appId": "llamacppqwen36abliteratedone",
+      "appId": "llamacppcodernextq4one",
       "rank": 22
     },
     {
-      "appId": "llamacppqwen36beellamaone",
+      "appId": "llamacppqwen36a3bdflashone",
       "rank": 23
     },
     {
-      "appId": "llamacppqwen36dflashone",
+      "appId": "llamacppqwen36abliteratedone",
       "rank": 24
     },
     {
-      "appId": "llamacppqwen36heretic27bone",
+      "appId": "llamacppqwen36beellamaone",
       "rank": 25
     },
     {
-      "appId": "llamacppqwen36mtpone",
+      "appId": "llamacppqwen36dflashone",
       "rank": 26
     },
     {
-      "appId": "nemotrondiffusion14bone",
+      "appId": "llamacppqwen36heretic27bone",
       "rank": 27
     },
     {
-      "appId": "nemotronlabselastic30bnvfp4one",
+      "appId": "llamacppqwen36mtpone",
       "rank": 28
     },
     {
-      "appId": "qwen36beellamavisionone",
+      "appId": "nemotrondiffusion14bone",
       "rank": 29
     },
     {
-      "appId": "vllmgemma426ba4babliteratedone",
+      "appId": "nemotronlabselastic30bnvfp4one",
       "rank": 30
     },
     {
-      "appId": "vllmgemma426ba4bvisionone",
+      "appId": "qwen36beellamavisionone",
       "rank": 31
     },
     {
-      "appId": "vllmgemma4dflashone",
+      "appId": "vllmgemma426ba4babliteratedone",
       "rank": 32
     },
     {
-      "appId": "vllmgemma4e4bone",
+      "appId": "vllmgemma426ba4bvisionone",
       "rank": 33
     },
     {
-      "appId": "vllmqwen3527bone",
+      "appId": "vllmgemma4dflashone",
       "rank": 34
     },
     {
-      "appId": "vllmvoxtral3bone",
+      "appId": "vllmgemma4e4bone",
       "rank": 35
     },
     {
-      "appId": "vllmvoxtralrt4bone",
+      "appId": "vllmqwen3527bone",
       "rank": 36
     },
     {
-      "appId": "vllmvoxtraltts4bone",
+      "appId": "vllmvoxtral3bone",
       "rank": 37
     },
     {
-      "appId": "llamacppqwen35iq4one",
+      "appId": "vllmvoxtralrt4bone",
       "rank": 38
     },
     {
-      "appId": "cascade230a3bone",
+      "appId": "vllmvoxtraltts4bone",
       "rank": 39
     },
     {
-      "appId": "devstralsmallone",
+      "appId": "llamacppqwen35iq4one",
       "rank": 40
     },
     {
-      "appId": "gemma426ba4bone",
+      "appId": "cascade230a3bone",
       "rank": 41
     },
     {
-      "appId": "gemma4e2bone",
+      "appId": "devstralsmallone",
       "rank": 42
     },
     {
-      "appId": "llamacppglm47flash",
+      "appId": "gemma426ba4bone",
       "rank": 43
     },
     {
-      "appId": "llamacppnemotron30a3bone",
+      "appId": "gemma4e2bone",
       "rank": 44
     },
     {
-      "appId": "llamacppqwen35a3bone",
+      "appId": "llamacppglm47flash",
       "rank": 45
     },
     {
-      "appId": "nemotron3nano4bone",
+      "appId": "llamacppnemotron30a3bone",
       "rank": 46
     },
     {
-      "appId": "qwen35a3bvisionone",
+      "appId": "llamacppqwen35a3bone",
       "rank": 47
     },
     {
-      "appId": "qwen35iq4visionone",
+      "appId": "nemotron3nano4bone",
       "rank": 48
     },
     {
-      "appId": "qwen36a3bvisionone",
+      "appId": "qwen35a3bvisionone",
       "rank": 49
     },
     {
-      "appId": "qwen3coder30a3bone",
+      "appId": "qwen35iq4visionone",
       "rank": 50
     },
     {
-      "appId": "acestepxlone",
+      "appId": "qwen36a3bvisionone",
       "rank": 51
     },
     {
-      "appId": "llamacppcodernext40bone",
+      "appId": "qwen3coder30a3bone",
       "rank": 52
     },
     {
-      "appId": "llamacppgemma4audione",
+      "appId": "acestepxlone",
       "rank": 53
     },
     {
-      "appId": "omnivoiceone",
+      "appId": "llamacppcodernext40bone",
       "rank": 54
     },
     {
-      "appId": "basaltqwen38one",
+      "appId": "llamacppgemma4audione",
       "rank": 55
     },
     {
-      "appId": "llamacppqwen36a3bone",
+      "appId": "omnivoiceone",
       "rank": 56
     },
     {
-      "appId": "vllmqwen36turbo27bone",
+      "appId": "basaltqwen38one",
       "rank": 57
+    },
+    {
+      "appId": "llamacppqwen36a3bone",
+      "rank": 58
+    },
+    {
+      "appId": "vllmqwen36turbo27bone",
+      "rank": 59
     }
   ],
   "categories": [
     "Chat & Agents",
     "Coding",
+    "Multi-Device",
     "Light Models",
     "Voice & Audio",
     "Creative",

@@ -1,0 +1,19 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: deepseek
+size_label: "Duo"
+badge: anaelith
+hero:
+  value: "x5"
+  label: "one model on two Olares Ones, against one alone"
+  sub: "speed"
+specs:
+  - { label: "context", value: "1M", sub: "one million tokens" }
+  - { label: "speed", value: "62 t/s", sub: "conversation, 176+ on code edits" }
+  - { label: "model", value: "299 GB", sub: "half on each One" }
+capabilities:
+  tool_calling: true
+  vision:       false
+  audio:        false
+  mtp:          { enabled: true, title: "DSpark", label: "block drafter" }
+stack: "anaelith 0.7.2 · DeepSeek-V4.1-Flash STQ · master + worker over Thunderbolt · Olares Router"

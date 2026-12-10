@@ -294,7 +294,7 @@ for (const [id, app] of Object.entries(apps)) {
 
 // Sidebar order: the store's own categories first, Archive (superseded apps, still installable) last; any other name
 // after them, alphabetically.
-const CATEGORY_ORDER = ['Chat & Agents', 'Coding', 'Light Models', 'Voice & Audio', 'Creative', 'Games', 'Uncensored', 'Experimental', 'Archive'];
+const CATEGORY_ORDER = ['Chat & Agents', 'Coding', 'Multi-Device', 'Light Models', 'Voice & Audio', 'Creative', 'Games', 'Uncensored', 'Experimental', 'Archive'];
 const rank = (c) => (CATEGORY_ORDER.includes(c) ? CATEGORY_ORDER.indexOf(c) : CATEGORY_ORDER.length - 0.5);
 const allCategories = Array.from(categorySet).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 

@@ -1,0 +1,15 @@
+admin: ""
+bfl:
+  username: ""
+userspace:
+  appCache: ""
+domain:
+  anaelithdeepseekworker: ""
+olaresEnv:
+  MODEL_FILE: ""
+  ENGINE_ARGS: ""
+  HF_ENDPOINT: ""
+  HF_TOKEN: ""
+workloads:
+  anaelithdeepseekworker:
+    replicaCount: 1

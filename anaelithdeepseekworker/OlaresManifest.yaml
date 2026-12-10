@@ -1,0 +1,129 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+
+workloadReplicas:
+  anaelithdeepseekworker: 1
+
+metadata:
+  name: anaelithdeepseekworker
+  icon: https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png
+  description: "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side."
+  appid: anaelithdeepseekworker
+  title: Anaelith DeepSeek Duo Worker
+  version: '1.0.0'
+  categories:
+    - Multi-Device
+  tags:
+    - llm
+entrances:
+  - name: anaelithdeepseekworker
+    port: 8080
+    host: anaelithdeepseekworker
+    title: DeepSeek Duo Worker
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png
+    openMethod: window
+    authLevel: internal
+ports:   # the link from the master: the first One connects to this One's Thunderbolt address on exposePort
+  - name: link
+    host: anaelithdeepseekworker-link
+    port: 8092
+    protocol: tcp
+    exposePort: 48092
+spec:
+  versionName: '0.7.2-anaelith.24'
+  upgradeDescription: |
+    v1.0.0: first release, on anaelith 0.7.2-anaelith.24.
+  fullDescription: |
+    DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo
+    Master on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers
+    20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install
+    this app on the second One, the master on the first.
+
+    **What you need**
+    - a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2
+      on this one by default; set by hand for now, see the anaelith docs). The master reaches this app at this One's
+      Thunderbolt address, port 48092.
+    - the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs
+      15 to 20 % of the speed and doubles the time to read a prompt
+    - the same context and the same number of conversations in both apps' settings (--context and --max-running)
+    - about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60
+      to 84 GB of RAM
+
+    **Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and
+    leaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master
+    downloads: closer to the original model by its author's measures (same first choice as the full-precision model
+    for 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master
+    keeps its pack either way: its layers are the same in both.
+
+    Measured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a
+    conversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt
+    read in 35 s, a 1,048,576-token context for 1 GB of VRAM.
+
+    This app has one page, its status: the download, then the engine waiting for the master. The first start
+    downloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One
+    first.
+
+  developer: aamsellem
+  website: https://github.com/aamsellem/olares-one-market
+  sourceCode: https://github.com/aamsellem/anaelith
+  submitter: aamsellem
+  locale:
+    - en-US
+  license:
+    - text: MIT (anaelith, Basalt)
+      url: https://github.com/aamsellem/anaelith/blob/one/LICENSE
+    - text: MIT (model, pack)
+      url: https://huggingface.co/florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt
+  supportArch:
+    - amd64
+  accelerator:
+    - mode: nvidia
+      supportMultiCard: false
+      supportMultiNodes: false
+      requiredCpu: "4"
+      limitedCpu: "22"
+      requiredMemory: 62Gi
+      limitedMemory: 90Gi
+      requiredDisk: 50Gi
+      limitedDisk: 60Gi
+      requiredGPUMemory: 20Gi
+      limitedGPUMemory: 23Gi
+permission:
+  appCache: true
+options:
+  mobileSupported: true
+  dependencies:
+    - name: olares
+      version: '>=1.12.7-0'
+      type: system
+envs:
+  - envName: MODEL_FILE
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt"
+    description: "The pack this One runs. The lighter one is the fastest; the other is the master's own, closer to the original model and about 20 % slower. Changing it downloads the other pack (254 or 279 GB)."
+    options:
+      - title: Lighter and faster - 1.75 bpw - 254 GB
+        value: "DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt"
+      - title: Closer to the original - 2.7 bpw - 279 GB
+        value: "DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt"
+  - envName: ENGINE_ARGS
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "--context 1048576 --max-running 1"
+    description: "Options of the engine. --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the master app's settings."
+  - envName: HF_ENDPOINT
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_SERVICE
+  - envName: HF_TOKEN
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_TOKEN

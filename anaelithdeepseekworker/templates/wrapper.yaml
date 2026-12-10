@@ -1,0 +1,74 @@
+# The worker's start: its pack (downloaded once into the app's cache), a status page, then the engine, which listens
+# for the master on port 8092.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: worker-wrapper
+  namespace: "{{ .Release.Namespace }}"
+data:
+  worker.sh: |
+    #!/bin/bash
+    set -u
+    ulimit -c 0   # no core dump: one of this engine is the size of its memory, 55 GiB and more
+    REPO=florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt
+    REV=e4e73980cd0ff22008cfaa18cfa9fe6177437d56
+    FILE=${MODEL_FILE:-DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt}
+    case "$FILE" in
+      DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt) BYTES=272827984796 ;;
+      DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt) BYTES=299279363057 ;;
+      *) echo "[worker] MODEL_FILE $FILE: not one of the two packs"; exit 1 ;;
+    esac
+    MODELS=/data/models
+    PACK=$MODELS/$FILE
+    mkdir -p "$MODELS" /data/logs /tmp/www
+    page() {   # the status page: one line of state, and the engine's last lines when it runs
+      { echo "<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=5><title>DeepSeek Duo Worker</title>"
+        echo "<body style='font:15px system-ui;max-width:46rem;margin:2rem auto;padding:0 1rem'><h3>Anaelith DeepSeek Duo Worker</h3>"
+        echo "<p>$1</p><pre style='white-space:pre-wrap;font-size:12px'>"
+        [ -f /data/logs/worker.err ] && grep -v 'basalt load:' /data/logs/worker.err | tail -12 | sed 's/&/\&amp;/g; s/</\&lt;/g'
+        echo "</pre>"; } > /tmp/www/index.html.new && mv /tmp/www/index.html.new /tmp/www/index.html
+    }
+    page "Starting."
+    /opt/basalt/.venv/bin/python3 -m http.server 8080 --directory /tmp/www > /dev/null 2>&1 &
+
+    size() { stat -c %s "$1" 2>/dev/null || echo 0; }
+    if [ "$(size "$PACK")" != "$BYTES" ]; then
+      url="${HF_ENDPOINT:-https://huggingface.co}/$REPO/resolve/$REV/$FILE"
+      auth=()
+      [ -n "${HF_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $HF_TOKEN")
+      ( while [ ! -f "$PACK" ] || [ "$(size "$PACK")" != "$BYTES" ]; do
+          got=$(size "$PACK.part")
+          page "Downloading $FILE: $((got / 1073741824)) of $((BYTES / 1073741824)) GiB."
+          sleep 5
+        done ) &
+      watcher=$!
+      until [ "$(size "$PACK.part")" = "$BYTES" ]; do
+        curl -L -C - --fail --retry 20 --retry-delay 10 -sS "${auth[@]}" -o "$PACK.part" "$url" || { echo "[worker] the download stopped, trying again in 30 s"; sleep 30; }
+      done
+      mv "$PACK.part" "$PACK"
+      kill "$watcher" 2>/dev/null
+      # the other pack is another 254 to 279 GB: it goes once this one is whole
+      for other in "$MODELS"/*.basalt; do [ "$other" != "$PACK" ] && rm -f "$other" "$other.part"; done
+    fi
+
+    # ENGINE_ARGS as the engine takes them: --context is its --max-context
+    args=$(printf '%s' "${ENGINE_ARGS:---context 1048576 --max-running 1}" | sed 's/--context\([ =]\)/--max-context\1/g')
+    # the card may still be held for a moment by the engine of the pod before this one
+    for i in $(seq 1 30); do
+      used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -1)
+      [ -z "$used" ] || [ "$used" -lt 1500 ] && break
+      sleep 2
+    done
+    ( while true; do
+        if grep -q 'node worker ready' /data/logs/worker.out 2>/dev/null; then page "Running: layers 20 to 39 of $FILE, waiting for the master on port 8092 (exposed on 48092)."
+        else page "Loading $FILE."; fi
+        sleep 5
+      done ) &
+    # the engine reads commands on its input: a pipe this shell keeps open, so the engine is the container's process and
+    # its end is the container's (Olares starts it again)
+    rm -f /tmp/engine.in && mkfifo /tmp/engine.in
+    exec 3<> /tmp/engine.in
+    cd /opt/basalt
+    export LD_LIBRARY_PATH=/usr/local/cuda/lib64:${LD_LIBRARY_PATH:-}
+    # shellcheck disable=SC2086
+    exec /opt/basalt/bin/basalt --serve --model "$PACK" $args --node-role worker --node-listen 0.0.0.0:8092 <&3 > /data/logs/worker.out 2> /data/logs/worker.err

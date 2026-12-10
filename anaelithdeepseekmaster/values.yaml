@@ -1,0 +1,24 @@
+admin: ""
+bfl:
+  username: ""
+userspace:
+  appCache: ""
+  appCommon: ""
+domain:
+  basaltconsole: ""
+  basaltchat: ""
+olaresEnv:
+  MODEL_SOURCE: ""
+  MODEL_NAME: ""
+  MODEL_MODE: ""
+  MODEL_SUPPORTS: ""
+  MODEL_REASONING_EFFORT: ""
+  ENGINE_ARGS: ""
+  LOG_LEVEL: ""
+  HF_ENDPOINT: ""
+  HF_TOKEN: ""
+workloads:
+  anaelithdeepseekmaster:
+    replicaCount: 1
+  llminit:
+    replicaCount: 1

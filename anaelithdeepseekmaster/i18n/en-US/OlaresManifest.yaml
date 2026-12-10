@@ -1,0 +1,48 @@
+metadata:
+  title: Anaelith DeepSeek Duo Master
+  description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
+
+spec:
+  upgradeDescription: |
+    v1.0.0: first release, on anaelith 0.7.2-anaelith.24.
+  fullDescription: |
+    DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)
+    leaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in
+    two: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith
+    DeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half
+    of the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a
+    Thunderbolt cable.
+
+    **What you need**
+    - two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side
+      (10.0.0.1 on this One and 10.0.0.2 on the second by default; set by hand for now, see the anaelith docs)
+    - Anaelith DeepSeek Duo Worker installed and running on the second One, with the same context and the same number
+      of conversations as here
+    - the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs
+      15 to 20 % of the speed and doubles the time to read a prompt
+    - about 300 GB free on each One for the pack
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your
+    Olares then reach it through Router with no key.
+
+    Measured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):
+    - a conversation: 62 to 64 tokens a second; one One alone: 11
+    - a code edit (the model returns a file with one change): 176 to 194 tokens a second
+    - a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s
+    - with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in
+      conversation, 84 on structured output
+    - a 1,048,576-token context costs 1 GB of VRAM on each One
+
+    The engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is
+    florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on
+    layers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that
+    repository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
+    chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:
+    `aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.
+
+    One conversation at a time by default (--max-running 1): that is when the master prepares the next window while
+    the worker checks the current one, on copied text. With --max-running 2 or more on both apps, several
+    conversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.
