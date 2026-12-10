@@ -41,7 +41,7 @@ spec:
               name: data
       containers:
         - name: worker
-          image: "docker.io/aamsellem/basalt:0.7.2-anaelith.24-cuda13"
+          image: "docker.io/aamsellem/basalt:0.7.2-anaelith.25-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/wrappers/worker.sh"]
           securityContext:

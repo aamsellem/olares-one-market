@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.0'
+  version: '1.0.1'
   categories:
     - Multi-Device
   tags:
@@ -42,9 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.2-anaelith.24'
+  versionName: '0.7.2-anaelith.25'
   upgradeDescription: |
-    v1.0.0: first release, on anaelith 0.7.2-anaelith.24.
+    v1.0.1: anaelith 0.7.2-anaelith.25. Fixes the engine stopping with 'the masked draw failed' when a tool call or the script filter asked for a token to be drawn again (seen with agents). Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)
     leaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in
