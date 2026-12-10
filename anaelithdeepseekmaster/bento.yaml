@@ -13,7 +13,7 @@ specs:
   - { label: "model", value: "299 GB", sub: "half on each One" }
 capabilities:
   tool_calling: true
-  vision:       false
+  vision:       true
   audio:        false
   mtp:          { enabled: true, title: "DSpark", label: "block drafter" }
 stack: "anaelith 0.7.2 · DeepSeek-V4.1-Flash STQ · master + worker over Thunderbolt · Olares Router"

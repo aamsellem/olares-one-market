@@ -11,7 +11,7 @@ metadata:
   description: "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side."
   appid: anaelithdeepseekworker
   title: Anaelith DeepSeek Duo Worker
-  version: '1.0.1'
+  version: '1.0.3'
   categories:
     - Multi-Device
   tags:
@@ -31,9 +31,9 @@ ports:   # the link from the master: the first One connects to this One's Thunde
     protocol: tcp
     exposePort: 48092
 spec:
-  versionName: '0.7.2-anaelith.25'
+  versionName: '0.7.2-anaelith.27'
   upgradeDescription: |
-    v1.0.1: anaelith 0.7.2-anaelith.25. Fixes the engine stopping with 'the masked draw failed' when a tool call or the script filter asked for a token to be drawn again (seen with agents). Update the master and the worker together.
+    v1.0.3: anaelith 0.7.2-anaelith.27. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo
     Master on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers
@@ -110,6 +110,18 @@ envs:
         value: "DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt"
       - title: Closer to the original - 2.7 bpw - 279 GB
         value: "DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt"
+  - envName: ROUTING
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "fast"
+    description: "How the model picks its experts. Fast prefers the experts already on the graphics card: about 17 % more tokens a second, and about 5 % of the token choices differ from the exact model. Exact is the model as published. Set the same value in the master app."
+    options:
+      - title: Fast - about 17 % quicker
+        value: fast
+      - title: Exact - the model as published
+        value: exact
   - envName: ENGINE_ARGS
     required: true
     type: string

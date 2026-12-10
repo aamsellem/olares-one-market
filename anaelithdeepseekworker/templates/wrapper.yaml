@@ -53,6 +53,10 @@ data:
 
     # ENGINE_ARGS as the engine takes them: --context is its --max-context
     args=$(printf '%s' "${ENGINE_ARGS:---context 1048576 --max-running 1}" | sed 's/--context\([ =]\)/--max-context\1/g')
+    # the Routing setting: experts already on the card are preferred (about 17 % quicker, not the exact model)
+    if [ "${ROUTING:-fast}" = fast ]; then
+      case " $args " in *" --route-prior"*) ;; *) args="$args --route-prior 0.25" ;; esac
+    fi
     # the card may still be held for a moment by the engine of the pod before this one
     for i in $(seq 1 30); do
       used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -1)

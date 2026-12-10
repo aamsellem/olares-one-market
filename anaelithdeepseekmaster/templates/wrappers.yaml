@@ -88,6 +88,12 @@ data:
                     out += ["--max-running", given]
                 continue
             out.append("--max-context" + eq + value if flag == "--context" else arg)
+        if not any(a.partition("=")[0] == "--vision" for a in out):
+            # pictures: the encoder borrows card memory only while a request carries some
+            out += ["--vision", "dynamic"]
+        if os.environ.get("ROUTING", "fast") == "fast" and not any(a.partition("=")[0] == "--route-prior" for a in out):
+            # the Routing setting: experts already on the card are preferred (about 17 % quicker, not the exact model)
+            out += ["--route-prior", "0.25"]
         if not any(a.partition("=")[0] == "--crash-resume" for a in out):
             # an engine that dies mid-answer is restarted and the answer goes on after what was written, instead of
             # ending the client's request with an error

@@ -4,7 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
-    v1.0.1: anaelith 0.7.2-anaelith.25. Fixes the engine stopping with 'the masked draw failed' when a tool call or the script filter asked for a token to be drawn again (seen with agents). Update the master and the worker together.
+    v1.0.3: anaelith 0.7.2-anaelith.27. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo
     Master on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers

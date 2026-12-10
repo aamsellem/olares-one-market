@@ -27,7 +27,7 @@ spec:
       annotations:
         # the link to the worker (the second One's Thunderbolt address and exposed port) goes straight out, not through the mesh proxy
         config.linkerd.io/skip-outbound-ports: "48092"
-        checksum/wrappers: {{ include (print $.Template.BasePath "/wrappers.yaml") . | sha256sum }}
+        checksum/wrappers: {{ include (print $.Template.BasePath "/wrappers.yaml") . | sha256sum | quote }}
     spec:
       enableServiceLinks: false
       terminationGracePeriodSeconds: 60
@@ -45,7 +45,7 @@ spec:
               name: data
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.7.2-anaelith.25-cuda13"
+          image: "docker.io/aamsellem/basalt:0.7.2-anaelith.27-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:
@@ -68,6 +68,8 @@ spec:
               value: {{ $oe.MODEL_SOURCE | default "" | quote }}
             - name: ENGINE_ARGS
               value: {{ $oe.ENGINE_ARGS | default "" | quote }}
+            - name: ROUTING
+              value: {{ $oe.ROUTING | default "fast" | quote }}
             - name: CUDA_DEVICE_MEMORY_LIMIT_0
               value: "30000m"
             # the two nodes may run two packs that differ only in the worker's layers: one name for the pair

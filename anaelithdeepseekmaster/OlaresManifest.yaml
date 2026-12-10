@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.1'
+  version: '1.0.3'
   categories:
     - Multi-Device
   tags:
@@ -42,9 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.2-anaelith.25'
+  versionName: '0.7.2-anaelith.27'
   upgradeDescription: |
-    v1.0.1: anaelith 0.7.2-anaelith.25. Fixes the engine stopping with 'the masked draw failed' when a tool call or the script filter asked for a token to be drawn again (seen with agents). Update the master and the worker together.
+    v1.0.3: anaelith 0.7.2-anaelith.27. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)
     leaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in
@@ -151,7 +151,7 @@ envs:
     type: string
     editable: false
     applyOnChange: false
-    default: "thinking,tools"
+    default: "thinking,tools,vision"
   - envName: MODEL_REASONING_EFFORT
     required: false
     type: string
@@ -166,6 +166,18 @@ envs:
     applyOnChange: true
     default: "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092"
     description: "Options of basalt serve. --node-peer is the worker: the second One's Thunderbolt address and the port its app exposes (48092). --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the worker app's settings."
+  - envName: ROUTING
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "fast"
+    description: "How the model picks its experts. Fast prefers the experts already on the graphics card: about 17 % more tokens a second, and about 5 % of the token choices differ from the exact model. Exact is the model as published. Set the same value in the worker app."
+    options:
+      - title: Fast - about 17 % quicker
+        value: fast
+      - title: Exact - the model as published
+        value: exact
   - envName: LOG_LEVEL
     required: false
     type: string
