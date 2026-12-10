@@ -5,11 +5,11 @@
 #
 # The archive is not downloaded: the fork publishes no release. Make it from the fork's sources with
 #   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-#   python3 tools/package_release.py --tag v0.7.2-anaelith.28 --platform linux-x64
+#   python3 tools/package_release.py --tag v0.7.2-anaelith.29 --platform linux-x64
 # and put it beside this file. The build stops if it is not the archive named here.
 FROM docker.io/nvidia/cuda:13.0.2-runtime-ubuntu24.04
-ARG BASALT_ARCHIVE=basalt-v0.7.2-anaelith.28-linux-x64.tar.gz
-ARG BASALT_SHA256=8545b2bd0c5316ad309b0bd4ee1142ce81951d0a80d41e289357c2fe34e30cbc
+ARG BASALT_ARCHIVE=basalt-v0.7.2-anaelith.29-linux-x64.tar.gz
+ARG BASALT_SHA256=23a5f7d67afa3fa1bf8d1955728ad5acda12c2a2971e3eb1e5b6cdbb7811e287
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 LANG=C.UTF-8
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates curl \
     libavformat60 libavcodec60 libavutil58 libswscale7 libswresample4 \

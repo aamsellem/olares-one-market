@@ -4,9 +4,10 @@ metadata:
 
 spec:
   upgradeDescription: |
-    v1.0.5: anaelith 0.7.2-anaelith.28. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.
+    v1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.
+    v1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.
     v1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.
-    v1.0.3: anaelith 0.7.2-anaelith.28. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.
+    v1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.
   fullDescription: |
     DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)
     leaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in

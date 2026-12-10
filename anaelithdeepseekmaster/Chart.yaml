@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '0.7.2-anaelith.28'
+appVersion: '0.7.2-anaelith.29'
 description: DeepSeek-V4.1-Flash on two Olares Ones, the master's side (layers 0 to 19, the drafter, the API), with the anaelith engine, a Thunderbolt cable between the two units and the worker app on the second one, listed in Olares Router through Model Console
 name: anaelithdeepseekmaster
 type: application
-version: '1.0.5'
+version: '1.0.6'
