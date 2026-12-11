@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.6'
+  version: '1.0.7'
   categories:
     - Multi-Device
   tags:
@@ -42,8 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.2-anaelith.29'
+  versionName: '0.7.2-anaelith.30'
   upgradeDescription: |
+    v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
     v1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.
     v1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.
     v1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.

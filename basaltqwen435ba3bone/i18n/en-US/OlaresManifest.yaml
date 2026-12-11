@@ -1,9 +1,19 @@
 metadata:
   title: Anaelith Qwen4 35B-A3B
-  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 646 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 682 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB
+    instead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the
+    shared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same
+    settings: 319 t/s on conversation (284 with 1.0.10), 682 on structured output (595), 257 on prose (232); prompts
+    read at the same speed. Up to 8 requests are now served at once (--parallel 8, shown in Router and Model Console):
+    778 t/s in all with 8 at once, 473 for one alone. The DFlash 2 drafter stays the default: it beats the new MTP
+    from one to eight requests at once. The 1.0.10 default engine arguments move to the new default; arguments you
+    changed are kept. After an upgrade Router and Model Console still show 1 request at a time until the engine
+    arguments are saved once in Model Console (the model card keeps those of the first install); the engine serves
+    8 either way.
     v1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine
     restart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch
     merged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with
@@ -58,7 +68,7 @@ spec:
     3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a
     native 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.
 
-    The model file is a Basalt pack (aurel92/Qwen4-35B-A3B-Basalt, 43.0 GiB) converted from RadixArk's NVFP4
+    The model file is the Basalt pack of Basalt's author (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB) converted from RadixArk's NVFP4
     checkpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,
     measured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory
     at start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes
@@ -92,5 +102,5 @@ spec:
     /v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay
     internal to your Olares.
 
-    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (43.0 GiB) into the shared
+    Needs the whole GPU: stop the other GPU apps first. The first start downloads the model (32.0 GiB) into the shared
     Hugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.
