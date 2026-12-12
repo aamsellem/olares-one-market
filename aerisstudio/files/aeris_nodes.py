@@ -21,6 +21,11 @@ the prompt is not already in that format. Powered by Viggle Remake.
 
 "Aeris Kandinsky ImageSR 2.0" upscales a picture ×2 / ×4 in one diffusion step. Ported from kandinskylab/kandinsky-image-sr
 (MIT, Copyright (c) Kandinsky Lab), on Diffusers' Kandinsky 5 modules (Apache-2.0); the bundled VAE is FLUX.1's (Apache-2.0).
+
+"Aeris Fit Pixels" shrinks a picture to at most N megapixels (never enlarges it). "Aeris Patch Back" keeps an edit only
+where it removed something: it finds the areas where the edited picture differs from the original (tolerant to the
+pixel or two an edit model drifts, with a lower threshold on smooth areas such as a sky), and pastes the edit there only,
+so the rest of the picture keeps its original pixels and full resolution. Used by "Remove a watermark".
 """
 import logging
 import re
@@ -647,13 +652,15 @@ class AerisKandinskySR:
     @classmethod
     def INPUT_TYPES(cls):
         return {"required": {"image": ("IMAGE",),
-                             "factor": ("INT", {"default": 2, "min": 2, "max": 4, "step": 2}),
+                             "factor": ("INT", {"default": 2, "min": 1, "max": 4, "step": 1}),
                              "creativity": ("INT", {"default": 4, "min": 0, "max": 8})}}
 
     def upscale(self, image, factor, creativity):
         import torch
         import comfy.model_management as mm
         import comfy.utils
+        if int(factor) < 2:  # ×1: an optional upscale left off (e.g. after a watermark removal) costs nothing
+            return (image,)
         factor = 4 if int(factor) >= 3 else 2
         t = KSR_CREATIVITY[factor][max(0, min(8, int(creativity)))]
         image = ksr_fit(image, factor)
@@ -715,15 +722,112 @@ def h3_int8_attention():
     return True
 
 
+def _resize(img, h, w):
+    """img: B, H, W, C tensor in 0..1 -> B, h, w, C (antialiased when shrinking)."""
+    import torch.nn.functional as F
+    x = img.movedim(-1, 1)
+    small = h * w < x.shape[2] * x.shape[3]
+    x = F.interpolate(x, size=(h, w), mode="bilinear" if small else "bicubic", antialias=small, align_corners=False)
+    return x.movedim(1, -1).clamp(0, 1)
+
+
+def changed_mask(orig, edit, sensitivity=1.0):
+    """orig, edit: H, W, 3 float arrays in 0..1, same size. Returns (soft mask H, W in 0..1, per-channel tone offset)."""
+    import numpy as np
+    from scipy import ndimage as ndi
+    H, W, _ = orig.shape
+    s = min(H, W)
+    off = np.median(orig - edit, axis=(0, 1))  # edit models shift the tones a little everywhere
+    e = edit + off
+    sig = max(1.0, s / 700)
+    a = ndi.gaussian_filter(orig, (sig, sig, 0))
+    b = ndi.gaussian_filter(e, (sig, sig, 0))
+    # changed only if the original falls outside the edit's local range: the edit drifts a pixel or two, which would
+    # otherwise light up every edge of the picture
+    k = 2 * int(round(2 * sig)) + 1
+    lo = ndi.minimum_filter(b, size=(k, k, 1))
+    hi = ndi.maximum_filter(b, size=(k, k, 1))
+    diff = np.maximum(lo - a, a - hi).clip(0).max(-1)
+    med = np.median(diff)
+    mad = np.median(np.abs(diff - med)) + 1e-6
+    t = max(0.03, med + 8 * mad) / sensitivity
+    # on smooth areas (sky, walls) the edit re-draws nothing, so a faint mark is caught with a much lower threshold
+    tex = ndi.gaussian_filter(np.abs(orig - ndi.gaussian_filter(orig, (2 * sig, 2 * sig, 0))).max(-1), 4 * sig)
+    low = np.maximum(0.012, 2.5 * tex) / sensitivity
+    m = ndi.binary_opening((diff > t) | ((tex < 0.012) & (diff > low)), iterations=1)
+    # a lower threshold next to what was found: the faint parts of a mark over busy texture
+    near = ndi.binary_dilation(m, iterations=max(3, int(s * 0.02)))
+    m = m | (near & ndi.binary_opening(diff > t * 0.4, iterations=1))
+    lab, n = ndi.label(m)
+    if n:
+        area = ndi.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, 1 + np.flatnonzero(area >= s * s * 2e-5))
+    r = max(2, int(s * 0.006))
+    m = ndi.binary_closing(m, iterations=r)
+    m = ndi.binary_fill_holes(ndi.binary_dilation(m, iterations=r))
+    soft = np.clip(ndi.gaussian_filter(m.astype(np.float32), max(1.0, r / 2)) * 1.5, 0, 1)
+    return soft, off
+
+
+class AerisFitPixels:
+    CATEGORY = "aeris"
+    RETURN_TYPES = ("IMAGE",)
+    FUNCTION = "run"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"image": ("IMAGE",),
+                             "megapixels": ("FLOAT", {"default": 1.6, "min": 0.25, "max": 16.0, "step": 0.05})}}
+
+    def run(self, image, megapixels):
+        h, w = image.shape[1], image.shape[2]
+        scale = (megapixels * 1e6 / (h * w)) ** 0.5
+        if scale >= 1:
+            return (image,)
+        return (_resize(image, max(32, round(h * scale)), max(32, round(w * scale))),)
+
+
+class AerisPatchBack:
+    CATEGORY = "aeris"
+    RETURN_TYPES = ("IMAGE", "MASK")
+    RETURN_NAMES = ("image", "mask")
+    FUNCTION = "run"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"original": ("IMAGE",), "edited": ("IMAGE",),
+                             "sensitivity": ("FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05})}}
+
+    def run(self, original, edited, sensitivity):
+        import torch
+        o = original[:1, :, :, :3].float()
+        e = edited[:1, :, :, :3].float().to(o.device)
+        H, W = o.shape[1], o.shape[2]
+        h, w = e.shape[1], e.shape[2]
+        # the mask is found at the edit's size (where both pictures are equally sharp), then scaled up
+        small = _resize(o, h, w) if (h, w) != (H, W) else o
+        soft, off = changed_mask(small[0].cpu().numpy(), e[0].cpu().numpy(), sensitivity)
+        m = torch.from_numpy(soft)[None, :, :, None].to(o)
+        if (h, w) != (H, W):
+            m = _resize(m, H, W)
+            e = _resize(e, H, W)
+        e = (e + torch.from_numpy(off).to(o)).clamp(0, 1)
+        out = o * (1 - m) + e * m
+        log.info("aeris: patch back %dx%d, %.1f %% of the picture taken from the edit", W, H, 100 * float((m > 0.5).float().mean()))
+        return (out, m[..., 0])
+
+
 h3_int8_attention()
 
 comfy.lora.model_lora_keys_unet = model_lora_keys_unet
 NODE_CLASS_MAPPINGS = {"AerisTrimBorder": AerisTrimBorder, "AerisH3Carry": AerisH3Carry,
                        "AerisH3TrimStart": AerisH3TrimStart, "AerisRemakeConditioning": AerisRemakeConditioning,
                        "AerisRemakeKeyframeUntil": AerisRemakeKeyframeUntil, "AerisRemakeNoise": AerisRemakeNoise,
-                       "AerisKandinskySR": AerisKandinskySR}
+                       "AerisKandinskySR": AerisKandinskySR, "AerisFitPixels": AerisFitPixels,
+                       "AerisPatchBack": AerisPatchBack}
 NODE_DISPLAY_NAME_MAPPINGS = {"AerisTrimBorder": "Aeris Trim Border", "AerisH3Carry": "Aeris H3 Carry",
                               "AerisH3TrimStart": "Aeris H3 Trim Start", "AerisRemakeConditioning": "Aeris Remake Conditioning (Viggle)",
                               "AerisRemakeKeyframeUntil": "Aeris Remake Keyframe Until (Viggle)", "AerisRemakeNoise": "Aeris Remake Noise (Viggle)",
-                              "AerisKandinskySR": "Aeris Kandinsky ImageSR 2.0"}
+                              "AerisKandinskySR": "Aeris Kandinsky ImageSR 2.0", "AerisFitPixels": "Aeris Fit Pixels",
+                              "AerisPatchBack": "Aeris Patch Back"}
 log.info("aeris: MiniMax H3 Diffusers LoRA names enabled")
