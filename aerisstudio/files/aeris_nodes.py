@@ -24,10 +24,13 @@ the prompt is not already in that format. Powered by Viggle Remake.
 
 "Aeris Fit Pixels" shrinks a picture to at most N megapixels (never enlarges it). "Aeris Patch Back" keeps an edit only
 where it removed something: it finds the areas where the edited picture differs from the original (tolerant to the
-pixel or two an edit model drifts, with a lower threshold on smooth areas such as a sky), and pastes the edit there only,
-so the rest of the picture keeps its original pixels and full resolution. Used by "Remove a watermark".
+pixel or two an edit model drifts, kept to the zones whose brightness the edit shifted one way, with a lower threshold on
+smooth areas such as a sky), and pastes the edit there only, so the rest of the picture keeps its original pixels.
+"Aeris Zone Crop" / "Aeris Zone Paste" edit up to two groups of marks again on full-resolution crops of a big picture, and
+"Aeris Save Mask" writes the final mask next to the result for the viewer. Used by "Remove a watermark".
 """
 import logging
+import os
 import re
 
 import comfy.lora
@@ -731,8 +734,13 @@ def _resize(img, h, w):
     return x.movedim(1, -1).clamp(0, 1)
 
 
-def changed_mask(orig, edit, sensitivity=1.0):
-    """orig, edit: H, W, 3 float arrays in 0..1, same size. Returns (soft mask H, W in 0..1, per-channel tone offset)."""
+ZONE_WEAK, ZONE_STRONG, ZONE_GROW = 3.5, 6.0, 90   # brightness-shift zones: z-scores, dilation (short side /)
+
+
+def changed_mask(orig, edit, sensitivity=1.0, limit=None):
+    """orig, edit: H, W, 3 float arrays in 0..1, same size; limit: optional H, W bool array, the only area where a
+    change may be kept. Returns (soft mask H, W in 0..1, per-channel tone offset, bool H, W of the confirmed marks
+    only: the brightness-shift zones, without the faint changes taken on smooth areas)."""
     import numpy as np
     from scipy import ndimage as ndi
     H, W, _ = orig.shape
@@ -752,12 +760,30 @@ def changed_mask(orig, edit, sensitivity=1.0):
     mad = np.median(np.abs(diff - med)) + 1e-6
     t = max(0.03, med + 8 * mad) / sensitivity
     # on smooth areas (sky, walls) the edit re-draws nothing, so a faint mark is caught with a much lower threshold
-    tex = ndi.gaussian_filter(np.abs(orig - ndi.gaussian_filter(orig, (2 * sig, 2 * sig, 0))).max(-1), 4 * sig)
+    # (texture measured on the edit: on the original, a mark's own edges would make a plain sky look busy)
+    tex = ndi.gaussian_filter(np.abs(e - ndi.gaussian_filter(e, (2 * sig, 2 * sig, 0))).max(-1), 4 * sig)
     low = np.maximum(0.012, 2.5 * tex) / sensitivity
-    m = ndi.binary_opening((diff > t) | ((tex < 0.012) & (diff > low)), iterations=1)
+    smooth = ndi.binary_opening((tex < 0.012) & (diff > low), iterations=1)
+    m = ndi.binary_opening(diff > t, iterations=1) | smooth
     # a lower threshold next to what was found: the faint parts of a mark over busy texture
     near = ndi.binary_dilation(m, iterations=max(3, int(s * 0.02)))
     m = m | (near & ndi.binary_opening(diff > t * 0.4, iterations=1))
+    # where the mark is: a mark shifts the brightness of its whole area one way (lighter for a white logo, darker for a
+    # black stamp), while texture the edit re-draws averages out at a slightly larger scale. Only those zones are kept.
+    shift = ndi.gaussian_filter((orig - e).mean(-1), max(2.0, s / 120))
+    z = np.abs(shift) / (1.4826 * np.median(np.abs(shift - np.median(shift))) + 1e-4)
+    zl, zn = ndi.label(z > ZONE_WEAK * sensitivity ** -0.5)
+    if zn:
+        strong = ndi.maximum(z, zl, range(1, zn + 1))
+        zone = np.isin(zl, 1 + np.flatnonzero(np.asarray(strong) > ZONE_STRONG / sensitivity))
+    else:
+        zone = np.zeros_like(m)
+    # (smooth areas skip this filter: nothing is re-drawn there, and a faint mark on a pale sky barely shifts it)
+    marks = m & ndi.binary_dilation(zone, iterations=max(2, int(s / ZONE_GROW)))
+    m = marks | smooth
+    if limit is not None:
+        m &= limit
+        marks &= limit
     lab, n = ndi.label(m)
     if n:
         area = ndi.sum(m, lab, range(1, n + 1))
@@ -766,7 +792,95 @@ def changed_mask(orig, edit, sensitivity=1.0):
     m = ndi.binary_closing(m, iterations=r)
     m = ndi.binary_fill_holes(ndi.binary_dilation(m, iterations=r))
     soft = np.clip(ndi.gaussian_filter(m.astype(np.float32), max(1.0, r / 2)) * 1.5, 0, 1)
-    return soft, off
+    return soft, off, marks
+
+
+def _pad_box(x0, y0, x1, y1, H, W):
+    """A mark's box grown with room for the edit model to see the context (at least 768 px a side), kept inside."""
+    pad = max(0.3 * max(x1 - x0, y1 - y0), 0.06 * min(H, W))
+    x0, x1, y0, y1 = x0 - pad, x1 + pad, y0 - pad, y1 + pad
+    side = min(768, H, W)  # an edit model needs some picture around a small mark
+    if x1 - x0 < side:
+        c = (x0 + x1) / 2; x0, x1 = c - side / 2, c + side / 2
+    if y1 - y0 < side:
+        c = (y0 + y1) / 2; y0, y1 = c - side / 2, c + side / 2
+    if x0 < 0: x1, x0 = min(W, x1 - x0), 0
+    if x1 > W: x0, x1 = max(0, x0 - (x1 - W)), W
+    if y0 < 0: y1, y0 = min(H, y1 - y0), 0
+    if y1 > H: y0, y1 = max(0, y0 - (y1 - H)), H
+    return int(x0), int(y0), int(round(x1)), int(round(y1))
+
+
+def zones(mask, H, W, megapixels, most=2):
+    """Groups of marks in an H x W picture (mask: h, w bool array at any size), largest first: [(x, y, w, h, worth)].
+    Marks whose padded boxes overlap form one group; groups are merged down to `most`. `worth`: editing that box alone
+    gains resolution over editing the whole picture at `megapixels` (the edit model's working size)."""
+    import numpy as np
+    from scipy import ndimage as ndi
+    sy, sx = H / mask.shape[0], W / mask.shape[1]
+    lab, n = ndi.label(mask)
+    boxes = []
+    for sl in ndi.find_objects(lab) if n else []:
+        boxes.append(list(_pad_box(sl[1].start * sx, sl[0].start * sy, sl[1].stop * sx, sl[0].stop * sy, H, W)))
+    def overlap(p, q):
+        return p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
+    def union(p, q):
+        return [min(p[0], q[0]), min(p[1], q[1]), max(p[2], q[2]), max(p[3], q[3])]
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                if overlap(boxes[i], boxes[j]):
+                    boxes[i] = union(boxes[i], boxes.pop(j)); merged = True; break
+            if merged:
+                break
+    area = lambda q: (q[2] - q[0]) * (q[3] - q[1])
+    while len(boxes) > most:  # merge the pair whose union grows least
+        i, j = min(((i, j) for i in range(len(boxes)) for j in range(i + 1, len(boxes))),
+                   key=lambda t: area(union(boxes[t[0]], boxes[t[1]])) - area(boxes[t[0]]) - area(boxes[t[1]]))
+        boxes[i] = union(boxes[i], boxes.pop(j))
+    whole = min(1.0, (megapixels * 1e6 / (H * W)) ** 0.5)
+    out = []
+    for x0, y0, x1, y1 in sorted(boxes, key=area, reverse=True):
+        zone = min(1.0, (megapixels * 1e6 / ((x1 - x0) * (y1 - y0))) ** 0.5)
+        out.append((x0, y0, x1 - x0, y1 - y0, zone >= 1.25 * whole))
+    return out
+
+
+def _to_np(img):
+    return img[0, :, :, :3].float().cpu().numpy()
+
+
+def patch_back(o, e, sensitivity=1.0, limit=None, mask=None):
+    """o: 1, H, W, 3 original; e: 1, h, w, 3 edit (any size). Returns (image 1, H, W, 3, mask 1, H, W, marks 1, H, W
+    (the confirmed marks, where a second edit at full resolution pays off)). The change is
+    found at the edit's size (both pictures equally sharp), then scaled up. `mask` (any size) replaces the detection."""
+    import numpy as np
+    import torch
+    H, W = o.shape[1], o.shape[2]
+    h, w = e.shape[1], e.shape[2]
+    small = _resize(o, h, w) if (h, w) != (H, W) else o
+    if mask is not None:
+        m = _resize(mask.reshape(1, mask.shape[-2], mask.shape[-1], 1).float().to(o), h, w)[0, :, :, 0].cpu().numpy()
+        keep = m < 0.5
+        diff = _to_np(small) - _to_np(e)
+        off = np.median(diff[keep], axis=0) if keep.any() else np.zeros(3, np.float32)
+        soft = m
+        marks = m > 0.5
+    else:
+        lim = None
+        if limit is not None:
+            lim = _resize(limit.reshape(1, limit.shape[-2], limit.shape[-1], 1).float().to(o), h, w)[0, :, :, 0].cpu().numpy() > 0.5
+        soft, off, marks = changed_mask(_to_np(small), _to_np(e), sensitivity, lim)
+    m = torch.from_numpy(np.ascontiguousarray(soft, np.float32))[None, :, :, None].to(o)
+    k = torch.from_numpy(np.ascontiguousarray(marks, np.float32))[None, :, :, None].to(o)
+    if (h, w) != (H, W):
+        m = _resize(m, H, W)
+        k = _resize(k, H, W)
+        e = _resize(e, H, W)
+    e = (e + torch.from_numpy(np.asarray(off, np.float32)).to(o)).clamp(0, 1)
+    return o * (1 - m) + e * m, m[..., 0], (k[..., 0] > 0.5).to(o.dtype)
 
 
 class AerisFitPixels:
@@ -789,32 +903,109 @@ class AerisFitPixels:
 
 class AerisPatchBack:
     CATEGORY = "aeris"
+    RETURN_TYPES = ("IMAGE", "MASK", "MASK")
+    RETURN_NAMES = ("image", "mask", "marks")
+    FUNCTION = "run"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"original": ("IMAGE",), "edited": ("IMAGE",),
+                             "sensitivity": ("FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05})},
+                "optional": {"mask": ("MASK",)}}
+
+    def run(self, original, edited, sensitivity, mask=None):
+        o = original[:1, :, :, :3].float()
+        out, m, marks = patch_back(o, edited[:1, :, :, :3].float().to(o.device), sensitivity, mask=mask)
+        log.info("aeris: patch back %dx%d, %.1f %% of the picture taken from the edit", o.shape[2], o.shape[1],
+                 100 * float((m > 0.5).float().mean()))
+        return (out, m, marks)
+
+
+class AerisZoneCrop:
+    """Where a first, whole-picture edit changed something (its mask), crop the original at full resolution around one
+    group of marks (`index`, largest first), so a second edit of that zone alone sees more pixels. `refine` is false
+    when there is no such group or it is not worth it (the crop would be shrunk about as much as the whole picture)."""
+    CATEGORY = "aeris"
+    RETURN_TYPES = ("IMAGE", "MASK", "INT", "INT", "BOOLEAN")
+    RETURN_NAMES = ("crop", "limit", "x", "y", "refine")
+    FUNCTION = "run"
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"original": ("IMAGE",), "mask": ("MASK",),
+                             "megapixels": ("FLOAT", {"default": 1.6, "min": 0.25, "max": 16.0, "step": 0.05}),
+                             "index": ("INT", {"default": 0, "min": 0, "max": 1})}}
+
+    def run(self, original, mask, megapixels, index):
+        import numpy as np
+        import torch
+        from scipy import ndimage as ndi
+        H, W = original.shape[1], original.shape[2]
+        m = mask.reshape(-1, mask.shape[-2], mask.shape[-1])[0].float().cpu().numpy() > 0.5
+        found = zones(m, H, W, megapixels)
+        if index >= len(found):
+            return (original[:1, :64, :64, :3], torch.zeros(1, 64, 64), 0, 0, False)
+        x, y, w, h, refine = found[index]
+        crop = original[:1, y:y + h, x:x + w, :3]
+        # the second edit may only change what the first one found, grown a little (its edges, a faint tail)
+        big = _resize(torch.from_numpy(m.astype(np.float32))[None, :, :, None], H, W)[0, y:y + h, x:x + w, 0].numpy() > 0.5
+        grow = max(4, int(min(h, w) * 0.03))
+        limit = torch.from_numpy(ndi.binary_dilation(big, iterations=grow).astype(np.float32))[None]
+        log.info("aeris: zone %d: %dx%d at (%d, %d) of %dx%d, refine=%s", index, w, h, x, y, W, H, refine)
+        return (crop, limit, x, y, bool(refine))
+
+
+class AerisZonePaste:
+    """Second edit of one zone: keep it only where it removed something (inside `limit`), and blend that into `base`
+    (the result so far) at the zone's place. Everywhere else `base` is kept; the mask grows by what was taken."""
+    CATEGORY = "aeris"
     RETURN_TYPES = ("IMAGE", "MASK")
     RETURN_NAMES = ("image", "mask")
     FUNCTION = "run"
 
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"original": ("IMAGE",), "edited": ("IMAGE",),
+        return {"required": {"base": ("IMAGE",), "base_mask": ("MASK",), "crop": ("IMAGE",), "edited": ("IMAGE",),
+                             "limit": ("MASK",),
+                             "x": ("INT", {"default": 0, "min": 0, "max": 1 << 16}),
+                             "y": ("INT", {"default": 0, "min": 0, "max": 1 << 16}),
                              "sensitivity": ("FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05})}}
 
-    def run(self, original, edited, sensitivity):
-        import torch
-        o = original[:1, :, :, :3].float()
-        e = edited[:1, :, :, :3].float().to(o.device)
-        H, W = o.shape[1], o.shape[2]
-        h, w = e.shape[1], e.shape[2]
-        # the mask is found at the edit's size (where both pictures are equally sharp), then scaled up
-        small = _resize(o, h, w) if (h, w) != (H, W) else o
-        soft, off = changed_mask(small[0].cpu().numpy(), e[0].cpu().numpy(), sensitivity)
-        m = torch.from_numpy(soft)[None, :, :, None].to(o)
-        if (h, w) != (H, W):
-            m = _resize(m, H, W)
-            e = _resize(e, H, W)
-        e = (e + torch.from_numpy(off).to(o)).clamp(0, 1)
-        out = o * (1 - m) + e * m
-        log.info("aeris: patch back %dx%d, %.1f %% of the picture taken from the edit", W, H, 100 * float((m > 0.5).float().mean()))
-        return (out, m[..., 0])
+    def run(self, base, base_mask, crop, edited, limit, x, y, sensitivity):
+        out = base[:1, :, :, :3].float().clone()
+        c = crop[:1, :, :, :3].float().to(out.device)
+        zone, zm, _ = patch_back(c, edited[:1, :, :, :3].float().to(out.device), sensitivity, limit=limit)
+        h, w = c.shape[1], c.shape[2]
+        a = zm[..., None]
+        out[:, y:y + h, x:x + w] = out[:, y:y + h, x:x + w] * (1 - a) + zone * a
+        m = base_mask.reshape(1, base_mask.shape[-2], base_mask.shape[-1]).float().to(out.device).clone()
+        m[:, y:y + h, x:x + w] = m[:, y:y + h, x:x + w].maximum(zm)
+        log.info("aeris: zone pasted at (%d, %d), %.2f %% of the picture changed", x, y, 100 * float((m > 0.5).float().mean()))
+        return (out, m)
+
+
+class AerisSaveMask:
+    """Writes the mask next to the result (output folder) under the result's prefix, reported in the history under
+    "aeris_masks" (not "images": it is not a render), for the viewer to show and edit it."""
+    CATEGORY = "aeris"
+    RETURN_TYPES = ()
+    FUNCTION = "run"
+    OUTPUT_NODE = True
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"mask": ("MASK",), "filename_prefix": ("STRING", {"default": "aeris/mask"})}}
+
+    def run(self, mask, filename_prefix):
+        import numpy as np
+        import folder_paths
+        from PIL import Image
+        m = mask.reshape(-1, mask.shape[-2], mask.shape[-1])[0].float().clamp(0, 1).cpu().numpy()
+        out_dir = folder_paths.get_output_directory()
+        full, name, counter, sub, _ = folder_paths.get_save_image_path(filename_prefix, out_dir, m.shape[1], m.shape[0])
+        fname = f"{name}_{counter:05}_.png"
+        Image.fromarray((m * 255).round().astype(np.uint8), "L").save(os.path.join(full, fname), optimize=True)
+        return {"ui": {"aeris_masks": [{"filename": fname, "subfolder": sub, "type": "output"}]}}
 
 
 h3_int8_attention()
@@ -824,10 +1015,12 @@ NODE_CLASS_MAPPINGS = {"AerisTrimBorder": AerisTrimBorder, "AerisH3Carry": Aeris
                        "AerisH3TrimStart": AerisH3TrimStart, "AerisRemakeConditioning": AerisRemakeConditioning,
                        "AerisRemakeKeyframeUntil": AerisRemakeKeyframeUntil, "AerisRemakeNoise": AerisRemakeNoise,
                        "AerisKandinskySR": AerisKandinskySR, "AerisFitPixels": AerisFitPixels,
-                       "AerisPatchBack": AerisPatchBack}
+                       "AerisPatchBack": AerisPatchBack, "AerisZoneCrop": AerisZoneCrop, "AerisZonePaste": AerisZonePaste,
+                       "AerisSaveMask": AerisSaveMask}
 NODE_DISPLAY_NAME_MAPPINGS = {"AerisTrimBorder": "Aeris Trim Border", "AerisH3Carry": "Aeris H3 Carry",
                               "AerisH3TrimStart": "Aeris H3 Trim Start", "AerisRemakeConditioning": "Aeris Remake Conditioning (Viggle)",
                               "AerisRemakeKeyframeUntil": "Aeris Remake Keyframe Until (Viggle)", "AerisRemakeNoise": "Aeris Remake Noise (Viggle)",
                               "AerisKandinskySR": "Aeris Kandinsky ImageSR 2.0", "AerisFitPixels": "Aeris Fit Pixels",
-                              "AerisPatchBack": "Aeris Patch Back"}
+                              "AerisPatchBack": "Aeris Patch Back", "AerisZoneCrop": "Aeris Zone Crop",
+                              "AerisZonePaste": "Aeris Zone Paste", "AerisSaveMask": "Aeris Save Mask"}
 log.info("aeris: MiniMax H3 Diffusers LoRA names enabled")

@@ -14,7 +14,7 @@ metadata:
   description: "Local AI image and video studio: references with @mentions, storyboards, takes, REST API"
   appid: aerisstudio
   title: Aeris Studio
-  version: '0.4.50'
+  version: '0.4.51'
   categories:
     - Creative
 entrances:
@@ -33,8 +33,11 @@ entrances:
     invisible: true
     authLevel: internal
 spec:
-  versionName: '0.4.50'
+  versionName: '0.4.51'
   upgradeDescription: |
+    0.4.51: "Remove a watermark" is sharper on big pictures: up to two marked zones are edited again at full
+    resolution, and far fewer stray spots of the edit are pasted back (only the zones the mark actually covered).
+
     0.4.50: "Remove a watermark": erases a logo, a text overlay or a stamp added on one of your pictures (Qwen Image
     Edit 2.1), then keeps the edit only where something was removed, so the rest keeps its original pixels and full
     resolution. It can upscale the result ×2 or ×4 with Kandinsky SR on the way. The result opens with the before /
