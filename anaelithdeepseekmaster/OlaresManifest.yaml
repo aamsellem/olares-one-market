@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.8'
+  version: '1.0.9'
   categories:
     - Multi-Device
   tags:
@@ -42,8 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.3-anaelith.31'
+  versionName: '0.7.3-anaelith.32'
   upgradeDescription: |
+    v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
     v1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.

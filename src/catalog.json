@@ -1,6 +1,6 @@
 {
-  "hash": "197a1056e8433f8e1366c2de569792fb",
-  "generated_at": 1797034286171,
+  "hash": "ddc0689f2b93209b10f94d1f83467364",
+  "generated_at": 1797070807573,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -54,12 +54,12 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
       "name": "anaelithdeepseekmaster",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "category": "Multi-Device",
       "categories": [
         "Multi-Device"
@@ -73,12 +73,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
       "name": "anaelithdeepseekworker",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "category": "Multi-Device",
       "categories": [
         "Multi-Device"
@@ -92,7 +92,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -111,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -130,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -149,7 +149,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -168,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -187,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -206,7 +206,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -225,7 +225,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -244,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -263,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -282,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -301,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -320,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -339,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -358,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -377,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -396,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -415,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -434,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -453,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -472,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -491,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -510,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -529,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -548,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -567,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -586,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -605,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -624,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -643,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -662,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -681,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -700,7 +700,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -719,7 +719,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -738,7 +738,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -757,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -776,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -795,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -814,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -833,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -852,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -871,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -890,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -909,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -928,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -947,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -966,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -985,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -1004,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -1023,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -1042,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1061,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1080,7 +1080,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1099,7 +1099,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1118,7 +1118,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     }
   },
   "details": {
@@ -1237,7 +1237,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1247,7 +1247,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1381,7 +1381,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1391,7 +1391,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1550,14 +1550,14 @@
           "appName": "aerisstudio",
           "version": "0.4.49",
           "versionName": "0.4.49",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
@@ -1694,18 +1694,18 @@
           }
         }
       ],
-      "chartName": "anaelithdeepseekmaster-1.0.8.tgz",
+      "chartName": "anaelithdeepseekmaster-1.0.9.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekmaster.png",
       "description": "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router.",
       "appID": "b7475d63",
       "title": "Anaelith DeepSeek Duo Master",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "categories": [
         "Multi-Device"
       ],
-      "versionName": "0.7.3-anaelith.31",
+      "versionName": "0.7.3-anaelith.32",
       "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)\nleaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in\ntwo: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith\nDeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half\nof the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a\nThunderbolt cable.\n\n**What you need**\n- two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side\n  (10.0.0.1 on this One and 10.0.0.2 on the second by default; set by hand for now, see the anaelith docs)\n- Anaelith DeepSeek Duo Worker installed and running on the second One, with the same context and the same number\n  of conversations as here\n- the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- about 300 GB free on each One for the pack\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your\nOlares then reach it through Router with no key.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):\n- a conversation: 62 to 64 tokens a second; one One alone: 11\n- a code edit (the model returns a file with one change): 176 to 194 tokens a second\n- a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s\n- with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in\n  conversation, 84 on structured output\n- a 1,048,576-token context costs 1 GB of VRAM on each One\n\nThe engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is\nflorian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on\nlayers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that\nrepository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.\n\nOne conversation at a time by default (--max-running 1): that is when the master prepares the next window while\nthe worker checks the current one, on copied text. With --max-running 2 or more on both apps, several\nconversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.\n",
-      "upgradeDescription": "v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.\n",
+      "upgradeDescription": "v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.\nv1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekmaster-bento.png"
       ],
@@ -1793,7 +1793,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)\nleaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in\ntwo: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith\nDeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half\nof the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a\nThunderbolt cable.\n\n**What you need**\n- two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side\n  (10.0.0.1 on this One and 10.0.0.2 on the second by default; set by hand for now, see the anaelith docs)\n- Anaelith DeepSeek Duo Worker installed and running on the second One, with the same context and the same number\n  of conversations as here\n- the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- about 300 GB free on each One for the pack\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your\nOlares then reach it through Router with no key.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):\n- a conversation: 62 to 64 tokens a second; one One alone: 11\n- a code edit (the model returns a file with one change): 176 to 194 tokens a second\n- a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s\n- with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in\n  conversation, 84 on structured output\n- a 1,048,576-token context costs 1 GB of VRAM on each One\n\nThe engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is\nflorian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on\nlayers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that\nrepository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.\n\nOne conversation at a time by default (--max-running 1): that is when the master prepares the next window while\nthe worker checks the current one, on copied text. With --max-running 2 or more on both apps, several\nconversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.\n",
-            "upgradeDescription": "v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.\n"
+            "upgradeDescription": "v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.\nv1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.\n"
           }
         }
       },
@@ -1806,9 +1806,9 @@
       "versionHistory": [
         {
           "appName": "anaelithdeepseekmaster",
-          "version": "1.0.8",
-          "versionName": "0.7.3-anaelith.31",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "version": "1.0.9",
+          "versionName": "0.7.3-anaelith.32",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1818,7 +1818,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
@@ -1905,18 +1905,18 @@
           }
         }
       ],
-      "chartName": "anaelithdeepseekworker-1.0.8.tgz",
+      "chartName": "anaelithdeepseekworker-1.0.9.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/anaelithdeepseekworker.png",
       "description": "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side.",
       "appID": "5cc6d0e3",
       "title": "Anaelith DeepSeek Duo Worker",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "categories": [
         "Multi-Device"
       ],
-      "versionName": "0.7.3-anaelith.31",
+      "versionName": "0.7.3-anaelith.32",
       "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo\nMaster on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers\n20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install\nthis app on the second One, the master on the first.\n\n**What you need**\n- a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2\n  on this one by default; set by hand for now, see the anaelith docs). The master reaches this app at this One's\n  Thunderbolt address, port 48092.\n- the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- the same context and the same number of conversations in both apps' settings (--context and --max-running)\n- about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60\n  to 84 GB of RAM\n\n**Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and\nleaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master\ndownloads: closer to the original model by its author's measures (same first choice as the full-precision model\nfor 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master\nkeeps its pack either way: its layers are the same in both.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a\nconversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt\nread in 35 s, a 1,048,576-token context for 1 GB of VRAM.\n\nThis app has one page, its status: the download, then the engine waiting for the master. The first start\ndownloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One\nfirst.\n",
-      "upgradeDescription": "v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.\n",
+      "upgradeDescription": "v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: a layer's few missing experts now cross the PCIe bus instead of waiting for the CPU. Update the master and the worker together.\nv1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/anaelithdeepseekworker-bento.png"
       ],
@@ -1988,7 +1988,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo\nMaster on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers\n20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install\nthis app on the second One, the master on the first.\n\n**What you need**\n- a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2\n  on this one by default; set by hand for now, see the anaelith docs). The master reaches this app at this One's\n  Thunderbolt address, port 48092.\n- the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs\n  15 to 20 % of the speed and doubles the time to read a prompt\n- the same context and the same number of conversations in both apps' settings (--context and --max-running)\n- about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60\n  to 84 GB of RAM\n\n**Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and\nleaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master\ndownloads: closer to the original model by its author's measures (same first choice as the full-precision model\nfor 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master\nkeeps its pack either way: its layers are the same in both.\n\nMeasured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a\nconversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt\nread in 35 s, a 1,048,576-token context for 1 GB of VRAM.\n\nThis app has one page, its status: the download, then the engine waiting for the master. The first start\ndownloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One\nfirst.\n",
-            "upgradeDescription": "v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.\n"
+            "upgradeDescription": "v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: a layer's few missing experts now cross the PCIe bus instead of waiting for the CPU. Update the master and the worker together.\nv1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.\nv1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with \"the peer is gone\". The master now sends a small ping every minute while idle. Update the master and the worker together.\nv1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.\nv1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.\nv1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.\nv1.0.3: anaelith 0.7.2-anaelith.29. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.\n"
           }
         }
       },
@@ -2001,9 +2001,9 @@
       "versionHistory": [
         {
           "appName": "anaelithdeepseekworker",
-          "version": "1.0.8",
-          "versionName": "0.7.3-anaelith.31",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "version": "1.0.9",
+          "versionName": "0.7.3-anaelith.32",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2013,7 +2013,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -2254,7 +2254,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2264,7 +2264,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -2505,7 +2505,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2515,7 +2515,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2756,7 +2756,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2766,7 +2766,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -3007,7 +3007,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3017,7 +3017,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -3258,7 +3258,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3268,7 +3268,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -3509,7 +3509,7 @@
           "appName": "basaltqwen435ba3bone",
           "version": "1.0.12",
           "versionName": "0.7.3-anaelith.31",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3519,7 +3519,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3760,7 +3760,7 @@
           "appName": "basaltqwen4uncensoredone",
           "version": "1.1.2",
           "versionName": "0.7.1-anaelith.22",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3770,7 +3770,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -3887,7 +3887,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3897,7 +3897,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -4062,7 +4062,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.14",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4072,7 +4072,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -4189,7 +4189,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4199,7 +4199,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -4333,7 +4333,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4343,7 +4343,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -4460,7 +4460,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4470,7 +4470,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -4587,7 +4587,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4597,7 +4597,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -4735,7 +4735,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4745,7 +4745,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -4871,7 +4871,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4881,7 +4881,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -5007,7 +5007,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5017,7 +5017,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -5143,7 +5143,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5153,7 +5153,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -5279,7 +5279,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5289,7 +5289,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -5419,7 +5419,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5429,7 +5429,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5550,7 +5550,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5560,7 +5560,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -5677,7 +5677,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5687,7 +5687,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -5971,7 +5971,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5981,7 +5981,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -6098,7 +6098,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6108,7 +6108,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -6225,7 +6225,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6235,7 +6235,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -6361,7 +6361,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6371,7 +6371,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -6497,7 +6497,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6507,7 +6507,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -6633,7 +6633,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6643,7 +6643,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -6769,7 +6769,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6779,7 +6779,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -6905,7 +6905,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6915,7 +6915,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -7041,7 +7041,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7051,7 +7051,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -7177,7 +7177,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7187,7 +7187,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -7304,7 +7304,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7314,7 +7314,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -7440,7 +7440,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7450,7 +7450,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -7584,7 +7584,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7594,7 +7594,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -7740,7 +7740,7 @@
           "appName": "neuralplayone",
           "version": "0.1.23",
           "versionName": "0.1.23",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7750,7 +7750,7 @@
         "fp8"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -7867,7 +7867,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7877,7 +7877,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -7994,7 +7994,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8004,7 +8004,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -8121,7 +8121,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8131,7 +8131,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -8248,7 +8248,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8258,7 +8258,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -8384,7 +8384,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8394,7 +8394,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -8511,7 +8511,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8521,7 +8521,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -8638,7 +8638,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8648,7 +8648,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -8774,7 +8774,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8784,7 +8784,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -8931,7 +8931,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8941,7 +8941,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -9071,7 +9071,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9081,7 +9081,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -9215,7 +9215,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9225,7 +9225,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -9359,7 +9359,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9369,7 +9369,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -9503,7 +9503,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9513,7 +9513,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -9630,7 +9630,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9640,7 +9640,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -9757,7 +9757,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9767,7 +9767,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -9893,7 +9893,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9903,7 +9903,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -10020,7 +10020,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10030,7 +10030,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -10147,7 +10147,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10157,7 +10157,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -10274,7 +10274,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-12T00:11:26.171000000Z",
+          "mergedAt": "2026-12-12T10:20:07.573000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10284,7 +10284,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-12T00:11:26.171000000Z"
+      "updated_at": "2026-12-12T10:20:07.573000000Z"
     }
   },
   "latest": [
