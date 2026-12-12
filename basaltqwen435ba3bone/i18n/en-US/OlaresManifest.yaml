@@ -4,6 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.
     v1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB
     instead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the
     shared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same

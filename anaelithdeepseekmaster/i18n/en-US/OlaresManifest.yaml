@@ -4,6 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
     v1.0.6: anaelith 0.7.2-anaelith.29. When the link between the two Ones drops, the master now reconnects by itself: before, the worker waited on the old link and the app answered nothing until the worker app was restarted. Update the master and the worker together.
     v1.0.5: anaelith 0.7.2-anaelith.29. An agent's turn starts much sooner: reading a tool output of a few hundred tokens no longer empties the experts kept on the graphics cards, so a 300-token turn starts after 1.2 s instead of 1.9 and the answer after it is faster too. Update the master and the worker together.

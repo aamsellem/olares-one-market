@@ -1,15 +1,15 @@
 # syntax=docker/dockerfile:1.7
-# The Basalt engine for Olares One, built from anaelith (github.com/aamsellem/anaelith, MIT, branch `one-086`), our fork of
+# The Basalt engine for Olares One, built from anaelith (github.com/aamsellem/anaelith, MIT, branch `one-087`), our fork of
 # Basalt (github.com/jesdga95/basalt, MIT): the fork's Linux release archive on a CUDA 13 runtime base, with its Python
 # environment. The chart starts it through Model Console's wrapper; alone, the image runs `basalt`.
 #
 # The archive is not downloaded: the fork publishes no release. Make it from the fork's sources with
 #   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
-#   python3 tools/package_release.py --tag v0.7.2-anaelith.30 --platform linux-x64
+#   python3 tools/package_release.py --tag v0.7.3-anaelith.31 --platform linux-x64
 # and put it beside this file. The build stops if it is not the archive named here.
 FROM docker.io/nvidia/cuda:13.0.2-runtime-ubuntu24.04
-ARG BASALT_ARCHIVE=basalt-v0.7.2-anaelith.30-linux-x64.tar.gz
-ARG BASALT_SHA256=5a1f895069f592987c95c4497e82056978af0f867e84fb5b37d408a88005a10f
+ARG BASALT_ARCHIVE=basalt-v0.7.3-anaelith.31-linux-x64.tar.gz
+ARG BASALT_SHA256=77260829f3fc5ac31086e0814700a18996e374ff08aca87ccd9d6fa70d5391b6
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 LANG=C.UTF-8
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv ca-certificates curl \
     libavformat60 libavcodec60 libavutil58 libswscale7 libswresample4 \

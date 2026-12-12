@@ -1,6 +1,6 @@
 apiVersion: v2
-appVersion: '0.7.2-anaelith.30'
+appVersion: '0.7.3-anaelith.31'
 description: DeepSeek-V4.1-Flash on two Olares Ones, the worker's side (layers 20 to 39, the head, the token picks), with the anaelith engine, for the second One, answering the master app on the first over a Thunderbolt cable
 name: anaelithdeepseekworker
 type: application
-version: '1.0.7'
+version: '1.0.8'

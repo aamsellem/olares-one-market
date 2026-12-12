@@ -16,4 +16,4 @@ capabilities:
   vision:       false
   audio:        false
   mtp:          { enabled: false }
-stack: "anaelith 0.7.2 · DeepSeek-V4.1-Flash STQ · the worker of Anaelith DeepSeek Duo Master"
+stack: "anaelith 0.7.3 · DeepSeek-V4.1-Flash STQ · the worker of Anaelith DeepSeek Duo Master"
