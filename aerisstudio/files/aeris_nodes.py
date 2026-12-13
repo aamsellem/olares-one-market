@@ -734,7 +734,7 @@ def _resize(img, h, w):
     return x.movedim(1, -1).clamp(0, 1)
 
 
-ZONE_WEAK, ZONE_STRONG, ZONE_GROW = 3.5, 6.0, 90   # brightness-shift zones: z-scores, dilation (short side /)
+ZONE_WEAK, ZONE_STRONG, ZONE_GROW, ZONE_SHARE = 3.5, 6.0, 90, 0.4   # brightness-shift zones: z-scores, dilation (short side /), share of the top peak
 
 
 def changed_mask(orig, edit, sensitivity=1.0, limit=None):
@@ -770,14 +770,20 @@ def changed_mask(orig, edit, sensitivity=1.0, limit=None):
     m = m | (near & ndi.binary_opening(diff > t * 0.4, iterations=1))
     # where the mark is: a mark shifts the brightness of its whole area one way (lighter for a white logo, darker for a
     # black stamp), while texture the edit re-draws averages out at a slightly larger scale. Only those zones are kept.
+    # One watermark has one colour, so its zones all shift the same way, and they are the strongest ones: a zone is kept
+    # when it shifts like the strongest zone and reaches ZONE_SHARE of its peak (a wall the edit happened to re-light
+    # stays below).
     shift = ndi.gaussian_filter((orig - e).mean(-1), max(2.0, s / 120))
-    z = np.abs(shift) / (1.4826 * np.median(np.abs(shift - np.median(shift))) + 1e-4)
-    zl, zn = ndi.label(z > ZONE_WEAK * sensitivity ** -0.5)
+    z = (shift - np.median(shift)) / (1.4826 * np.median(np.abs(shift - np.median(shift))) + 1e-4)
+    zl, zn = ndi.label(np.abs(z) > ZONE_WEAK * sensitivity ** -0.5)
+    zone = np.zeros_like(m)
     if zn:
-        strong = ndi.maximum(z, zl, range(1, zn + 1))
-        zone = np.isin(zl, 1 + np.flatnonzero(np.asarray(strong) > ZONE_STRONG / sensitivity))
-    else:
-        zone = np.zeros_like(m)
+        idx = range(1, zn + 1)
+        hi_, lo_ = np.asarray(ndi.maximum(z, zl, idx)), np.asarray(ndi.minimum(z, zl, idx))
+        peak = np.where(hi_ >= -lo_, hi_, lo_)       # signed peak of each zone
+        top = peak[np.argmax(np.abs(peak))]
+        keep = (np.sign(peak) == np.sign(top)) & (np.abs(peak) > max(ZONE_STRONG / sensitivity, ZONE_SHARE * abs(top)))
+        zone = np.isin(zl, 1 + np.flatnonzero(keep))
     # (smooth areas skip this filter: nothing is re-drawn there, and a faint mark on a pale sky barely shifts it)
     marks = m & ndi.binary_dilation(zone, iterations=max(2, int(s / ZONE_GROW)))
     m = marks | smooth
@@ -934,9 +940,10 @@ class AerisZoneCrop:
     def INPUT_TYPES(cls):
         return {"required": {"original": ("IMAGE",), "mask": ("MASK",),
                              "megapixels": ("FLOAT", {"default": 1.6, "min": 0.25, "max": 16.0, "step": 0.05}),
-                             "index": ("INT", {"default": 0, "min": 0, "max": 1})}}
+                             "index": ("INT", {"default": 0, "min": 0, "max": 1})},
+                "optional": {"force": ("BOOLEAN", {"default": False})}}
 
-    def run(self, original, mask, megapixels, index):
+    def run(self, original, mask, megapixels, index, force=False):
         import numpy as np
         import torch
         from scipy import ndimage as ndi
@@ -946,6 +953,7 @@ class AerisZoneCrop:
         if index >= len(found):
             return (original[:1, :64, :64, :3], torch.zeros(1, 64, 64), 0, 0, False)
         x, y, w, h, refine = found[index]
+        refine = refine or force   # a zone painted by hand is always edited on its own
         crop = original[:1, y:y + h, x:x + w, :3]
         # the second edit may only change what the first one found, grown a little (its edges, a faint tail)
         big = _resize(torch.from_numpy(m.astype(np.float32))[None, :, :, None], H, W)[0, y:y + h, x:x + w, 0].numpy() > 0.5
@@ -969,13 +977,24 @@ class AerisZonePaste:
                              "limit": ("MASK",),
                              "x": ("INT", {"default": 0, "min": 0, "max": 1 << 16}),
                              "y": ("INT", {"default": 0, "min": 0, "max": 1 << 16}),
-                             "sensitivity": ("FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05})}}
+                             "sensitivity": ("FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05})},
+                "optional": {"mask": ("MASK",)}}
 
-    def run(self, base, base_mask, crop, edited, limit, x, y, sensitivity):
+    def run(self, base, base_mask, crop, edited, limit, x, y, sensitivity, mask=None):
         out = base[:1, :, :, :3].float().clone()
         c = crop[:1, :, :, :3].float().to(out.device)
-        zone, zm, _ = patch_back(c, edited[:1, :, :, :3].float().to(out.device), sensitivity, limit=limit)
         h, w = c.shape[1], c.shape[2]
+        given = None
+        if mask is not None:   # a zone painted by hand: take the edit exactly there (softened edge), no detection
+            import torch
+            from scipy import ndimage as ndi
+            mm = mask.reshape(-1, mask.shape[-2], mask.shape[-1])[:1].float()
+            if mm.shape[-2:] != out.shape[1:3]:
+                mm = _resize(mm[..., None], out.shape[1], out.shape[2])[..., 0]
+            g = mm[0, y:y + h, x:x + w].cpu().numpy() > 0.5
+            g = ndi.gaussian_filter(ndi.binary_dilation(g, iterations=max(2, int(min(h, w) * 0.006))).astype("float32"), max(1.0, min(h, w) * 0.004))
+            given = torch.from_numpy(g)[None]
+        zone, zm, _ = patch_back(c, edited[:1, :, :, :3].float().to(out.device), sensitivity, limit=limit, mask=given)
         a = zm[..., None]
         out[:, y:y + h, x:x + w] = out[:, y:y + h, x:x + w] * (1 - a) + zone * a
         m = base_mask.reshape(1, base_mask.shape[-2], base_mask.shape[-1]).float().to(out.device).clone()
