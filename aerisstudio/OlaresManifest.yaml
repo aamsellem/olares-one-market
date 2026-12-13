@@ -14,7 +14,7 @@ metadata:
   description: "Local AI image and video studio: references with @mentions, storyboards, takes, REST API"
   appid: aerisstudio
   title: Aeris Studio
-  version: '0.4.52'
+  version: '0.4.53'
   categories:
     - Creative
 entrances:
@@ -33,8 +33,11 @@ entrances:
     invisible: true
     authLevel: internal
 spec:
-  versionName: '0.4.52'
+  versionName: '0.4.53'
   upgradeDescription: |
+    0.4.53: the zone editor's eraser gives back exactly the original picture, edges included (a faint outline could
+    stay around an erased zone).
+
     0.4.52: "Remove a watermark" gets a zone editor: in the viewer, "Edit the zone" shows what was retouched; the
     eraser gives the original back there at once, the brush adds an area that is retouched again at full resolution.
 

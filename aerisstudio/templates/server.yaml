@@ -44,7 +44,7 @@ spec:
               mountPath: /data/engine
       containers:
         - name: server
-          image: "docker.io/aamsellem/aeris-studio:0.4.52"
+          image: "docker.io/aamsellem/aeris-studio:0.4.53"
           env:
             - name: AERIS_VERSION
               value: "{{ .Chart.AppVersion }}"

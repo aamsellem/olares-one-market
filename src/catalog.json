@@ -1,6 +1,6 @@
 {
-  "hash": "9a43a701dc0241a6d5e090250c006a0f",
-  "generated_at": 1797120966863,
+  "hash": "2ec33310c12970c7be1c65b7f2135822",
+  "generated_at": 1797122469028,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,12 +38,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b2493556": {
       "id": "b2493556",
       "name": "aerisstudio",
-      "version": "0.4.52",
+      "version": "0.4.53",
       "category": "Creative",
       "categories": [
         "Creative"
@@ -54,7 +54,7 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
@@ -73,7 +73,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
@@ -92,7 +92,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -111,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -130,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -149,7 +149,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -168,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -187,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -206,7 +206,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -225,7 +225,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -244,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -263,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -282,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -301,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -320,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -339,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -358,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -377,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -396,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -415,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -434,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -453,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -472,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -491,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -510,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -529,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -548,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -567,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -586,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -605,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -624,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -643,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -662,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -681,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -700,7 +700,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -719,7 +719,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -738,7 +738,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -757,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -776,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -795,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -814,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -833,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -852,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -871,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -890,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -909,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -928,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -947,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -966,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -985,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -1004,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -1023,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -1042,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1061,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1080,7 +1080,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1099,7 +1099,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1118,7 +1118,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     }
   },
   "details": {
@@ -1237,7 +1237,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1247,7 +1247,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1381,7 +1381,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1391,7 +1391,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1431,18 +1431,18 @@
           }
         }
       ],
-      "chartName": "aerisstudio-0.4.52.tgz",
+      "chartName": "aerisstudio-0.4.53.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/aerisstudio.png",
       "description": "Local AI image and video studio: references with @mentions, storyboards, takes, REST API",
       "appID": "b2493556",
       "title": "Aeris Studio",
-      "version": "0.4.52",
+      "version": "0.4.53",
       "categories": [
         "Creative"
       ],
-      "versionName": "0.4.52",
+      "versionName": "0.4.53",
       "fullDescription": "Aeris Studio turns your Olares One into an image and video studio.\n\n- Create: describe a scene, cite your characters, places and voice with @ (they become the model's references).\n- Projects: write the storyboard with the language model of your choice, then generate every shot with N takes.\n- Models: install workflows from the Store; model files are downloaded once into the shared library.\n- API: everything the UI does is available over REST (API keys in Settings, docs at /api/docs).\n\nThe ComfyUI engine (installed on first start, ~5 minutes) stays warm on the GPU between renders.\n",
-      "upgradeDescription": "0.4.52: \"Remove a watermark\" gets a zone editor: in the viewer, \"Edit the zone\" shows what was retouched; the\neraser gives the original back there at once, the brush adds an area that is retouched again at full resolution.\n\n0.4.51: \"Remove a watermark\" is sharper on big pictures: up to two marked zones are edited again at full\nresolution, and far fewer stray spots of the edit are pasted back (only the zones the mark actually covered).\n\n0.4.50: \"Remove a watermark\": erases a logo, a text overlay or a stamp added on one of your pictures (Qwen Image\nEdit 2.1), then keeps the edit only where something was removed, so the rest keeps its original pixels and full\nresolution. It can upscale the result ×2 or ×4 with Kandinsky SR on the way. The result opens with the before /\nafter slider. New home card.\n\nv0.4.49: store tidy only (new title and category); the app itself is unchanged.\n0.4.48: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its interface already\nadapts to a phone: tab bar at the bottom, cards in two columns).\n\n0.4.47: \"Upscale a picture\" no longer fails on a big picture at ×4: the result may now reach 16,384 px a side\n(was 8,192), and a picture that would pass it is shrunk first instead of refused. A 3000×4000 photo at ×4 gives\n12000×16000 and takes several minutes.\n\n0.4.46: new \"Upscale a picture\" (Kandinsky ImageSR 2.0, MIT): ×2 or ×4 in one diffusion step, sharp and faithful\n(a 1344×768 picture: ×2 in about 13 s, ×4 in about 37 s, 15 GB of VRAM). It has its own card on the home, which\noffers your recent pictures. Every upscale (pictures and videos) now opens with a before / after slider, and a\n100 % button to compare details at full size. The engine adds diffusers 0.43 on its next start.\n\n0.4.44: manga panels drawn with MiniMax H3 Image no longer add passers-by or a second character that the scene\ndoes not describe; a page's place is drawn without inviting extra figures.\n\n0.4.43: manga panels drawn with MiniMax H3 Image are one single shot: no more inset panels, characters drawn twice\nor prompt text written on screens in close-ups. A close-up keeps its framing, with the page's place behind.\n\n0.4.42: Mangas drawn with MiniMax H3 Image no longer get an empty white strip at the top of panels with dialogue,\nand screens or papers in a panel never show readable stray text. Black-and-white mangas print in true greys (no\ncolour tint), and a speech bubble never sits higher than the line before it.\n\n0.4.41: new engine (ComfyUI v0.45.0) and MiniMax H3 Image, MiniMax's open image model: \"Text to image\" (up to 16\nmegapixels in 6 steps) and \"Image edit\" (up to 8 references). Mangas: a « Drawing » choice draws the panels with\nMiniMax H3 Image (real staging, full backgrounds) or Qwen Image Edit; each page has a « Place » where its panels are\ndrawn when they name none. Speech bubbles sit next to whoever speaks, in reading order, off every face and figure,\ntheir tail pointing at the speaker's mouth: the characters are found in each drawn panel by Qwen3-VL. A character\ndrawn twice is flagged. The storyboard follows the manga craft: short bubbles, an establishing panel at each new\nplace, a hook before each page turn. MiniMax H3 Image licence: the EU, the UK, South Korea and the USA need\nMiniMax's written authorization.\n\n0.4.40: new workflow \"MOSS Image · Realistic photo\": text to image with a very natural photographic look (skin,\nlight, candid poses), natively at 2 MP, about 30 s (OpenMOSS MOSS Image base, Apache-2.0). New 18+ workflow \"MOSS\nImage · Amateur photo\", listed only when adult content is allowed; for every 18+ workflow, a prompt that refers to a\nminor is refused. Exporting a film in 1440p no longer stops the server (its memory limit goes from 2 to 6 GB).\n\n0.4.38: MiniMax H3 renders about twice as fast. Every H3 workflow now uses Comfy Kitchen's INT8 attention by\ndefault (a 5 s 480p Reference → Video: 22 → 11 min on the Olares One), with no visible change at the same seed. A\nworkflow that picks its own attention backend keeps it.\n\n0.4.37: new engine (ComfyUI of 2026-11-05) and a new workflow, \"Video upscale · RelayVSR ×2\": doubles a video's\nresolution in seconds, trained on MiniMax H3 clips, keeps the sound. The first start of the engine installs the new\nComfyUI (a few minutes); the previous one stays on disk.\n\n0.4.36: Viggle Remake. Two new video workflows re-shoot a clip and keep its motion, camera, timing and sound:\n\"Replace a character\" (a frame of the clip repainted with the new character is enough) and \"Edit a video\" (remove,\nadd, relight, night instead of day). Powered by Viggle Remake, MiniMax H3 Community License. New \"Adult content\n(18+)\" setting, off by default: off, 18+ workflows are hidden and refused; on (after an age confirmation), their\nrenders are blurred in the grids. Mangas: characters face whoever they fight or talk to, and only the characters a\npanel cites appear in it. Interface: renders of manga panels and character sheets get readable captions, phones get\nfive tabs plus \"More\", a manga shows its cast first, the pages count goes up to 50, ingredient descriptions read as\ntext.\n\n0.4.35: manga fixes from a real test. Panels no longer draw empty speech bubbles, close-ups of objects no longer\ngrow an animal paw, every panel knows the story's setting (no more blank backgrounds), shout bubbles stay inside\ntheir panel and every bubble tail and spike gets its black outline. \"Manga version\" draws a truly manga-styled\ncharacter (manga eyes, inked hair) instead of a realistic pencil portrait.\n\n0.4.34: an @mention followed by an apostrophe (\"@Fur's paw\", \"@Lea’s house\") now cites the ingredient; before, it\nwas taken as an unknown name and the reference was left out.\n\n0.4.33: manga characters stay single. The first time a character is used in a manga, Aéris draws once a clean\nfull-length figure of it from its reference (often a sheet with many poses) and draws the panels from that figure:\nno more panels copying a whole character sheet. The figure shows in the ingredient preview (\"For mangas\").\n\n0.4.32: manga panels draw one scene with each character once. When a character's reference is a model sheet, the\npanels no longer copy the sheet (several poses, colour swatches, props); each panel knows who its characters are\n(their description), close-ups of a paw or hand keep the character's species, backgrounds are always drawn, and\nthe built-in storyboard writes concrete scenes.\n\n0.4.31: proper manga lettering. Round speech bubbles sized to their lines with a curved tail that merges into the\noutline, cloud-shaped thoughts, spiky shouts (new \"Shout\" kind), narration boxes in the corner, sound effects kept\ninside their panel, smooth edges and a comic lettering font (Shantell Sans); punctuation never wraps alone. Click\nan ingredient to preview it large (picture or video, photo / sheet, voice), with Cite, Edit and Download.\n\n0.4.30: new **Mangas** space. A manga has volumes, a volume has pages, a page has panels. Write the storyboard of a\nvolume (with your language model, or a built-in page rhythm): each page gets a layout (splash, tiers, 4-koma,\naction, grids) and each panel a shot, what it shows with your @ingredients, and its speech bubbles, thoughts,\ncaptions and sound effects. Panels are drawn by Qwen Image Edit with your characters and places as references, in\nblack and white with screentones, in colour or as a webtoon; pages are laid out with the bubbles, right-to-left or\nleft-to-right, and each volume exports as PDF or CBZ. Ingredients can be marked \"for mangas\", and a character\ngets a \"Manga version\" button that draws its manga model sheet as a new ingredient.\n\n0.4.29: fixes 0.4.28, which stopped long 720p MiniMax H3 renders (15 s) by mistake. Those clips run part of the model\nfrom system RAM and are slower, about 4 minutes a step, but they finish: they now run to the end. Only a render that\nshows no progress at all for 25 minutes is stopped and started again once.\n\n0.4.28: no more stuck renders. The engine could keep a big model in the graphics card's memory and run the next\nvideo entirely from system RAM: a render then took hours, or never ended. Heavy renders now start on an emptied\nengine, and a render left in RAM, or showing no progress for 25 minutes, is stopped and started again once on its\nown (then reported clearly if it happens twice).\n\n0.4.27: **continue a take** with MiniMax H3. A shot linked to the previous one with the Extended transition now\nreally picks up where that shot's chosen take ends: its last 1.6 s (picture and sound) open the new clip, so\npositions, motion and voices carry on with no visible join. While the previous take renders, the shot waits and\nstarts on its own. Also as a workflow, MiniMax H3 · Continue a take: drop a take, describe what comes next, get the\ncontinuation and the joined clip.\n\n0.4.26: new **MOSS-Image Edit** workflows (Turbo, 4 steps, and Quality, 12 steps): edit a photo with one sentence\n(\"Change only the denim jacket to a red leather jacket. Keep …\"), about twice as fast as Qwen Image Edit. The engine\nmoves to ComfyUI 0.43.2 (it installs itself at the first start, a few minutes). The On-screen text of a shot is now\nburned as a banner at the bottom of that shot in the exported film.\n\n0.4.25: graphic shots now appear in the exported film: their text (the Graphic field, or the shot title) becomes a\nfull-screen title card for the shot's duration. Before, they were silently left out.\n\n0.4.24: voices in .ogg, .m4a, .flac (and audio-only .webm recordings) are accepted again; before, they were refused\nwith \"a voice takes an audio file\".\n\n0.4.23: every camera-move card now plays its preview as soon as you hover it (before, only the selected one moved).\n\n0.4.22: the camera-move cards (Static shot, Dolly in, Orbit…) play their preview on hover again on computers set to\nreduce motion; it then plays once, a little slower.\n\n0.4.21: a new **character sheet**, now made with Qwen Image Edit 2.1 instead of a video frame: photographic faces\n(no more waxy skin or streaks), and the layout used by the pros: on the left the full body from the front with the\nface erased and from the back, on the right a large portrait, so the video models copy one face only. It takes a\nfull-length photo plus, if you have one, a close-up of the face.\n\n0.4.20: fixed a blank, inert interface after an upgrade: the browser could keep interface files from an older\nversion. Each version now loads its files from its own address, so an upgrade always takes effect at once.\n\n0.4.19: **My renders** is now in strict chronological order: one section per day (today, yesterday, then the date),\nnewest first, read left to right, each render with its time. A render can be **hidden** (its preview is blurred\neverywhere, revealed on demand in the viewer, handy for sensitive content) or **deleted** with its files. The short forms accept an optional **place, style and voice**\nfrom your ingredients. A video character offered in a photo field now gives its first image. The talking\ncharacter form asks the model to clearly articulate the line, and its example now really talks.\nFixed: after an upgrade the browser could keep old interface files and leave every button inert; the interface\nfiles are now always revalidated.\n\n0.4.17: an ingredient can now be a **video** (a character, a place or a style): mentioned with @, it is sent as a\nreference video to the models that take them (H3, Pika) and as its first image to the others. A 360° video or a\ncharacter sheet can be added to your ingredients in one click from its render. The video forms (extend, replace a\nperson) offer your latest video renders. An uploaded photo or video now shows as a preview, not its file name.\n\n0.4.16: each card of the home now opens a **short form** asking only what that use case needs: a photo for the\n360° video, a photo and a line for a talking character, a video and a photo to replace someone… no prompt to\nwrite (the full composer stays one click away). **My renders** shows the render queue at the top: what is rendering,\nits step and time left, what waits, with a cancel button. The **360° character video** is now in 1080p.\n\n0.4.15: much faster pages: creations, projects and characters now show light previews instead of the full-size\nfiles (often several megabytes each); a video only loads when you hover it or open it.\n\n0.4.14: the **360° character video** is now a split screen: the face in close-up on the left and the whole body on\na turntable on the right turn all the way round together, without walking. Start it from a photo of the character.\n\n0.4.13: new **H3 · 360° character video**: your character turns all the way round on a grey backdrop, a turnaround\nboard in the best quality (768p by default); it has its own card on the home.\n\n0.4.12: a new home, **\"What do you want to do?\"**: one card per use case (image, edit, text to video, a talking\ncharacter, keyframes, extend a video, replace a person, character sheet, film from a storyboard), each with an\nexample; a card opens the right tool with an example prompt to adapt. All your renders now live on their own page,\n**My renders**. Fixed: a finished render could occasionally come back without its video.\n\n0.4.11: the character **Sheet** is now three studio photos side by side on grey: face close-up, full body from\nthe front and from the back (optional: bodies without the head), cropped to the panels.\n\n0.4.10: **Test connection** (Settings → Language models) now checks the providers as you typed them, before\nsaving: it used to test the saved list, so a new provider always showed \"0 models\". Olares browser addresses of an\nLLM app work too; the shared-address tip only shows when a test fails.\n\n0.4.9: a **Sheet** button on every character: Aéris turns the photo into a reference sheet (large face front,\nthree-quarter and profile, body front, side and back without the head) that becomes the character's reference;\nthe photo is kept and you can switch back. New **Pika H3 Flex · Reference to Video**: Pika's post-trained H3,\nreferences in 6 steps (about 2.5x faster than the 20-step mode).\n\n0.4.8: new **MiniMax H3 · Character sheet**: one to five photos of a person become an 8-view reference sheet\n(front, three-quarter, profile, back, face and upper-body close-ups) in about a minute. Clearer messages when the\nGPU runs out of memory or a keyframe falls after the end of the video.\n\n0.4.7: **Export the film** from a project's menu: the chosen take of every shot, in order, in one MP4 with its\nsound. Time left on a render now follows past renders of the same kind (right for two-pass workflows).\n\n0.4.6: new **H3 · Extend a video**: drop a clip and describe what happens next; FastH3 continues it from its last\nsecond (motion and sound) and joins both (about 75 s for 5 more seconds in 480p). Every video in your creations\nnow has an **Extend** button.\n\n0.4.5: new **MiniMax H3 · Keyframes**: up to four images on the timeline, H3 animates from one to the next with\nsynced sound (storyboard frames → one shot). Motion transfer is sharper (pose strength 0.85). A creation now shows\nthe prompt the workflow wrote itself (Openjutsu's Qwen3-VL description). Settings show the app version. Store\nlisting fixed when a source mixes ranked and unranked workflows.\n\n0.4.4: an update or restart no longer loses a running creation: Aéris picks up what the engine was rendering and\ncollects the result, instead of marking it failed and rendering it again. Brief engine outages requeue the job.\n\n0.4.3: **H3 · Regenerate HD** now renders in 1080p or 2K (2560×1440, about 13 min for 5 s). New **MiniMax H3 ·\nMotion transfer (pose)**: a driving video's poses animate your character from a reference image, with synced\nsound (Fun ControlNet-Union on the NVFP4 H3 model). New \"Video → Video\" mode in the composer (also Openjutsu).\n\n0.4.2: **H3 · Regenerate HD 1080p** in the \"Aéris · aamsellem\" source: a 768p FastH3 draft re-rendered at 1080p\nby NVIDIA's Open-H3-Regenerate refiner (about 6.5 min for a 5 s clip, draft and HD both kept). Workflows no longer\nfail with \"nodes missing\" right after the engine restarts, and node packs retry their download.\n\n0.4.1: the engine now loads LoRAs in Diffusers format for MiniMax H3 (e.g. NVIDIA's Open-H3-Regenerate), and the\nStore can carry hidden experimental workflows. H3 NVFP4 models now download from a public mirror (the previous\nrepository became gated).\n\n0.4.0: **workflows with extra ComfyUI nodes**: a workflow can declare the node packs it needs; Aéris installs them\n(pinned versions) and restarts the engine on its own. First one in the \"Aéris · aamsellem\" source: **Openjutsu ·\nSwap a person** (MIT, by D3voz): drop a video and a photo, the main person becomes your character, motion and\nsoundtrack kept (480p, 3 s clip in 109 s on Olares One). The composer takes files (video, image, sound) by button\nor drag-and-drop. Seeds respect each workflow's range.\n\n0.3.0: **English interface** (follows the browser language, switch in Settings; server messages, workflow\ntitles and settings, and the written storyboard follow too). **Workflow sources**: the Store merges the\nComfy-Org templates, the curated \"Aéris · aamsellem\" source (refreshed from the market) and any catalog URL you\nadd in Settings. Clearer storyboard-model test: it says why a provider lists no model and gives the internal\nOlares address to use (http://sharedentrances-api.<app>-shared/v1) instead of the browser one. Groundwork for\nworkflows that need extra ComfyUI nodes (installed on demand, engine restarted automatically).\n\n0.2.2: fix spoken shots staying \"running\" forever after the render (the trimming step crashed); a crash in a job\nnow marks it failed instead of leaving it stuck. Stuck jobs are re-run automatically after the upgrade.\n\n0.2.1: spoken shots are cut to the exact length of the cloned line and the clean voice is laid back on the video\n(H3 rounds clip length up and used to repeat the end of the line in the extra frames, e.g. \"et il s'en souvient\net il s'en souvient\").\n\n0.2.0: **your cloned voice**. A new voice service (VoxCPM2 on CPU, chosen in a blind listening test, plus Whisper)\nsays each line with your own voice from a 10-20 s recording; the H3 lip-sync workflow then follows that audio, so\nthe clip lasts exactly the line and H3 no longer invents words. Pick it per project (\"Voix des répliques\") or via the\nAPI (`speech: {voice, text}`). New \"Fidélité du visage\" setting on H3 (default Maximale: the reference photo is no\nlonger shrunk to the video size, which kept the outfit but lost facial features). Installed workflows now pick up\ncatalog fixes on restart.\n\n0.1.2: project shots no longer prepend \"Gros plan, plan fixe.\" to the prompt — MiniMax H3 was speaking it aloud\nas gibberish before each line (found by transcribing a storyboard test); framing now lives inside the prompt\nsentence. The interface retries automatically when the Olares gateway answers 502/503/504 during a restart.\n\n0.1.1: engine fixes found on Olares One — the PyTorch image has no ensurepip (venv now driven by the system pip),\nand ComfyUI crashed at start under GPU sharing (now uses the plain CUDA allocator without pinned memory).\nCurated defaults (e.g. 9:16 for H3) now apply when the API call doesn't set them. Validated on Olares One:\nZ-Image Turbo 768×1344 in 6.1 s warm (20 s cold), MiniMax H3 reference-to-video 4 s 480p with two @references in 62 s.\n\n0.1.0: first release. ComfyUI engine kept warm on the GPU, workflow Store (Comfy-Org templates, MIT), curated\nOlares One workflows (MiniMax H3 reference and lip-sync, FastH3, Z-Image Turbo, Qwen Image 2.1 + Edit, NVFP4),\nprojects with an AI-written storyboard (any OpenAI-compatible model), takes per shot, ingredients cited with @,\nREST API with keys. Reuses the shared model library (Common/comfyui/model) already filled by FlowStudio.\n",
+      "upgradeDescription": "0.4.53: the zone editor's eraser gives back exactly the original picture, edges included (a faint outline could\nstay around an erased zone).\n\n0.4.52: \"Remove a watermark\" gets a zone editor: in the viewer, \"Edit the zone\" shows what was retouched; the\neraser gives the original back there at once, the brush adds an area that is retouched again at full resolution.\n\n0.4.51: \"Remove a watermark\" is sharper on big pictures: up to two marked zones are edited again at full\nresolution, and far fewer stray spots of the edit are pasted back (only the zones the mark actually covered).\n\n0.4.50: \"Remove a watermark\": erases a logo, a text overlay or a stamp added on one of your pictures (Qwen Image\nEdit 2.1), then keeps the edit only where something was removed, so the rest keeps its original pixels and full\nresolution. It can upscale the result ×2 or ×4 with Kandinsky SR on the way. The result opens with the before /\nafter slider. New home card.\n\nv0.4.49: store tidy only (new title and category); the app itself is unchanged.\n0.4.48: the app shows in LarePass on a phone and on the mobile version of Olares Desktop (its interface already\nadapts to a phone: tab bar at the bottom, cards in two columns).\n\n0.4.47: \"Upscale a picture\" no longer fails on a big picture at ×4: the result may now reach 16,384 px a side\n(was 8,192), and a picture that would pass it is shrunk first instead of refused. A 3000×4000 photo at ×4 gives\n12000×16000 and takes several minutes.\n\n0.4.46: new \"Upscale a picture\" (Kandinsky ImageSR 2.0, MIT): ×2 or ×4 in one diffusion step, sharp and faithful\n(a 1344×768 picture: ×2 in about 13 s, ×4 in about 37 s, 15 GB of VRAM). It has its own card on the home, which\noffers your recent pictures. Every upscale (pictures and videos) now opens with a before / after slider, and a\n100 % button to compare details at full size. The engine adds diffusers 0.43 on its next start.\n\n0.4.44: manga panels drawn with MiniMax H3 Image no longer add passers-by or a second character that the scene\ndoes not describe; a page's place is drawn without inviting extra figures.\n\n0.4.43: manga panels drawn with MiniMax H3 Image are one single shot: no more inset panels, characters drawn twice\nor prompt text written on screens in close-ups. A close-up keeps its framing, with the page's place behind.\n\n0.4.42: Mangas drawn with MiniMax H3 Image no longer get an empty white strip at the top of panels with dialogue,\nand screens or papers in a panel never show readable stray text. Black-and-white mangas print in true greys (no\ncolour tint), and a speech bubble never sits higher than the line before it.\n\n0.4.41: new engine (ComfyUI v0.45.0) and MiniMax H3 Image, MiniMax's open image model: \"Text to image\" (up to 16\nmegapixels in 6 steps) and \"Image edit\" (up to 8 references). Mangas: a « Drawing » choice draws the panels with\nMiniMax H3 Image (real staging, full backgrounds) or Qwen Image Edit; each page has a « Place » where its panels are\ndrawn when they name none. Speech bubbles sit next to whoever speaks, in reading order, off every face and figure,\ntheir tail pointing at the speaker's mouth: the characters are found in each drawn panel by Qwen3-VL. A character\ndrawn twice is flagged. The storyboard follows the manga craft: short bubbles, an establishing panel at each new\nplace, a hook before each page turn. MiniMax H3 Image licence: the EU, the UK, South Korea and the USA need\nMiniMax's written authorization.\n\n0.4.40: new workflow \"MOSS Image · Realistic photo\": text to image with a very natural photographic look (skin,\nlight, candid poses), natively at 2 MP, about 30 s (OpenMOSS MOSS Image base, Apache-2.0). New 18+ workflow \"MOSS\nImage · Amateur photo\", listed only when adult content is allowed; for every 18+ workflow, a prompt that refers to a\nminor is refused. Exporting a film in 1440p no longer stops the server (its memory limit goes from 2 to 6 GB).\n\n0.4.38: MiniMax H3 renders about twice as fast. Every H3 workflow now uses Comfy Kitchen's INT8 attention by\ndefault (a 5 s 480p Reference → Video: 22 → 11 min on the Olares One), with no visible change at the same seed. A\nworkflow that picks its own attention backend keeps it.\n\n0.4.37: new engine (ComfyUI of 2026-11-05) and a new workflow, \"Video upscale · RelayVSR ×2\": doubles a video's\nresolution in seconds, trained on MiniMax H3 clips, keeps the sound. The first start of the engine installs the new\nComfyUI (a few minutes); the previous one stays on disk.\n\n0.4.36: Viggle Remake. Two new video workflows re-shoot a clip and keep its motion, camera, timing and sound:\n\"Replace a character\" (a frame of the clip repainted with the new character is enough) and \"Edit a video\" (remove,\nadd, relight, night instead of day). Powered by Viggle Remake, MiniMax H3 Community License. New \"Adult content\n(18+)\" setting, off by default: off, 18+ workflows are hidden and refused; on (after an age confirmation), their\nrenders are blurred in the grids. Mangas: characters face whoever they fight or talk to, and only the characters a\npanel cites appear in it. Interface: renders of manga panels and character sheets get readable captions, phones get\nfive tabs plus \"More\", a manga shows its cast first, the pages count goes up to 50, ingredient descriptions read as\ntext.\n\n0.4.35: manga fixes from a real test. Panels no longer draw empty speech bubbles, close-ups of objects no longer\ngrow an animal paw, every panel knows the story's setting (no more blank backgrounds), shout bubbles stay inside\ntheir panel and every bubble tail and spike gets its black outline. \"Manga version\" draws a truly manga-styled\ncharacter (manga eyes, inked hair) instead of a realistic pencil portrait.\n\n0.4.34: an @mention followed by an apostrophe (\"@Fur's paw\", \"@Lea’s house\") now cites the ingredient; before, it\nwas taken as an unknown name and the reference was left out.\n\n0.4.33: manga characters stay single. The first time a character is used in a manga, Aéris draws once a clean\nfull-length figure of it from its reference (often a sheet with many poses) and draws the panels from that figure:\nno more panels copying a whole character sheet. The figure shows in the ingredient preview (\"For mangas\").\n\n0.4.32: manga panels draw one scene with each character once. When a character's reference is a model sheet, the\npanels no longer copy the sheet (several poses, colour swatches, props); each panel knows who its characters are\n(their description), close-ups of a paw or hand keep the character's species, backgrounds are always drawn, and\nthe built-in storyboard writes concrete scenes.\n\n0.4.31: proper manga lettering. Round speech bubbles sized to their lines with a curved tail that merges into the\noutline, cloud-shaped thoughts, spiky shouts (new \"Shout\" kind), narration boxes in the corner, sound effects kept\ninside their panel, smooth edges and a comic lettering font (Shantell Sans); punctuation never wraps alone. Click\nan ingredient to preview it large (picture or video, photo / sheet, voice), with Cite, Edit and Download.\n\n0.4.30: new **Mangas** space. A manga has volumes, a volume has pages, a page has panels. Write the storyboard of a\nvolume (with your language model, or a built-in page rhythm): each page gets a layout (splash, tiers, 4-koma,\naction, grids) and each panel a shot, what it shows with your @ingredients, and its speech bubbles, thoughts,\ncaptions and sound effects. Panels are drawn by Qwen Image Edit with your characters and places as references, in\nblack and white with screentones, in colour or as a webtoon; pages are laid out with the bubbles, right-to-left or\nleft-to-right, and each volume exports as PDF or CBZ. Ingredients can be marked \"for mangas\", and a character\ngets a \"Manga version\" button that draws its manga model sheet as a new ingredient.\n\n0.4.29: fixes 0.4.28, which stopped long 720p MiniMax H3 renders (15 s) by mistake. Those clips run part of the model\nfrom system RAM and are slower, about 4 minutes a step, but they finish: they now run to the end. Only a render that\nshows no progress at all for 25 minutes is stopped and started again once.\n\n0.4.28: no more stuck renders. The engine could keep a big model in the graphics card's memory and run the next\nvideo entirely from system RAM: a render then took hours, or never ended. Heavy renders now start on an emptied\nengine, and a render left in RAM, or showing no progress for 25 minutes, is stopped and started again once on its\nown (then reported clearly if it happens twice).\n\n0.4.27: **continue a take** with MiniMax H3. A shot linked to the previous one with the Extended transition now\nreally picks up where that shot's chosen take ends: its last 1.6 s (picture and sound) open the new clip, so\npositions, motion and voices carry on with no visible join. While the previous take renders, the shot waits and\nstarts on its own. Also as a workflow, MiniMax H3 · Continue a take: drop a take, describe what comes next, get the\ncontinuation and the joined clip.\n\n0.4.26: new **MOSS-Image Edit** workflows (Turbo, 4 steps, and Quality, 12 steps): edit a photo with one sentence\n(\"Change only the denim jacket to a red leather jacket. Keep …\"), about twice as fast as Qwen Image Edit. The engine\nmoves to ComfyUI 0.43.2 (it installs itself at the first start, a few minutes). The On-screen text of a shot is now\nburned as a banner at the bottom of that shot in the exported film.\n\n0.4.25: graphic shots now appear in the exported film: their text (the Graphic field, or the shot title) becomes a\nfull-screen title card for the shot's duration. Before, they were silently left out.\n\n0.4.24: voices in .ogg, .m4a, .flac (and audio-only .webm recordings) are accepted again; before, they were refused\nwith \"a voice takes an audio file\".\n\n0.4.23: every camera-move card now plays its preview as soon as you hover it (before, only the selected one moved).\n\n0.4.22: the camera-move cards (Static shot, Dolly in, Orbit…) play their preview on hover again on computers set to\nreduce motion; it then plays once, a little slower.\n\n0.4.21: a new **character sheet**, now made with Qwen Image Edit 2.1 instead of a video frame: photographic faces\n(no more waxy skin or streaks), and the layout used by the pros: on the left the full body from the front with the\nface erased and from the back, on the right a large portrait, so the video models copy one face only. It takes a\nfull-length photo plus, if you have one, a close-up of the face.\n\n0.4.20: fixed a blank, inert interface after an upgrade: the browser could keep interface files from an older\nversion. Each version now loads its files from its own address, so an upgrade always takes effect at once.\n\n0.4.19: **My renders** is now in strict chronological order: one section per day (today, yesterday, then the date),\nnewest first, read left to right, each render with its time. A render can be **hidden** (its preview is blurred\neverywhere, revealed on demand in the viewer, handy for sensitive content) or **deleted** with its files. The short forms accept an optional **place, style and voice**\nfrom your ingredients. A video character offered in a photo field now gives its first image. The talking\ncharacter form asks the model to clearly articulate the line, and its example now really talks.\nFixed: after an upgrade the browser could keep old interface files and leave every button inert; the interface\nfiles are now always revalidated.\n\n0.4.17: an ingredient can now be a **video** (a character, a place or a style): mentioned with @, it is sent as a\nreference video to the models that take them (H3, Pika) and as its first image to the others. A 360° video or a\ncharacter sheet can be added to your ingredients in one click from its render. The video forms (extend, replace a\nperson) offer your latest video renders. An uploaded photo or video now shows as a preview, not its file name.\n\n0.4.16: each card of the home now opens a **short form** asking only what that use case needs: a photo for the\n360° video, a photo and a line for a talking character, a video and a photo to replace someone… no prompt to\nwrite (the full composer stays one click away). **My renders** shows the render queue at the top: what is rendering,\nits step and time left, what waits, with a cancel button. The **360° character video** is now in 1080p.\n\n0.4.15: much faster pages: creations, projects and characters now show light previews instead of the full-size\nfiles (often several megabytes each); a video only loads when you hover it or open it.\n\n0.4.14: the **360° character video** is now a split screen: the face in close-up on the left and the whole body on\na turntable on the right turn all the way round together, without walking. Start it from a photo of the character.\n\n0.4.13: new **H3 · 360° character video**: your character turns all the way round on a grey backdrop, a turnaround\nboard in the best quality (768p by default); it has its own card on the home.\n\n0.4.12: a new home, **\"What do you want to do?\"**: one card per use case (image, edit, text to video, a talking\ncharacter, keyframes, extend a video, replace a person, character sheet, film from a storyboard), each with an\nexample; a card opens the right tool with an example prompt to adapt. All your renders now live on their own page,\n**My renders**. Fixed: a finished render could occasionally come back without its video.\n\n0.4.11: the character **Sheet** is now three studio photos side by side on grey: face close-up, full body from\nthe front and from the back (optional: bodies without the head), cropped to the panels.\n\n0.4.10: **Test connection** (Settings → Language models) now checks the providers as you typed them, before\nsaving: it used to test the saved list, so a new provider always showed \"0 models\". Olares browser addresses of an\nLLM app work too; the shared-address tip only shows when a test fails.\n\n0.4.9: a **Sheet** button on every character: Aéris turns the photo into a reference sheet (large face front,\nthree-quarter and profile, body front, side and back without the head) that becomes the character's reference;\nthe photo is kept and you can switch back. New **Pika H3 Flex · Reference to Video**: Pika's post-trained H3,\nreferences in 6 steps (about 2.5x faster than the 20-step mode).\n\n0.4.8: new **MiniMax H3 · Character sheet**: one to five photos of a person become an 8-view reference sheet\n(front, three-quarter, profile, back, face and upper-body close-ups) in about a minute. Clearer messages when the\nGPU runs out of memory or a keyframe falls after the end of the video.\n\n0.4.7: **Export the film** from a project's menu: the chosen take of every shot, in order, in one MP4 with its\nsound. Time left on a render now follows past renders of the same kind (right for two-pass workflows).\n\n0.4.6: new **H3 · Extend a video**: drop a clip and describe what happens next; FastH3 continues it from its last\nsecond (motion and sound) and joins both (about 75 s for 5 more seconds in 480p). Every video in your creations\nnow has an **Extend** button.\n\n0.4.5: new **MiniMax H3 · Keyframes**: up to four images on the timeline, H3 animates from one to the next with\nsynced sound (storyboard frames → one shot). Motion transfer is sharper (pose strength 0.85). A creation now shows\nthe prompt the workflow wrote itself (Openjutsu's Qwen3-VL description). Settings show the app version. Store\nlisting fixed when a source mixes ranked and unranked workflows.\n\n0.4.4: an update or restart no longer loses a running creation: Aéris picks up what the engine was rendering and\ncollects the result, instead of marking it failed and rendering it again. Brief engine outages requeue the job.\n\n0.4.3: **H3 · Regenerate HD** now renders in 1080p or 2K (2560×1440, about 13 min for 5 s). New **MiniMax H3 ·\nMotion transfer (pose)**: a driving video's poses animate your character from a reference image, with synced\nsound (Fun ControlNet-Union on the NVFP4 H3 model). New \"Video → Video\" mode in the composer (also Openjutsu).\n\n0.4.2: **H3 · Regenerate HD 1080p** in the \"Aéris · aamsellem\" source: a 768p FastH3 draft re-rendered at 1080p\nby NVIDIA's Open-H3-Regenerate refiner (about 6.5 min for a 5 s clip, draft and HD both kept). Workflows no longer\nfail with \"nodes missing\" right after the engine restarts, and node packs retry their download.\n\n0.4.1: the engine now loads LoRAs in Diffusers format for MiniMax H3 (e.g. NVIDIA's Open-H3-Regenerate), and the\nStore can carry hidden experimental workflows. H3 NVFP4 models now download from a public mirror (the previous\nrepository became gated).\n\n0.4.0: **workflows with extra ComfyUI nodes**: a workflow can declare the node packs it needs; Aéris installs them\n(pinned versions) and restarts the engine on its own. First one in the \"Aéris · aamsellem\" source: **Openjutsu ·\nSwap a person** (MIT, by D3voz): drop a video and a photo, the main person becomes your character, motion and\nsoundtrack kept (480p, 3 s clip in 109 s on Olares One). The composer takes files (video, image, sound) by button\nor drag-and-drop. Seeds respect each workflow's range.\n\n0.3.0: **English interface** (follows the browser language, switch in Settings; server messages, workflow\ntitles and settings, and the written storyboard follow too). **Workflow sources**: the Store merges the\nComfy-Org templates, the curated \"Aéris · aamsellem\" source (refreshed from the market) and any catalog URL you\nadd in Settings. Clearer storyboard-model test: it says why a provider lists no model and gives the internal\nOlares address to use (http://sharedentrances-api.<app>-shared/v1) instead of the browser one. Groundwork for\nworkflows that need extra ComfyUI nodes (installed on demand, engine restarted automatically).\n\n0.2.2: fix spoken shots staying \"running\" forever after the render (the trimming step crashed); a crash in a job\nnow marks it failed instead of leaving it stuck. Stuck jobs are re-run automatically after the upgrade.\n\n0.2.1: spoken shots are cut to the exact length of the cloned line and the clean voice is laid back on the video\n(H3 rounds clip length up and used to repeat the end of the line in the extra frames, e.g. \"et il s'en souvient\net il s'en souvient\").\n\n0.2.0: **your cloned voice**. A new voice service (VoxCPM2 on CPU, chosen in a blind listening test, plus Whisper)\nsays each line with your own voice from a 10-20 s recording; the H3 lip-sync workflow then follows that audio, so\nthe clip lasts exactly the line and H3 no longer invents words. Pick it per project (\"Voix des répliques\") or via the\nAPI (`speech: {voice, text}`). New \"Fidélité du visage\" setting on H3 (default Maximale: the reference photo is no\nlonger shrunk to the video size, which kept the outfit but lost facial features). Installed workflows now pick up\ncatalog fixes on restart.\n\n0.1.2: project shots no longer prepend \"Gros plan, plan fixe.\" to the prompt — MiniMax H3 was speaking it aloud\nas gibberish before each line (found by transcribing a storyboard test); framing now lives inside the prompt\nsentence. The interface retries automatically when the Olares gateway answers 502/503/504 during a restart.\n\n0.1.1: engine fixes found on Olares One — the PyTorch image has no ensurepip (venv now driven by the system pip),\nand ComfyUI crashed at start under GPU sharing (now uses the plain CUDA allocator without pinned memory).\nCurated defaults (e.g. 9:16 for H3) now apply when the API call doesn't set them. Validated on Olares One:\nZ-Image Turbo 768×1344 in 6.1 s warm (20 s cold), MiniMax H3 reference-to-video 4 s 480p with two @references in 62 s.\n\n0.1.0: first release. ComfyUI engine kept warm on the GPU, workflow Store (Comfy-Org templates, MIT), curated\nOlares One workflows (MiniMax H3 reference and lip-sync, FastH3, Z-Image Turbo, Qwen Image 2.1 + Edit, NVFP4),\nprojects with an AI-written storyboard (any OpenAI-compatible model), takes per shot, ingredients cited with @,\nREST API with keys. Reuses the shared model library (Common/comfyui/model) already filled by FlowStudio.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/aerisstudio-bento.png"
       ],
@@ -1548,16 +1548,16 @@
       "versionHistory": [
         {
           "appName": "aerisstudio",
-          "version": "0.4.52",
-          "versionName": "0.4.52",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "version": "0.4.53",
+          "versionName": "0.4.53",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
@@ -1808,7 +1808,7 @@
           "appName": "anaelithdeepseekmaster",
           "version": "1.0.9",
           "versionName": "0.7.3-anaelith.32",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1818,7 +1818,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
@@ -2003,7 +2003,7 @@
           "appName": "anaelithdeepseekworker",
           "version": "1.0.9",
           "versionName": "0.7.3-anaelith.32",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2013,7 +2013,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -2254,7 +2254,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2264,7 +2264,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -2505,7 +2505,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2515,7 +2515,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2756,7 +2756,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2766,7 +2766,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -3007,7 +3007,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3017,7 +3017,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -3258,7 +3258,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3268,7 +3268,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -3509,7 +3509,7 @@
           "appName": "basaltqwen435ba3bone",
           "version": "1.0.12",
           "versionName": "0.7.3-anaelith.31",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3519,7 +3519,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3760,7 +3760,7 @@
           "appName": "basaltqwen4uncensoredone",
           "version": "1.1.2",
           "versionName": "0.7.1-anaelith.22",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3770,7 +3770,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -3887,7 +3887,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3897,7 +3897,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -4062,7 +4062,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.14",
           "versionName": "0.2.2-rc.5",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4072,7 +4072,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -4189,7 +4189,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4199,7 +4199,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -4333,7 +4333,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4343,7 +4343,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -4460,7 +4460,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4470,7 +4470,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -4587,7 +4587,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4597,7 +4597,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -4735,7 +4735,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4745,7 +4745,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -4871,7 +4871,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4881,7 +4881,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -5007,7 +5007,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5017,7 +5017,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -5143,7 +5143,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5153,7 +5153,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -5279,7 +5279,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5289,7 +5289,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -5419,7 +5419,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5429,7 +5429,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5550,7 +5550,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5560,7 +5560,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -5677,7 +5677,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5687,7 +5687,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -5971,7 +5971,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5981,7 +5981,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -6098,7 +6098,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6108,7 +6108,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -6225,7 +6225,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6235,7 +6235,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -6361,7 +6361,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6371,7 +6371,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -6497,7 +6497,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6507,7 +6507,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -6633,7 +6633,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6643,7 +6643,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -6769,7 +6769,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6779,7 +6779,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -6905,7 +6905,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6915,7 +6915,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -7041,7 +7041,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7051,7 +7051,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -7177,7 +7177,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7187,7 +7187,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -7304,7 +7304,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7314,7 +7314,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -7440,7 +7440,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7450,7 +7450,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -7584,7 +7584,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7594,7 +7594,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -7740,7 +7740,7 @@
           "appName": "neuralplayone",
           "version": "0.1.23",
           "versionName": "0.1.23",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7750,7 +7750,7 @@
         "fp8"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -7867,7 +7867,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7877,7 +7877,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -7994,7 +7994,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8004,7 +8004,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -8121,7 +8121,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8131,7 +8131,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -8248,7 +8248,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8258,7 +8258,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -8384,7 +8384,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8394,7 +8394,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -8511,7 +8511,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8521,7 +8521,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -8638,7 +8638,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8648,7 +8648,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -8774,7 +8774,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8784,7 +8784,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -8931,7 +8931,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8941,7 +8941,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -9071,7 +9071,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9081,7 +9081,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -9215,7 +9215,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9225,7 +9225,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -9359,7 +9359,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9369,7 +9369,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -9503,7 +9503,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9513,7 +9513,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -9630,7 +9630,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9640,7 +9640,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -9757,7 +9757,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9767,7 +9767,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -9893,7 +9893,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9903,7 +9903,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -10020,7 +10020,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10030,7 +10030,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -10147,7 +10147,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10157,7 +10157,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -10274,7 +10274,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-13T00:16:06.863000000Z",
+          "mergedAt": "2026-12-13T00:41:09.028000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10284,7 +10284,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-13T00:16:06.863000000Z"
+      "updated_at": "2026-12-13T00:41:09.028000000Z"
     }
   },
   "latest": [
