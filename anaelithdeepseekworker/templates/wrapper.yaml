@@ -10,14 +10,11 @@ data:
     #!/bin/bash
     set -u
     ulimit -c 0   # no core dump: one of this engine is the size of its memory, 55 GiB and more
-    REPO=florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt
-    REV=e4e73980cd0ff22008cfaa18cfa9fe6177437d56
-    FILE=${MODEL_FILE:-DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt}
-    case "$FILE" in
-      DeepSeek-V4.1-Flash-1017-STQ-1.75bpw-Q8Trunk.basalt) BYTES=272827984796 ;;
-      DeepSeek-V4.1-Flash-1017-STQ-FullLoopCoda.basalt) BYTES=299279363057 ;;
-      *) echo "[worker] MODEL_FILE $FILE: not one of the two packs"; exit 1 ;;
-    esac
+    # the pack, from the chart's values (pack.*)
+    REPO=$PACK_REPO
+    REV=$PACK_REVISION
+    FILE=$PACK_FILE
+    BYTES=$PACK_BYTES
     MODELS=/data/models
     PACK=$MODELS/$FILE
     mkdir -p "$MODELS" /data/logs /tmp/www
@@ -47,7 +44,7 @@ data:
       done
       mv "$PACK.part" "$PACK"
       kill "$watcher" 2>/dev/null
-      # the other pack is another 254 to 279 GB: it goes once this one is whole
+      # another pack (an earlier version's) is another 200 to 300 GB: it goes once this one is whole
       for other in "$MODELS"/*.basalt; do [ "$other" != "$PACK" ] && rm -f "$other" "$other.part"; done
     fi
 

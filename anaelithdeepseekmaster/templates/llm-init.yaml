@@ -1,7 +1,8 @@
 {{- $consoleDomains := split "," (.Values.domain.basaltconsole | default "") -}}
 {{- $consoleDomain := index $consoleDomains "_0" -}}
 {{- $oe := .Values.olaresEnv | default dict -}}
-{{- $modelSource := $oe.MODEL_SOURCE | default "" -}}
+{{- /* The pack comes from the chart's values (pack.*), one Hugging Face file at a pinned revision. */ -}}
+{{- $modelSource := printf "hf://%s --revision %s --include %s" .Values.pack.repo .Values.pack.revision .Values.pack.file -}}
 {{- /* The pack's directory in the shared Hugging Face cache, taken back to UID 1000 before the download. */ -}}
 {{- $modelDir := "" -}}
 {{- if $modelSource -}}

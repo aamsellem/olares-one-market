@@ -41,7 +41,7 @@ spec:
               name: data
       containers:
         - name: worker
-          image: "docker.io/aamsellem/basalt:0.7.3-anaelith.32-cuda13"
+          image: "docker.io/aamsellem/basalt:0.7.3-anaelith.33-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/wrappers/worker.sh"]
           securityContext:
@@ -50,8 +50,15 @@ spec:
           env:
             - name: HOME
               value: /data/home
-            - name: MODEL_FILE
-              value: {{ $oe.MODEL_FILE | default "" | quote }}
+            # the pack (values pack.*): fetched from the Hub only when no file of this size is in the app's cache
+            - name: PACK_REPO
+              value: {{ .Values.pack.repo | quote }}
+            - name: PACK_REVISION
+              value: {{ .Values.pack.revision | quote }}
+            - name: PACK_FILE
+              value: {{ .Values.pack.file | quote }}
+            - name: PACK_BYTES
+              value: {{ .Values.pack.bytes | quote }}
             - name: ENGINE_ARGS
               value: {{ $oe.ENGINE_ARGS | default "" | quote }}
             - name: ROUTING
@@ -62,7 +69,10 @@ spec:
               value: {{ $oe.HF_TOKEN | default "" | quote }}
             # the two nodes may run two packs that differ only in this node's layers: one name for the pair
             - name: BASALT_NODE_PACK_ID
-              value: "deepseek-v4.1-flash-stq"
+              value: {{ .Values.pack.id | quote }}
+            # the worker pool threads poll 1 ms before they sleep: 3 to 5 % more tokens a second on two nodes
+            - name: BASALT_POOL_SPIN_MS
+              value: "1"
           ports:
             - containerPort: 8080
             - containerPort: 8092

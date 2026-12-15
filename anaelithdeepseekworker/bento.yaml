@@ -9,11 +9,11 @@ hero:
   sub: "worker"
 specs:
   - { label: "link", value: "Thunderbolt", sub: "port 48092, from the master" }
-  - { label: "pack", value: "254 GB", sub: "1.75 bpw, or 279 GB at 2.7" }
-  - { label: "memory", value: "60-84 GB", sub: "its half of the experts" }
+  - { label: "pack", value: "223 GB", sub: "2-bit experts, the master's file" }
+  - { label: "memory", value: "68 GB", sub: "its half of the experts" }
 capabilities:
   tool_calling: false
   vision:       false
   audio:        false
   mtp:          { enabled: false }
-stack: "anaelith 0.7.3 · DeepSeek-V4.1-Flash STQ · the worker of Anaelith DeepSeek Duo Master"
+stack: "anaelith 0.7.3 · DeepSeek-V4.1-Flash-1214 IQ2_XXS · the worker of Anaelith DeepSeek Duo Master"

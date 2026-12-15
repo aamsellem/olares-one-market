@@ -6,10 +6,22 @@ userspace:
 domain:
   anaelithdeepseekworker: ""
 olaresEnv:
-  MODEL_FILE: ""
   ENGINE_ARGS: ""
   HF_ENDPOINT: ""
   HF_TOKEN: ""
+# The pack, the same file as the master app's (its values name the same one). Another pack is a change here: the
+# wrapper downloads <file> from hf://<repo> at <revision> into the app's cache unless a file of <bytes> is there, and
+# the two nodes check they run the same pack by its id.
+# The 1214 pack is not on the Hub yet: on our second One it was hard-linked into <appCache>/anaelith-duo/models by
+# hand. The revision is a local name (the first 40 hex digits of the sha256), to be replaced by the Hub commit when
+# published.
+pack:
+  id: deepseek-v4.1-flash-1214-iq2xxs
+  repo: aurel92/DeepSeek-V4.1-Flash-1214-Duo-Basalt
+  revision: 177455fe7172a13b3be71ab890c8e903a7ed5809
+  file: DeepSeek-V4.1-Flash-1214-IQ2_XXS-Xylolabs.basalt
+  bytes: "223084920803"
+  sha256: 177455fe7172a13b3be71ab890c8e903a7ed58096b0ec038547c33640701dedd
 workloads:
   anaelithdeepseekworker:
     replicaCount: 1

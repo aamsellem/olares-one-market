@@ -4,16 +4,16 @@ family: deepseek
 size_label: "Duo"
 badge: anaelith
 hero:
-  value: "x5"
-  label: "one model on two Olares Ones, against one alone"
+  value: "85 t/s"
+  label: "DeepSeek-V4.1-Flash-1214 on two Olares Ones, thinking"
   sub: "speed"
 specs:
   - { label: "context", value: "1M", sub: "one million tokens" }
-  - { label: "speed", value: "62 t/s", sub: "conversation, 176+ on code edits" }
-  - { label: "model", value: "299 GB", sub: "half on each One" }
+  - { label: "code", value: "94-102 t/s", sub: "French prose 74-82" }
+  - { label: "model", value: "223 GB", sub: "2-bit experts, half on each One" }
 capabilities:
   tool_calling: true
   vision:       true
   audio:        false
   mtp:          { enabled: true, title: "DSpark", label: "block drafter" }
-stack: "anaelith 0.7.3 · DeepSeek-V4.1-Flash STQ · master + worker over Thunderbolt · Olares Router"
+stack: "anaelith 0.7.3 · DeepSeek-V4.1-Flash-1214 IQ2_XXS · master + worker over Thunderbolt · Olares Router"

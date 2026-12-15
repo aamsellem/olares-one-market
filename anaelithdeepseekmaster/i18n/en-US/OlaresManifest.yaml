@@ -1,9 +1,10 @@
 metadata:
   title: Anaelith DeepSeek Duo Master
-  description: "DeepSeek-V4.1-Flash, a 299 GB model, on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. About 5 times faster than one One alone, a 1M-token context, tool calling, listed in Olares Router."
+  description: "DeepSeek-V4.1-Flash-1214 on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. A 223 GB pack with 2-bit experts, about 85 tokens a second when thinking, a 1M-token context, tool calling, pictures, listed in Olares Router."
 
 spec:
   upgradeDescription: |
+    v1.0.11: DeepSeek-V4.1-Flash-1214 in place of 1017, with anaelith 0.7.3-anaelith.33. One pack for both Ones, 223 GB instead of 299: Xylolabs' IQ2_XXS (2-bit experts, 6-bit trunk). About 85 tokens a second when thinking (1017: 77 to 82). A request that offers tools and turns thinking off now thinks a little (--tools-min-effort low in the engine arguments): with thinking off, these 2-bit experts write about half of their tool calls badly; with a little thinking, more than nine in ten come out right. The engine takes up to 78 GB of RAM on this One. Update the worker first, then the master. The 1017 pack is not deleted by the upgrade.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
@@ -12,12 +13,11 @@ spec:
     v1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.
     v1.0.3: anaelith 0.7.2-anaelith.29. Pictures: the model now reads images (screenshots included), on two machines. New Routing setting, Fast by default: about 17 % more tokens a second (69 against 59 on an agent's thinking load), about 5 % of token choices differ from the exact model; Exact turns it off. Update the master and the worker together.
   fullDescription: |
-    DeepSeek-V4.1-Flash is too large for one Olares One: its pack is 299 GB, and one unit (24 GB of VRAM, 96 GB of RAM)
-    leaves most of its experts on the SSD, at about 11 tokens a second. This app and its companion split the model in
-    two: the master (this app, on your first One) runs layers 0 to 19, the drafter and the API; the worker (Anaelith
-    DeepSeek Duo Worker, on your second One) runs layers 20 to 39 and picks the tokens. Each machine keeps its own half
-    of the experts in its VRAM and RAM, and nothing is read from the disk while it answers. The two talk over a
-    Thunderbolt cable.
+    DeepSeek-V4.1-Flash-1214 is too large for one Olares One: one unit (24 GB of VRAM, 96 GB of RAM) leaves most of its
+    experts on the SSD. This app and its companion split the model in two: the master (this app, on your first One)
+    runs layers 0 to 19, the drafter and the API; the worker (Anaelith DeepSeek Duo Worker, on your second One) runs
+    layers 20 to 39 and picks the tokens. Each machine keeps its own half of the experts in its VRAM and RAM, and
+    nothing is read from the disk while it answers. The two talk over a Thunderbolt cable.
 
     **What you need**
     - two Olares Ones, each with its own Olares, and a Thunderbolt cable between them with an address on each side
@@ -26,24 +26,32 @@ spec:
       of conversations as here
     - the GPU of both Ones in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs
       15 to 20 % of the speed and doubles the time to read a prompt
-    - about 300 GB free on each One for the pack
+    - about 225 GB free on each One for the pack, and no other app that needs much memory: the engine takes up to
+      78 GB of RAM here
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
-    and publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. Apps on your
-    Olares then reach it through Router with no key.
+    and publishes it to Router, which lists it as `Olares/aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ` (the name the
+    1017 versions of this app gave it, kept so that the apps that use it go on finding it). Apps on your Olares then
+    reach it through Router with no key.
 
-    Measured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the 1.75 bpw pack on the worker):
-    - a conversation: 62 to 64 tokens a second; one One alone: 11
-    - a code edit (the model returns a file with one change): 176 to 194 tokens a second
-    - a 1,246-token prompt read in 3 s, a 61,000-token one in 35 s
-    - with the 2.14 bpw pack on both Ones (this app's default pack, and the worker's): 53 tokens a second in
-      conversation, 84 on structured output
+    Measured on two Olares Ones (2026-12-14 and 15, the apps' settings, GPUs in Exclusive mode):
+    - thinking: 83 to 91 tokens a second, about 88 over ten minutes of steady load
+    - code: 94 to 102 tokens a second; French prose: 74 to 82
+    - an agent's turn of 300 tokens starts after about 1 s; a 100,000-token prompt is read in 46 s
+    - tool calls with thinking off, as asked by the request: 93 % right (the app thinks a little for them, see below);
+      with thinking on: 98 %; with tool_choice required: 100 %
     - a 1,048,576-token context costs 1 GB of VRAM on each One
 
-    The engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is
-    florian862-art/DeepSeek-V4.1-Flash-1017-STQ-Basalt (MIT), a community repack: experts at 1.75 bits a weight on
-    layers 0 to 23 and 2.7 on layers 24 to 39, the rest in 8 bits. The master's layers are the same in both of that
-    repository's packs, so the worker may run the lighter one (its setting) while this app keeps this one.
+    **Tool calls.** The experts are stored at about 2 bits a weight. With thinking turned off, they write about half
+    of their tool calls badly (scratch text in place of the call, a call without its markup). The engine argument
+    --tools-min-effort low, set by default, has a request that offers tools think a little even when it turned
+    thinking off; a request that forces a call (tool_choice required or a named tool) is left as asked. Remove it
+    from the engine arguments to get the request's own setting back.
+
+    The engine is anaelith (aamsellem/anaelith, MIT), a fork of Basalt tuned for the One. The pack is a Basalt
+    conversion of Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF IQ2_XXS (MIT, imatrix): routed experts IQ2_XXS (a few down
+    projections Q2_K), attention, shared experts and head Q6_K, Engram tables Q2_K, the drafter from the same set. The
+    same file runs on both Ones, each loading its own layers.
 
     Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
     chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:

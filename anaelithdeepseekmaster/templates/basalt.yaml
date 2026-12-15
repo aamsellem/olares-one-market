@@ -45,7 +45,7 @@ spec:
               name: data
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.7.3-anaelith.32-cuda13"
+          image: "docker.io/aamsellem/basalt:0.7.3-anaelith.33-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:
@@ -65,7 +65,10 @@ spec:
             - name: MODEL_NAME
               value: {{ $oe.MODEL_NAME | default "" | quote }}
             - name: MODEL_SOURCE
-              value: {{ $oe.MODEL_SOURCE | default "" | quote }}
+              value: {{ printf "hf://%s --revision %s --include %s" .Values.pack.repo .Values.pack.revision .Values.pack.file | quote }}
+            # the pack's size: the wrapper does not start the engine on a file of another size
+            - name: PACK_BYTES
+              value: {{ .Values.pack.bytes | quote }}
             - name: ENGINE_ARGS
               value: {{ $oe.ENGINE_ARGS | default "" | quote }}
             - name: ROUTING
@@ -74,7 +77,10 @@ spec:
               value: "30000m"
             # the two nodes may run two packs that differ only in the worker's layers: one name for the pair
             - name: BASALT_NODE_PACK_ID
-              value: "deepseek-v4.1-flash-stq"
+              value: {{ .Values.pack.id | quote }}
+            # the worker pool threads poll 1 ms before they sleep: 3 to 5 % more tokens a second on two nodes
+            - name: BASALT_POOL_SPIN_MS
+              value: "1"
           ports:
             - containerPort: 8080
           # Olares ends the installation on the startup probe: the wrapper is up while Model Console still downloads.
@@ -94,10 +100,10 @@ spec:
           resources:
             limits:
               cpu: "20"
-              memory: 70Gi
+              memory: 78Gi
             requests:
               cpu: 3800m
-              memory: 54Gi
+              memory: 60Gi
           volumeMounts:
             - mountPath: /cache/hf/hub
               name: hf-cache

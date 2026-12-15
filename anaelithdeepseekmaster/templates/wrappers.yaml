@@ -101,8 +101,13 @@ data:
         return out
 
 
-    # Engine arguments an earlier version of the app wrote as its default, and what replaces them (none yet).
-    MIGRATED_DEFAULTS = {}
+    # Engine arguments an earlier version of the app wrote as its default, and what replaces them. 1.0.10: a request that
+    # offers tools and turns thinking off thinks a little (the 1214 pack's 2-bit experts write about half of such calls
+    # badly without it). An installed app keeps its model card's arguments on an upgrade: they are read as the new ones.
+    MIGRATED_DEFAULTS = {
+        "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092":
+            "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low",
+    }
 
 
     def engine_args() -> str:
@@ -127,14 +132,19 @@ data:
         still names the previous one until Model Console has the new one: wait for the file and revision MODEL_SOURCE asks
         for (the snapshot directory of the Hugging Face cache is named after the revision)."""
         (want, rev), waited = wanted(), 0
+        size = int(os.environ.get("PACK_BYTES") or 0)
         while True:
             try:
                 pack = Path((RUN_DIR / "model_path").read_text().strip())
             except OSError:
                 pack = Path(os.environ["MODEL_PATH"])
             if (not want or pack.name == want) and (not rev or pack.parent.name == rev) and pack.is_file():
-                return pack
-            if waited % 60 == 0:
+                if not size or pack.stat().st_size == size:
+                    return pack
+                if waited % 60 == 0:
+                    print(f"[basalt] {pack.name} is {pack.stat().st_size} bytes, the app's pack {size}: not started",
+                          flush=True)
+            elif waited % 60 == 0:
                 print(f"[basalt] waiting for {want or 'the pack'} at revision {rev[:8] or 'any'} "
                       f"(Model Console hands over {pack.parent.name[:8]}/{pack.name})", flush=True)
             time.sleep(5)

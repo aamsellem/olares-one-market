@@ -1,9 +1,10 @@
 metadata:
   title: Anaelith DeepSeek Duo Worker
-  description: "The second half of DeepSeek-V4.1-Flash on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own pack and waits for the master; the API and Olares Router are on the master's side."
+  description: "The second half of DeepSeek-V4.1-Flash-1214 on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own copy of the pack and waits for the master; the API and Olares Router are on the master's side."
 
 spec:
   upgradeDescription: |
+    v1.0.10: DeepSeek-V4.1-Flash-1214 in place of 1017, with anaelith 0.7.3-anaelith.33. One pack for both Ones, 223 GB: Xylolabs' IQ2_XXS (2-bit experts, 6-bit trunk); the pack choice is gone. About 85 tokens a second when thinking. The engine takes up to 68 GB of RAM here. Update this app first, then the master. The 1017 pack is deleted once the 1214 one is downloaded whole.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: a layer's few missing experts now cross the PCIe bus instead of waiting for the CPU. Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
@@ -12,10 +13,10 @@ spec:
     v1.0.4: Routing Fast now prefers the experts on the card a little more (--route-prior 0.5, was 0.25): 72 to 75 tokens a second on an agent's thinking load instead of 69, for 0.3 point more token choices that differ from the exact model. Update the master and the worker together.
     v1.0.3: anaelith 0.7.2-anaelith.29. Pictures read by the master app now pass through this half of the model. New Routing setting, Fast by default (about 17 % more tokens a second, about 5 % of token choices differ from the exact model); Exact turns it off. Update the master and the worker together.
   fullDescription: |
-    DeepSeek-V4.1-Flash is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek Duo
-    Master on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second (layers
-    20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM. Install
-    this app on the second One, the master on the first.
+    DeepSeek-V4.1-Flash-1214 is too large for one Olares One. Two apps split it between two units: Anaelith DeepSeek
+    Duo Master on the first One (layers 0 to 19, the drafter, the API, Olares Router) and this app on the second
+    (layers 20 to 39, the head, the token picks). Each machine keeps its half of the experts in its own VRAM and RAM.
+    Install this app on the second One, the master on the first.
 
     **What you need**
     - a Thunderbolt cable between the two Ones, with an address on each side (10.0.0.1 on the first One and 10.0.0.2
@@ -24,19 +25,17 @@ spec:
     - the GPU of this One in Exclusive mode (Settings, Accelerator): in Time Slicing, Olares's GPU sharing layer costs
       15 to 20 % of the speed and doubles the time to read a prompt
     - the same context and the same number of conversations in both apps' settings (--context and --max-running)
-    - about 300 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes 60
-      to 84 GB of RAM
+    - about 225 GB free on this One for the pack, and no other app that needs much memory: the worker's half takes
+      about 68 GB of RAM
 
-    **Two packs.** The lighter one (1.75 bits a weight on every layer, 254 GB, the default here) is the fastest and
-    leaves memory to spare. The other (2.7 bits a weight on this app's layers, 279 GB) is the one the master
-    downloads: closer to the original model by its author's measures (same first choice as the full-precision model
-    for 88.6 % of tokens against 86.2 %), about 20 % slower, and it takes nearly all of this One's RAM. The master
-    keeps its pack either way: its layers are the same in both.
+    **The pack.** A Basalt conversion of Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF IQ2_XXS (MIT, imatrix): routed
+    experts at about 2 bits a weight, attention, shared experts and head at 6 bits. The master runs the same file;
+    each One loads its own layers.
 
-    Measured on two Olares Ones (2026-12-10, both apps, GPUs in Exclusive mode, the lighter pack here): a
-    conversation at 62 to 64 tokens a second (one One alone: 11), a code edit at 176 to 194, a 61,000-token prompt
-    read in 35 s, a 1,048,576-token context for 1 GB of VRAM.
+    Measured on two Olares Ones (2026-12-14 and 15, the apps' settings, GPUs in Exclusive mode): thinking at 83 to 91
+    tokens a second, code at 94 to 102, French prose at 74 to 82, a 100,000-token prompt read in 46 s, a 1,048,576-token
+    context for 1 GB of VRAM.
 
     This app has one page, its status: the download, then the engine waiting for the master. The first start
-    downloads the pack; the next ones take about 20 seconds. Needs the whole GPU: stop the other GPU apps of this One
+    downloads the pack; the next ones take about 30 seconds. Needs the whole GPU: stop the other GPU apps of this One
     first.
