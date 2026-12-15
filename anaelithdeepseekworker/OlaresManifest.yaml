@@ -11,7 +11,7 @@ metadata:
   description: "The second half of DeepSeek-V4.1-Flash-1214 on two Olares Ones: this app runs on your second One (layers 20 to 39 and the token picks) and answers Anaelith DeepSeek Duo Master, on the first, over a Thunderbolt cable. It downloads its own copy of the pack and waits for the master; the API and Olares Router are on the master's side."
   appid: anaelithdeepseekworker
   title: Anaelith DeepSeek Duo Worker
-  version: '1.0.10'
+  version: '1.0.11'
   categories:
     - Multi-Device
   tags:
@@ -31,9 +31,9 @@ ports:   # the link from the master: the first One connects to this One's Thunde
     protocol: tcp
     exposePort: 48092
 spec:
-  versionName: '0.7.3-anaelith.33'
+  versionName: '0.7.3-anaelith.34'
   upgradeDescription: |
-    v1.0.10: DeepSeek-V4.1-Flash-1214 in place of 1017, with anaelith 0.7.3-anaelith.33. One pack for both Ones, 223 GB: Xylolabs' IQ2_XXS (2-bit experts, 6-bit trunk); the pack choice is gone. About 85 tokens a second when thinking. The engine takes up to 68 GB of RAM here. Update this app first, then the master. The 1017 pack is deleted once the 1214 one is downloaded whole.
+    v1.0.11: anaelith 0.7.3-anaelith.34. Two conversations at once (--max-running 2, the same in the master app): a long prompt read beside a conversation that is answering no longer stalls it. Update this app first, then the master.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: a layer's few missing experts now cross the PCIe bus instead of waiting for the CPU. Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
@@ -120,7 +120,7 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 1048576 --max-running 1"
+    default: "--context 1048576 --max-running 2"
     description: "Options of the engine. --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the master app's settings."
   - envName: HF_ENDPOINT
     required: false

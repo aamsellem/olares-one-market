@@ -103,10 +103,13 @@ data:
 
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them. 1.0.10: a request that
     # offers tools and turns thinking off thinks a little (the 1214 pack's 2-bit experts write about half of such calls
-    # badly without it). An installed app keeps its model card's arguments on an upgrade: they are read as the new ones.
+    # badly without it). 1.0.12: two conversations at once (the worker app's default since its 1.0.11). An installed app
+    # keeps its model card's arguments on an upgrade: they are read as the new ones.
     MIGRATED_DEFAULTS = {
         "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092":
-            "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low",
+            "--context 1048576 --max-running 2 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low",
+        "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low":
+            "--context 1048576 --max-running 2 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low",
     }
 
 

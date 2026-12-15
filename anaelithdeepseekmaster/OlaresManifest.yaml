@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash-1214 on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. A 223 GB pack with 2-bit experts, about 85 tokens a second when thinking, a 1M-token context, tool calling, pictures, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.11'
+  version: '1.0.12'
   categories:
     - Multi-Device
   tags:
@@ -42,9 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.3-anaelith.33'
+  versionName: '0.7.3-anaelith.34'
   upgradeDescription: |
-    v1.0.11: DeepSeek-V4.1-Flash-1214 in place of 1017, with anaelith 0.7.3-anaelith.33. One pack for both Ones, 223 GB instead of 299: Xylolabs' IQ2_XXS (2-bit experts, 6-bit trunk). About 85 tokens a second when thinking (1017: 77 to 82). A request that offers tools and turns thinking off now thinks a little (--tools-min-effort low in the engine arguments): with thinking off, these 2-bit experts write about half of their tool calls badly; with a little thinking, more than nine in ten come out right. The engine takes up to 78 GB of RAM on this One. Update the worker first, then the master. The 1017 pack is not deleted by the upgrade.
+    v1.0.12: anaelith 0.7.3-anaelith.34. Two conversations at once (--max-running 2 in the engine arguments, the same in the worker app): a long prompt read beside a conversation that is answering no longer stalls it. That conversation keeps about 35 tokens a second while the other reads 87,000 tokens (2.8 before), and both are done in about the time they take one after the other. One conversation alone runs as before. Update the worker first, then the master.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.
     v1.0.7: anaelith 0.7.2-anaelith.30. A quiet link no longer drops: after 15 minutes without a turn, the network between the two Ones forgot the connection and the next turn failed with "the peer is gone". The master now sends a small ping every minute while idle. Update the master and the worker together.
@@ -171,7 +171,7 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 1048576 --max-running 1 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low"
+    default: "--context 1048576 --max-running 2 --node-role master --node-peer 10.0.0.2:48092 --tools-min-effort low"
     description: "Options of basalt serve. --node-peer is the worker: the second One's Thunderbolt address and the port its app exposes (48092). --context is the conversation's window, up to 1048576, and --max-running the conversations served at once: both must be the same in the worker app's settings. --tools-min-effort low has a request that offers tools think a little even when it turned thinking off (tool calls come out right far more often)."
   - envName: ROUTING
     required: true

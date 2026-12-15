@@ -48,8 +48,11 @@ data:
       for other in "$MODELS"/*.basalt; do [ "$other" != "$PACK" ] && rm -f "$other" "$other.part"; done
     fi
 
-    # ENGINE_ARGS as the engine takes them: --context is its --max-context
-    args=$(printf '%s' "${ENGINE_ARGS:---context 1048576 --max-running 1}" | sed 's/--context\([ =]\)/--max-context\1/g')
+    # ENGINE_ARGS as the engine takes them: --context is its --max-context. The default of an earlier version (one
+    # conversation at a time), kept by an upgrade, is read as the current one (two, as the master app's since its 1.0.12).
+    raw=${ENGINE_ARGS:---context 1048576 --max-running 2}
+    [ "$(printf '%s' "$raw" | xargs)" = "--context 1048576 --max-running 1" ] && raw="--context 1048576 --max-running 2"
+    args=$(printf '%s' "$raw" | sed 's/--context\([ =]\)/--max-context\1/g')
     # the Routing setting: experts already on the card are preferred (about a quarter quicker, not the exact model)
     if [ "${ROUTING:-fast}" = fast ]; then
       case " $args " in *" --route-prior"*) ;; *) args="$args --route-prior 0.5" ;; esac
