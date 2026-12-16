@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek's open-source coding agent in your browser, running on your local models through Olares Router"
   appid: deepseekharnessone
   title: DeepSeek Harness
-  version: '1.0.14'
+  version: '1.0.15'
   categories:
     - Coding
   tags:
@@ -34,8 +34,15 @@ entrances:
     openMethod: window
     authLevel: private
 spec:
-  versionName: '0.2.2-rc.5'
+  versionName: '0.3.0-rc.3'
   upgradeDescription: |
+    v1.0.15: DeepSeek Harness 0.3.0-rc.3 (was 0.2.2-rc.5). New in the Web UI: a session status panel (sub-agents,
+    background tasks, changes), side conversations (/side), read and unread sessions, connectors for MCP and CLI
+    tools, a code review page, Git repositories as plugin sources, sessions that pick up again after a restart
+    (experimental) and faster loading of long sessions. Your profile, sessions, Router models, browser tools and
+    sandbox grants carry over unchanged. Computer Use, now on by default upstream, drives macOS and Windows desktops
+    only: in the app it stays idle. The first start after the upgrade downloads the new release (about 850 MB, a
+    minute or two).
     v1.0.14: store tidy only (new title and category); the app itself is unchanged.
     v1.0.13: the browser tools work. The agent never got them: the entry that adds Playwright's browser to its
     profile was written as a change to an existing entry, which the harness skipped. Chromium also crashed when the
@@ -104,8 +111,8 @@ spec:
     Python module without touching its tests, the agent read the files, fixed them, ran the tests and finished in
     13 s, all six tests passing.
 
-    The first start installs DeepSeek Harness (about 1.2 GB) into the app's data and takes a few minutes; the next
-    starts take seconds. DeepSeek Harness is a preview release (0.2.2-rc.5): the app pins that version.
+    The first start installs DeepSeek Harness (about 850 MB) into the app's data and takes a few minutes; the next
+    starts take seconds. DeepSeek Harness is a preview release (0.3.0-rc.3): the app pins that version.
 
     Needs a chat model in Olares Router with tool calling (any Router-ready model app, local or cloud).
 

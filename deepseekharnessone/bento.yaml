@@ -15,4 +15,4 @@ capabilities:
   vision:       true
   audio:        false
   mtp:          { enabled: false }
-stack: "DeepSeek Harness 0.2.2-rc.5 · Web UI · Olares Router"
+stack: "DeepSeek Harness 0.3.0-rc.3 · Web UI · Olares Router"

@@ -49,7 +49,7 @@ if [ -x "$OCLI" ]; then
 fi
 
 if [ ! -x "$RT/node_modules/.bin/dsh" ]; then
-  echo "start: installing @deepseek-ai/dsh@$VER (first start, about 1.2 GB)"
+  echo "start: installing @deepseek-ai/dsh@$VER (first start, about 850 MB)"
   rm -rf "$RT.tmp" && mkdir -p "$RT.tmp"
   (cd "$RT.tmp" && npm init -y >/dev/null && npm install --no-audit --no-fund "@deepseek-ai/dsh@$VER")
   rm -rf "$RT" && mv "$RT.tmp" "$RT"
