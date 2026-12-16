@@ -12,7 +12,7 @@ metadata:
   description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 682 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.13'
+  version: '1.0.14'
   categories:
     - Chat & Agents
   tags:
@@ -42,8 +42,14 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.8.0-anaelith.35'
+  versionName: '0.8.0-anaelith.36'
   upgradeDescription: |
+    v1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,
+    was 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text
+    sent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on
+    1,000-2,000-token rewrites, once the engine has measured the wider windows (the first such replies after a start
+    run at the old speed). The drafter keeps windows of 8 tokens, so other replies keep their speed (Space Invaders
+    516-524 t/s through Router). Same greedy text as 1.0.13; tools, images and DeepSeek Harness checked.
     v1.0.13: anaelith 0.8.0-anaelith.35, built on Basalt 0.8.0: prompts read 7-11 % faster (16,480 t/s at 16K tokens), answers 2-5 % faster (eight code prompts 469 t/s), and 8 % / 14 % faster after a 64K / 200K-token prompt (228 / 210 t/s).
     v1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.
     v1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB
@@ -231,7 +237,7 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 1048576 --parallel 8 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram"
+    default: "--context 1048576 --parallel 8 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --spec 16"
     description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; every expert and the KV cache stay on the GPU. --kv int8 or fp16. --max-running N serves up to N requests at once (by default the engine serves as many as its KV cache holds). --vision dynamic lets the model read images and video. --drafter mtp drafts with the model's MTP head instead of DFlash 2, --spec 0 turns drafting off. --ple-io ram keeps the n-gram table in system memory (about 20 GB), --ple-io direct reads it from the disk. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
