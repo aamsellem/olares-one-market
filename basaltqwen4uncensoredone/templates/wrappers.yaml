@@ -104,10 +104,12 @@ data:
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
-    NEW_DEFAULT = ("--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --max-running 4 "
+    NEW_DEFAULT = ("--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --max-running 8 "
                    "--cvec-mode project --cvec-default on --control-vector-scaled /opt/basalt/cvec/ou-plane.gguf:1.5")
     MIGRATED_DEFAULTS = {
         "--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram": NEW_DEFAULT,   # 1.0.0
+        ("--context 1048576 --kv int8 --fit-max-tokens --vision dynamic --ple-io ram --max-running 4 "
+         "--cvec-mode project --cvec-default on --control-vector-scaled /opt/basalt/cvec/ou-plane.gguf:1.5"): NEW_DEFAULT,  # 1.1.0 to 1.1.2
     }
 
 

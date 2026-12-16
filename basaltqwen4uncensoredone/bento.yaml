@@ -10,7 +10,7 @@ hero:
 specs:
   - { label: "context", value: "1M", sub: "on the 24 GB GPU" }
   - { label: "speed", value: "513 t/s", sub: "code, DFlash 2" }
-  - { label: "requests", value: "4", sub: "at once, each on or off" }
+  - { label: "requests", value: "8", sub: "at once, each on or off" }
 capabilities:
   tool_calling: true
   vision:       true

@@ -61,15 +61,17 @@ spec:
               case "$repo" in */*) ;; *) exit 0 ;; esac
               dir="/cache/hf/hub/models--$(echo "$repo" | sed 's#/#--#')"
               [ -n "$rev" ] && [ -n "$inc" ] && [ -e "$dir/snapshots/$rev/$inc" ] || { echo "[prune] nothing to do"; exit 0; }
-              for s in "$dir"/snapshots/*; do
-                [ "$(basename "$s")" = "$rev" ] && continue
+              # jesdga/Qwen4-35B-A3B-Basalt is shared with Anaelith Qwen4 35B-A3B, which may pin another revision: only the
+              # revision this app pinned before (1.1.0 to 1.1.2) goes, and only blobs no remaining revision links to
+              for s in "$dir"/snapshots/8d5b27684bcfd9c4950f443ac727a8802716aa4d; do
+                [ -d "$s" ] && [ "$(basename "$s")" != "$rev" ] || continue
                 rm -rf "$s" && echo "[prune] removed revision $(basename "$s" | cut -c1-8)"
               done
               # 1.0.x downloaded the merged pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt, 43 GiB): 1.1.0 reads the
               # official pack with the refusal plane as a control vector, so the old repository goes once the new pack is here
               old="/cache/hf/hub/models--aurel92--Qwen4-35B-A3B-Uncensored-Basalt"
               [ -d "$old" ] && rm -rf "$old" && echo "[prune] removed the 1.0.x pack (aurel92/Qwen4-35B-A3B-Uncensored-Basalt)"
-              keep=$(for l in "$dir/snapshots/$rev"/*; do readlink "$l" | sed 's#.*/##'; done)
+              keep=$(for l in "$dir"/snapshots/*/*; do readlink "$l" | sed 's#.*/##'; done)
               for b in "$dir"/blobs/*; do
                 [ -f "$b" ] || continue
                 n=$(basename "$b")
@@ -92,7 +94,7 @@ spec:
               name: hf-cache
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.7.1-anaelith.22-cuda13"
+          image: "docker.io/aamsellem/basalt:0.8.0-anaelith.35-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:

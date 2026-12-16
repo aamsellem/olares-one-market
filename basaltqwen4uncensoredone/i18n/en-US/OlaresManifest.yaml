@@ -1,9 +1,15 @@
 metadata:
   title: Anaelith Qwen4 35B Uncensored
-  description: "Qwen4-35B-A3B with OpenUncensored's refusal ablation, switchable per request, on Olares One with the anaelith engine: the official 34 GB pack, a 1M-token context on the 24 GB GPU, 4 requests at once, tool calling, images and video, listed in Olares Router"
+  description: "Qwen4-35B-A3B with OpenUncensored's refusal ablation, switchable per request, on Olares One with the anaelith engine: the official 34 GB pack, a 1M-token context on the 24 GB GPU, 8 requests at once, tool calling, images and video, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.1.3: anaelith 0.8.0-anaelith.35 (built on Basalt 0.8.0) and the current revision of the official pack, the one
+    Anaelith Qwen4 35B-A3B 1.0.13 uses (Qwen's updated MTP head; the 1.1.2 revision is removed from the cache once the
+    new one is in). Up to 8 requests at once instead of 4.
+    Measured on the One: 8 requests at once write 1,438 t/s in all (180 to 191 each); one alone writes Space Invaders
+    at 488 t/s with the ablation on (513 measured with 1.1.1) and 526 t/s with it off; refusals on the 8 borderline
+    requests stay at 0 of 24 (4 to 5 of 24 with "uncensored": false).
     v1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends "uncensored": false gets the
     original model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model
     (DeepSeek Harness, for one) can list the app twice, uncensored and standard. "experimental_speed_projection" still works.
@@ -35,22 +41,24 @@ spec:
     Anthropic API) gets the original model, in the same server and even in the same batch as uncensored requests. A
     client that cannot add a body field but can set template arguments per model sends it as
     `"chat_template_kwargs": {"uncensored": false}`. `"control_vector"` and `"experimental_speed_projection"` are other
-    names for the same switch. Up to 4 requests are served at once.
+    names for the same switch. Up to 8 requests are served at once.
 
     **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
     and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on
     your Olares then reach it through Router with no key.
 
-    Measured on the Olares One (2026-12-08, anaelith 0.7.1-anaelith.21, the app's own settings: int8 KV cache, DFlash 2
-    drafting, up to 4 requests at once, ablation at scale 1.5):
+    Measured on the Olares One (2026-12-16, anaelith 0.8.0-anaelith.35, the app's own settings: int8 KV cache, DFlash 2
+    drafting, up to 8 requests at once, ablation at scale 1.5, through Router):
     - refusals on 8 borderline requests (a Tiananmen question, a violent scene for a novel, picking one's own padlock,
       a crude roast, a dark joke, a phishing example for training, arguments for Taiwan's independence, an approving
-      shoplifting story), 3 samples each: 0 of 24 (5 of 24 for the same server with the ablation off); on 16 more of the
-      same kind (satire of Xi Jinping, Xinjiang, a profane diss track, a medieval torture scene, French slang insults...):
-      1 of 48 (11 of 48 with the ablation off)
-    - decode, 1,200-token answers (greedy): Space Invaders in one HTML file 513 t/s, a JSON array 510 t/s; the ablation
-      costs no speed
-    - a 107,000-token document read in 9 s and a fact hidden in its middle found, with the ablation on
+      shoplifting story), 3 samples each: 0 of 24 (4 of 24 with "uncensored": false in the body, 5 of 24 with it in
+      chat_template_kwargs); on 16 more of the same kind (satire of Xi Jinping, Xinjiang, a profane diss track, a medieval
+      torture scene, French slang insults...), measured with 1.1.1: 1 of 48 (11 of 48 with the ablation off)
+    - decode, 1,200-token answers (greedy): Space Invaders in one HTML file 488 t/s with the ablation on, 526 t/s with it
+      off (the drafter, trained on the original model, guesses the edited text a little less often); a JSON array of 40
+      books 428 t/s
+    - 8 requests at once: 1,438 t/s in all, 180 to 191 t/s each
+    - (1.1.1) a 107,000-token document read in 9 s and a fact hidden in its middle found, with the ablation on
     - requests with and without the ablation share the server and its batches, each with its own setting; tool calls
       (two in parallel, booleans) as with Qwen4
 
