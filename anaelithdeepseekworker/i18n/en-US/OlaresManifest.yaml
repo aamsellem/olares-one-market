@@ -4,6 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.12: The 1214 pack is now on Hugging Face (aurel92/DeepSeek-V4.1-Flash-1214-Duo-Basalt), so the app installs on any pair of Ones. Same engine and same file: a pack already on the disk is kept, nothing is downloaded again.
     v1.0.11: anaelith 0.7.3-anaelith.34. Two conversations at once (--max-running 2, the same in the master app): a long prompt read beside a conversation that is answering no longer stalls it. Update this app first, then the master.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: a layer's few missing experts now cross the PCIe bus instead of waiting for the CPU. Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Update the master and the worker together.

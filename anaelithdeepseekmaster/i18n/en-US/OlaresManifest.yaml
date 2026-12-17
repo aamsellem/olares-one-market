@@ -4,6 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.13: The 1214 pack is now on Hugging Face (aurel92/DeepSeek-V4.1-Flash-1214-Duo-Basalt), so the app installs on any pair of Ones. Same engine and same file: a pack already on the disk is kept, nothing is downloaded again.
     v1.0.12: anaelith 0.7.3-anaelith.34. Two conversations at once (--max-running 2 in the engine arguments, the same in the worker app): a long prompt read beside a conversation that is answering no longer stalls it. That conversation keeps about 35 tokens a second while the other reads 87,000 tokens (2.8 before), and both are done in about the time they take one after the other. One conversation alone runs as before. Update the worker first, then the master.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.
     v1.0.8: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3. Thinking runs about 2 % quicker; agent turns start as soon as before. Update the master and the worker together.

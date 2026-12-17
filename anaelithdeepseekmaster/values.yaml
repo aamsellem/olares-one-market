@@ -19,13 +19,10 @@ olaresEnv:
 # The pack, the same file on both Ones (the worker app names the same one). Another pack is a change here, not in the
 # templates: Model Console fetches hf://<repo> at <revision> (--include <file>), the engine checks its size, and the two
 # nodes check they run the same pack by its id.
-# The 1214 pack is not on the Hub yet: on our two Ones it was put in place by hand, in the Hugging Face cache layout
-# (blobs/<sha256>, snapshots/<revision>/<file>) with Model Console's record, so nothing is downloaded. The revision
-# below is then a local name (the first 40 hex digits of the sha256), to be replaced by the Hub commit when published.
 pack:
   id: deepseek-v4.1-flash-1214-iq2xxs
   repo: aurel92/DeepSeek-V4.1-Flash-1214-Duo-Basalt
-  revision: 177455fe7172a13b3be71ab890c8e903a7ed5809
+  revision: 517fed6afb00bea9548332726a4fae15214c5934
   file: DeepSeek-V4.1-Flash-1214-IQ2_XXS-Xylolabs.basalt
   bytes: "223084920803"
   sha256: 177455fe7172a13b3be71ab890c8e903a7ed58096b0ec038547c33640701dedd
