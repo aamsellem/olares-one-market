@@ -1,0 +1,10 @@
+metadata:
+  title: Anaelith NemoChonk Uncensored
+  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
+
+spec:
+  upgradeDescription: |
+    v1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals
+    removed) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed
+    experts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K
+    context, tool calling and reasoning. No image input yet.

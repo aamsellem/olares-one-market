@@ -1,0 +1,19 @@
+# Bento card config (scripts/generate-bento.js). Kept out of OlaresManifest.yaml:
+# the apiVersion v3 schema rejects unknown metadata fields.
+family: mistral
+size_label: "Uncensored"
+badge: anaelith
+hero:
+  value: "113 t/s"
+  label: "Space Invaders on one Olares One, 95B-A7B MoE"
+  sub: "decode"
+specs:
+  - { label: "context", value: "256K", sub: "up to 1M" }
+  - { label: "prompt", value: "3.4K t/s", sub: "90K tokens in 27 s" }
+  - { label: "refusals", value: "3 / 100", sub: "OpenUncensored, effort low" }
+capabilities:
+  tool_calling: true
+  vision:       false
+  audio:        false
+  mtp:          { enabled: true, title: "MTP", label: "3-token drafter" }
+stack: "anaelith 0.8.0 · Mistral 5 Nano + OpenUncensored ablation · MXFP4 experts GPU + RAM · Olares Router"

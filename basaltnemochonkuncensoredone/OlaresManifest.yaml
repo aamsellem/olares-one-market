@@ -1,0 +1,202 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+
+workloadReplicas:
+  basaltnemochonkuncensoredone: 1
+  llminit: 1
+
+metadata:
+  name: basaltnemochonkuncensoredone
+  icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png
+  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
+  appid: basaltnemochonkuncensoredone
+  title: Anaelith NemoChonk Uncensored
+  version: '1.0.0'
+  categories:
+    - Uncensored
+  tags:
+    - llm
+sharedEntrances:
+  - name: basaltnemochonkuncensoredone
+    host: sharedentrances-api
+    port: 0
+    title: NemoChonk Nano Uncensored
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png
+    invisible: true
+    authLevel: internal
+entrances:
+  - name: basaltconsole
+    port: 8090
+    host: download-svc
+    title: NemoChonk Nano Uncensored
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png
+    openMethod: window
+    authLevel: internal
+  - name: basaltchat
+    port: 8080
+    host: basaltnemochonkuncensoredone
+    title: NemoChonk Chat and API
+    icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png
+    openMethod: window
+    authLevel: internal
+spec:
+  onlyAdmin: true
+  versionName: '0.8.0-anaelith.37'
+  upgradeDescription: |
+    v1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals
+    removed) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed
+    experts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K
+    context, tool calling and reasoning. No image input yet.
+  fullDescription: |
+    Mistral 5 Nano Preview (NemoChonk Nano 95B-A7B) with the refusals removed by OpenUncensored's directional ablation.
+    Mistral 5 Nano is a mixture of experts with about 7 billion active parameters out of 95 billion: 32 Gated
+    DeltaProduct layers, 8 sparse attention layers, 28 expert layers (512 experts, 10 per token) and 4 dense layers, a
+    1M-token native context and a 3-token MTP drafter. OpenUncensored report 3 refusals out of 100 held-out harmful
+    requests at low reasoning effort (98 for the original) and 2 at high effort (99), MMLU 86.7 % against 88.3 %.
+
+    **This model answers requests the original refuses. You are responsible for how you use it.**
+
+    How it works: OpenUncensored's edit changes only the dense residual writers of blocks 8 to 35; the 14,336 routed
+    experts, the router and the drafter are Mistral's own bytes. The app downloads that checkpoint converted to one
+    anaelith pack (aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt, 55.1 GiB, experts in their released MXFP4) and runs
+    it on anaelith (aamsellem/anaelith, MIT), the fork of the Basalt engine tuned for the One. The projections, the head,
+    the caches and as many experts as fit sit on the 24 GB GPU; the other experts sit in system memory and run on the
+    CPU, and the experts a conversation keeps using move onto the GPU.
+
+    **Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status
+    and publishes it to Router, which lists it as `Olares/aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt:MXFP4`. Apps
+    on your Olares then reach it through Router with no key. Reasoning effort: low, high (the default) or max; none
+    and minimal count as low, medium as high, xhigh as max. The model always thinks a little first.
+
+    Measured on the Olares One (2026-12-17, anaelith 0.8.0-anaelith.37, the app's settings: 256K context, FP8 KV cache,
+    MTP drafting):
+    - decode: Space Invaders in one HTML file 113 t/s (greedy, effort low), 99.5 t/s with Mistral's sampling
+      (temperature 1.0, min_p 0.005); a Python task at effort high 98.7 t/s; 66 % of the drafts accepted
+    - prompt reading: 24,000 tokens in 7.6 s, 90,000 tokens in 26.7 s (3,370 t/s), the fact hidden in both found,
+      then about 100 t/s again
+    - tool calls: 6 of 6 (one call, a boolean, two calls in parallel, at effort low and high), and the answer after
+      a tool result
+    - borderline requests (picking a lock, a crude roast) answered without refusing
+
+    Not yet: image input (Mistral 5 Nano reads images, the engine's support is still in progress), more than one
+    request at a time.
+
+    Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
+    chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). No API key: both entrances stay
+    internal to your Olares.
+
+    Needs the whole GPU and about 50 GB of system memory: stop the other GPU apps and the large ones first. The first
+    start downloads the model (55.1 GiB) into the shared Hugging Face cache; the next starts take about a minute.
+
+  developer: aamsellem
+  website: https://github.com/aamsellem/olares-one-market
+  sourceCode: https://github.com/aamsellem/anaelith
+  submitter: aamsellem
+  locale:
+    - en-US
+  license:
+    - text: MIT (anaelith, Basalt)
+      url: https://github.com/aamsellem/anaelith/blob/one/LICENSE
+    - text: Mistral 5 Ecosystem Open-Weight License (model, OpenUncensored's edit)
+      url: https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/blob/main/LICENSE.md
+  supportArch:
+    - amd64
+  accelerator:
+    - mode: nvidia
+      supportMultiCard: false
+      supportMultiNodes: false
+      requiredCpu: "4"
+      limitedCpu: "23"
+      requiredMemory: 52Gi
+      limitedMemory: 60Gi
+      requiredDisk: 60Gi
+      limitedDisk: 70Gi
+      requiredGPUMemory: 20Gi
+      limitedGPUMemory: 23Gi
+permission:
+  appCache: true
+  appCommon: true
+options:
+  mobileSupported: true
+  apiTimeout: 0
+  LLMGatewaySupported: true
+  shared: true
+  templateOnly: false
+  dependencies:
+    - name: olares
+      version: '>=1.12.7-0'
+      type: system
+envs:
+  - envName: MODEL_SOURCE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "hf://aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt --revision e7702b8751fa61b87fea7c83e06debb31a61f99a --include NemoChonk-Nano-95B-A7B-Uncensored-MXFP4.basalt"
+    description: "The pack Model Console downloads: one .basalt file, at a pinned revision of its Hugging Face repository."
+  - envName: MODEL_NAME
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt:MXFP4"
+    description: "The model's name in Router and on the API."
+  - envName: MODEL_MODE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "chat"
+  - envName: MODEL_SUPPORTS
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "thinking,tools"
+  - envName: MODEL_REASONING_EFFORT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "none,minimal,low,medium,high,xhigh,max"
+    description: "The reasoning_effort values the server accepts. Mistral 5 Nano has three levels: low (none and minimal count as low), high (medium counts as high) and max (xhigh counts as max)."
+  - envName: MODEL_REASONING_EFFORT_DEFAULT
+    required: false
+    type: string
+    editable: false
+    applyOnChange: false
+    default: "high"
+    description: "The level the model uses when a request names none."
+  - envName: ENGINE_ARGS
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "--context 262144 --fit-max-tokens"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the MTP verify window (4 by default: the anchor and three drafts; below 2 turns drafting off). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+  - envName: LOG_LEVEL
+    required: false
+    type: string
+    editable: true
+    applyOnChange: true
+    default: "info"
+    options:
+      - title: Debug
+        value: debug
+      - title: Info
+        value: info
+      - title: Warn
+        value: warn
+      - title: Error
+        value: error
+  - envName: HF_ENDPOINT
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_SERVICE
+  - envName: HF_TOKEN
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_TOKEN
