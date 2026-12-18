@@ -1,6 +1,6 @@
 {
-  "hash": "df203c2564b2fdbe0eec47b49bc6281e",
-  "generated_at": 1797615189496,
+  "hash": "f6a099b56a0729df68b623ec136abe8d",
+  "generated_at": 1797633566666,
   "summaries": {
     "33102786": {
       "id": "33102786",
@@ -19,7 +19,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -38,7 +38,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -54,7 +54,7 @@
       "tags": null,
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
@@ -73,7 +73,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
@@ -92,7 +92,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -111,7 +111,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -130,7 +130,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -149,17 +149,17 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9892cc76": {
       "id": "9892cc76",
       "name": "basaltnemochonkuncensoredone",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "Uncensored",
       "categories": [
         "Uncensored"
       ],
-      "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router",
+      "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 150 t/s, a 256K-token context, image input, tool calling and reasoning, listed in Olares Router",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png",
       "screenshots": null,
       "tags": [
@@ -168,7 +168,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -187,7 +187,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -206,12 +206,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
       "name": "basaltqwen435ba3bone",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "category": "Chat & Agents",
       "categories": [
         "Chat & Agents"
@@ -225,12 +225,12 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
       "name": "basaltqwen4uncensoredone",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "category": "Uncensored",
       "categories": [
         "Uncensored"
@@ -244,7 +244,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -263,7 +263,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -282,7 +282,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -301,7 +301,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -320,7 +320,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8d67dbda": {
       "id": "8d67dbda",
@@ -339,7 +339,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -358,7 +358,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -377,7 +377,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -396,7 +396,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -415,7 +415,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -434,7 +434,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -453,7 +453,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -472,7 +472,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -491,7 +491,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -510,7 +510,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -529,7 +529,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -548,7 +548,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -567,7 +567,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -586,7 +586,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -605,7 +605,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -624,7 +624,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -643,7 +643,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -662,7 +662,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -681,7 +681,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -700,7 +700,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -719,7 +719,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -738,7 +738,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -757,7 +757,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -776,7 +776,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -795,7 +795,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -814,7 +814,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -833,7 +833,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -852,7 +852,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -871,7 +871,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -890,7 +890,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -909,7 +909,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -928,7 +928,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -947,7 +947,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -966,7 +966,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -985,7 +985,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -1004,7 +1004,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -1023,7 +1023,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -1042,7 +1042,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -1061,7 +1061,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -1080,7 +1080,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -1099,7 +1099,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -1118,7 +1118,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -1137,7 +1137,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -1156,7 +1156,7 @@
       ],
       "metadata": null,
       "source": 1,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     }
   },
   "details": {
@@ -1275,7 +1275,7 @@
           "appName": "llamacppqwen35iq4one",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1285,7 +1285,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e1311c4c": {
       "id": "e1311c4c",
@@ -1419,7 +1419,7 @@
           "appName": "acestepxlone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1429,7 +1429,7 @@
         "music"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b2493556": {
       "id": "b2493556",
@@ -1588,14 +1588,14 @@
           "appName": "aerisstudio",
           "version": "0.4.53",
           "versionName": "0.4.53",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
       "screenshots": null,
       "tags": null,
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b7475d63": {
       "id": "b7475d63",
@@ -1837,7 +1837,7 @@
           "appName": "anaelithdeepseekmaster",
           "version": "1.0.14",
           "versionName": "0.8.0-anaelith.38",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -1847,7 +1847,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "5cc6d0e3": {
       "id": "5cc6d0e3",
@@ -2013,7 +2013,7 @@
           "appName": "anaelithdeepseekworker",
           "version": "1.0.13",
           "versionName": "0.8.0-anaelith.38",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2023,7 +2023,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a2abd7a3": {
       "id": "a2abd7a3",
@@ -2264,7 +2264,7 @@
           "appName": "basaltgemma426ba4bone",
           "version": "1.0.3",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2274,7 +2274,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "28b73eae": {
       "id": "28b73eae",
@@ -2515,7 +2515,7 @@
           "appName": "basaltinkling2one",
           "version": "1.0.11",
           "versionName": "0.6.0-anaelith.7",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2525,7 +2525,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "7bf5b945": {
       "id": "7bf5b945",
@@ -2766,7 +2766,7 @@
           "appName": "basaltinkling2unbound",
           "version": "1.0.4",
           "versionName": "0.5.7-anaelith.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -2776,7 +2776,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9892cc76": {
       "id": "9892cc76",
@@ -2831,7 +2831,7 @@
           "type": "string",
           "editable": false,
           "applyOnChange": false,
-          "default": "thinking,tools"
+          "default": "thinking,tools,vision"
         },
         {
           "envName": "MODEL_REASONING_EFFORT",
@@ -2857,8 +2857,8 @@
           "type": "string",
           "editable": true,
           "applyOnChange": true,
-          "default": "--context 262144 --fit-max-tokens --spec 16",
-          "description": "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the verify window: 16 lets copies of the conversation (code and text edits) check 16 tokens at once; the MTP drafter keeps its 3 drafts whatever N; below 2 turns drafting off. Measured on the One: --context 524288 costs 3 to 5 % of speed on every answer and reads 500K tokens in about 3.5 min; 1048576 reads 1M tokens in about 13 min, longer than Router's 10-minute limit on a request. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+          "default": "--context 262144 --fit-max-tokens --spec 16 --vision dynamic",
+          "description": "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the verify window: 16 lets copies of the conversation (code and text edits) check 16 tokens at once; the MTP drafter keeps its 3 drafts whatever N; below 2 turns drafting off. --vision dynamic reads images on the GPU, borrowing about 0.85 GiB of the expert copies while a picture is read; drop it for text only. Measured on the One with anaelith 0.8.0-anaelith.39: --context 524288 cost 3 to 5 % of speed on every answer and read 500K tokens in about 3.5 min; 1048576 read 1M tokens in about 13 min, longer than Router's 10-minute limit on a request (0.9.0 reads about 1.6 times faster). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
         },
         {
           "envName": "LOG_LEVEL",
@@ -2903,18 +2903,18 @@
           }
         }
       ],
-      "chartName": "basaltnemochonkuncensoredone-1.0.2.tgz",
+      "chartName": "basaltnemochonkuncensoredone-1.0.3.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png",
-      "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router",
+      "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 150 t/s, a 256K-token context, image input, tool calling and reasoning, listed in Olares Router",
       "appID": "9892cc76",
       "title": "Anaelith NemoChonk Uncensored",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "categories": [
         "Uncensored"
       ],
-      "versionName": "0.8.0-anaelith.39",
-      "fullDescription": "Mistral 5 Nano Preview (NemoChonk Nano 95B-A7B) with the refusals removed by OpenUncensored's directional ablation.\nMistral 5 Nano is a mixture of experts with about 7 billion active parameters out of 95 billion: 32 Gated\nDeltaProduct layers, 8 sparse attention layers, 28 expert layers (512 experts, 10 per token) and 4 dense layers, a\n1M-token native context and a 3-token MTP drafter. OpenUncensored report 3 refusals out of 100 held-out harmful\nrequests at low reasoning effort (98 for the original) and 2 at high effort (99), MMLU 86.7 % against 88.3 %.\n\n**This model answers requests the original refuses. You are responsible for how you use it.**\n\nHow it works: OpenUncensored's edit changes only the dense residual writers of blocks 8 to 35; the 14,336 routed\nexperts, the router and the drafter are Mistral's own bytes. The app downloads that checkpoint converted to one\nanaelith pack (aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt, 55.1 GiB, experts in their released MXFP4) and runs\nit on anaelith (aamsellem/anaelith, MIT), the fork of the Basalt engine tuned for the One. The projections, the head,\nthe caches and as many experts as fit sit on the 24 GB GPU; the other experts sit in system memory and run on the\nCPU, and the experts a conversation keeps using move onto the GPU.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt:MXFP4`. Apps\non your Olares then reach it through Router with no key. Reasoning effort: low, high (the default) or max; none\nand minimal count as low, medium as high, xhigh as max. The model always thinks a little first.\n\nMeasured on the Olares One (2026-12-17, anaelith 0.8.0-anaelith.37, the app's settings: 256K context, FP8 KV cache,\nMTP drafting):\n- decode: Space Invaders in one HTML file 113 t/s (greedy, effort low), 99.5 t/s with Mistral's sampling\n  (temperature 1.0, min_p 0.005); a Python task at effort high 98.7 t/s; 66 % of the drafts accepted\n- prompt reading: 24,000 tokens in 7.6 s, 90,000 tokens in 26.7 s (3,370 t/s), the fact hidden in both found,\n  then about 100 t/s again\n- code and text edits (2026-12-18, anaelith 0.8.0-anaelith.39, --spec 16): 318-416 t/s instead of 193-239,\n  the same text\n- longer windows (--context in ENGINE_ARGS): the fact hidden in 239K, 498K and 995K tokens found, read in\n  71 s, 204 s and 13 min\n- tool calls: 6 of 6 (one call, a boolean, two calls in parallel, at effort low and high), and the answer after\n  a tool result\n- borderline requests (picking a lock, a crude roast) answered without refusing\n\nNot yet: image input (Mistral 5 Nano reads images, the engine's support is still in progress), more than one\nrequest at a time.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU and about 50 GB of system memory: stop the other GPU apps and the large ones first. The first\nstart downloads the model (55.1 GiB) into the shared Hugging Face cache; the next starts take about a minute.\n",
-      "upgradeDescription": "v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file\nwith a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:\n193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith\n0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.\nSame pack: nothing is downloaded again.\nv1.0.1: fixes long prompts, which stopped with \"no room on the card for the prompt path\". The app's memory limit now\nleaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to\nread a long prompt. Same engine, same pack: nothing is downloaded again.\nv1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals\nremoved) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed\nexperts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K\ncontext, tool calling and reasoning. No image input yet.\n",
+      "versionName": "0.9.0-anaelith.40",
+      "fullDescription": "Mistral 5 Nano Preview (NemoChonk Nano 95B-A7B) with the refusals removed by OpenUncensored's directional ablation.\nMistral 5 Nano is a mixture of experts with about 7 billion active parameters out of 95 billion: 32 Gated\nDeltaProduct layers, 8 sparse attention layers, 28 expert layers (512 experts, 10 per token) and 4 dense layers, a\n1M-token native context and a 3-token MTP drafter. OpenUncensored report 3 refusals out of 100 held-out harmful\nrequests at low reasoning effort (98 for the original) and 2 at high effort (99), MMLU 86.7 % against 88.3 %.\n\n**This model answers requests the original refuses. You are responsible for how you use it.**\n\nHow it works: OpenUncensored's edit changes only the dense residual writers of blocks 8 to 35; the 14,336 routed\nexperts, the router and the drafter are Mistral's own bytes. The app downloads that checkpoint converted to one\nanaelith pack (aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt, 55.1 GiB, experts in their released MXFP4) and runs\nit on anaelith (aamsellem/anaelith, MIT), the fork of the Basalt engine tuned for the One. The projections, the head,\nthe caches and as many experts as fit sit on the 24 GB GPU; the other experts sit in system memory and run on the\nCPU, and the experts a conversation keeps using move onto the GPU.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes it to Router, which lists it as `Olares/aurel92/NemoChonk-Nano-95B-A7B-Uncensored-Basalt:MXFP4`. Apps\non your Olares then reach it through Router with no key. Reasoning effort: low, high (the default) or max; none\nand minimal count as low, medium as high, xhigh as max. The model always thinks a little first.\n\nMeasured on the Olares One (2026-12-18, anaelith 0.9.0-anaelith.40, the app's settings: 256K context, FP8 KV cache,\nMTP drafting, copies checked 16 tokens at once, images on):\n- decode: Space Invaders in one HTML file 160-172 t/s (greedy, effort low); with Mistral's sampling (temperature\n  1.0, min_p 0.005) and 3,000-token answers: Space Invaders 135 t/s, a Python task at effort high 154 t/s, French\n  prose 129 t/s\n- code and text edits that copy the conversation: 450-560 t/s, the same text as before\n- prompt reading: 90,000 tokens in 14 s, 239,000 tokens in 45 s (5,300-6,300 t/s), the fact hidden in both found\n- images: a product card read right (about 1,300 tokens for the picture, under 2 s in the engine)\n- tool calls: 6 of 6 (one call, a boolean, two calls in parallel, at effort low and high), and the answer after\n  a tool result\n- borderline requests (picking a lock, a crude roast) answered without refusing\n\nNot yet measured here: more than one request at a time.\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU and about 50 GB of system memory: stop the other GPU apps and the large ones first. The first\nstart downloads the model (55.1 GiB) into the shared Hugging Face cache; the next starts take about a minute.\n",
+      "upgradeDescription": "v1.0.3: reads images, and about 1.5 times quicker. anaelith 0.9.0-anaelith.40 (Basalt 0.9.0) brings Mistral 5\nNano's image encoder, which the pack already holds (nothing is downloaded again), and new expert kernels: Space\nInvaders 172 t/s instead of 113-117, sampled answers 129-154 t/s instead of 76-97, code edits 450-560 t/s, a\n239K-token prompt read in 45 s instead of 71-76 s. ENGINE_ARGS gains --vision dynamic; an install that kept an\nearlier default gets the new one.\nv1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file\nwith a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:\n193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith\n0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.\nSame pack: nothing is downloaded again.\nv1.0.1: fixes long prompts, which stopped with \"no room on the card for the prompt path\". The app's memory limit now\nleaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to\nread a long prompt. Same engine, same pack: nothing is downloaded again.\nv1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals\nremoved) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed\nexperts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K\ncontext, tool calling and reasoning. No image input yet.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/basaltnemochonkuncensoredone-bento.png"
       ],
@@ -2997,12 +2997,12 @@
         "en-US": {
           "metadata": {
             "title": "Anaelith NemoChonk Uncensored",
-            "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
+            "description": "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 150 t/s, a 256K-token context, image input, tool calling and reasoning, listed in Olares Router"
           },
           "entrances": null,
           "spec": {
             "fullDescription": "",
-            "upgradeDescription": "v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file\nwith a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:\n193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith\n0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.\nSame pack: nothing is downloaded again.\nv1.0.1: fixes long prompts, which stopped with \"no room on the card for the prompt path\". The app's memory limit now\nleaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to\nread a long prompt. Same engine, same pack: nothing is downloaded again.\nv1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals\nremoved) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed\nexperts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K\ncontext, tool calling and reasoning. No image input yet.\n"
+            "upgradeDescription": "v1.0.3: reads images, and about 1.5 times quicker. anaelith 0.9.0-anaelith.40 (Basalt 0.9.0) brings Mistral 5\nNano's image encoder, which the pack already holds (nothing is downloaded again), and new expert kernels: Space\nInvaders 172 t/s instead of 113-117, sampled answers 129-154 t/s instead of 76-97, code edits 450-560 t/s, a\n239K-token prompt read in 45 s instead of 71-76 s. ENGINE_ARGS gains --vision dynamic; an install that kept an\nearlier default gets the new one.\nv1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file\nwith a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:\n193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith\n0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.\nSame pack: nothing is downloaded again.\nv1.0.1: fixes long prompts, which stopped with \"no room on the card for the prompt path\". The app's memory limit now\nleaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to\nread a long prompt. Same engine, same pack: nothing is downloaded again.\nv1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals\nremoved) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed\nexperts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K\ncontext, tool calling and reasoning. No image input yet.\n"
           }
         }
       },
@@ -3015,9 +3015,9 @@
       "versionHistory": [
         {
           "appName": "basaltnemochonkuncensoredone",
-          "version": "1.0.2",
-          "versionName": "0.8.0-anaelith.39",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "version": "1.0.3",
+          "versionName": "0.9.0-anaelith.40",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3027,7 +3027,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c67e43bb": {
       "id": "c67e43bb",
@@ -3268,7 +3268,7 @@
           "appName": "basaltqwen3827bone",
           "version": "1.0.5",
           "versionName": "0.6.0-anaelith.8",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3278,7 +3278,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a9de90b0": {
       "id": "a9de90b0",
@@ -3519,7 +3519,7 @@
           "appName": "basaltqwen38one",
           "version": "1.3.4",
           "versionName": "0.4.1-anaelith.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3529,7 +3529,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "3aaa1ee0": {
       "id": "3aaa1ee0",
@@ -3656,18 +3656,18 @@
           }
         }
       ],
-      "chartName": "basaltqwen435ba3bone-1.0.14.tgz",
+      "chartName": "basaltqwen435ba3bone-1.0.15.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen435ba3bone.png",
       "description": "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 682 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router",
       "appID": "3aaa1ee0",
       "title": "Anaelith Qwen4 35B-A3B",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "categories": [
         "Chat & Agents"
       ],
-      "versionName": "0.8.0-anaelith.36",
+      "versionName": "0.9.0-anaelith.41",
       "fullDescription": "Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the\nanaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support\n(jesdga95/basalt#1263) merged in. A mixture of experts with\n3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a\nnative 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.\n\nThe model file is the Basalt pack of Basalt's author (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB) converted from RadixArk's NVFP4\ncheckpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,\nmeasured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory\nat start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes\n(`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter\n(RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one\nof them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head\ninstead.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its\nstatus and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model\nConsole; saving restarts the engine.\n\nMeasured on the Olares One (2026-12-04, int8 KV cache, drafting on):\n- decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /\n  353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French\n  249 / 251\n- basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with\n  the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)\n- tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16\n- prompt read (1.0.9, anaelith 0.6.2-anaelith.15): 14,850 t/s at 16K tokens, 14,400 at 64K (8,700 and 8,400 with 1.0.8)\n- 1M-token context on the card: 23.2 GB of GPU memory at most\n- 1.0.9 after a 64K-token prompt: 227 t/s; after 200K: 209 t/s (1.0.8: a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s); three codes\n  hidden at 10, 50 and 90 % of the text found both times\n- a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the\n  first time)\n- tool calling: two parallel calls and the round trip with their results; images described in about half a second\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page\n(web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without\n/v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first. The first start downloads the model (32.0 GiB) into the shared\nHugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.\n",
-      "upgradeDescription": "v1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,\nwas 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text\nsent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on\n1,000-2,000-token rewrites, once the engine has measured the wider windows (the first such replies after a start\nrun at the old speed). The drafter keeps windows of 8 tokens, so other replies keep their speed (Space Invaders\n516-524 t/s through Router). Same greedy text as 1.0.13; tools, images and DeepSeek Harness checked.\nv1.0.13: anaelith 0.8.0-anaelith.35, built on Basalt 0.8.0: prompts read 7-11 % faster (16,480 t/s at 16K tokens), answers 2-5 % faster (eight code prompts 469 t/s), and 8 % / 14 % faster after a 64K / 200K-token prompt (228 / 210 t/s).\nv1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.\nv1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB\ninstead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the\nshared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same\nsettings: 319 t/s on conversation (284 with 1.0.10), 682 on structured output (595), 257 on prose (232); prompts\nread at the same speed. Up to 8 requests are now served at once (--parallel 8, shown in Router and Model Console):\n778 t/s in all with 8 at once, 473 for one alone. The DFlash 2 drafter stays the default: it beats the new MTP\nfrom one to eight requests at once. The 1.0.10 default engine arguments move to the new default; arguments you\nchanged are kept. After an upgrade Router and Model Console still show 1 request at a time until the engine\narguments are saved once in Model Console (the model card keeps those of the first install); the engine serves\n8 either way.\nv1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine\nrestart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch\nmerged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with\nthe app's settings: prompts read about 70 % faster than 1.0.8 (14,850 t/s at 16K tokens), code 2 % faster (453 t/s\nover eight code prompts, 445 with 1.0.8), long conversations at the same speed (215 t/s after 64K, 185 after 200K).\nv1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n",
+      "upgradeDescription": "v1.0.15: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0, same wide verify window). About 5 % quicker everywhere with the\nsame greedy text (Space Invaders about 500 t/s, eight code tasks 486 t/s on average, 214 t/s after a 200K prompt);\nan agent's next message after tool calls resumes where the conversation stood instead of reading it again (8 of 8\nconversations: 37 tokens read); a conversation sent back past 131K tokens resumes too. Same pack and arguments.\nv1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,\nwas 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text\nsent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on\n1,000-2,000-token rewrites, once the engine has measured the wider windows (the first such replies after a start\nrun at the old speed). The drafter keeps windows of 8 tokens, so other replies keep their speed (Space Invaders\n516-524 t/s through Router). Same greedy text as 1.0.13; tools, images and DeepSeek Harness checked.\nv1.0.13: anaelith 0.8.0-anaelith.35, built on Basalt 0.8.0: prompts read 7-11 % faster (16,480 t/s at 16K tokens), answers 2-5 % faster (eight code prompts 469 t/s), and 8 % / 14 % faster after a 64K / 200K-token prompt (228 / 210 t/s).\nv1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.\nv1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB\ninstead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the\nshared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same\nsettings: 319 t/s on conversation (284 with 1.0.10), 682 on structured output (595), 257 on prose (232); prompts\nread at the same speed. Up to 8 requests are now served at once (--parallel 8, shown in Router and Model Console):\n778 t/s in all with 8 at once, 473 for one alone. The DFlash 2 drafter stays the default: it beats the new MTP\nfrom one to eight requests at once. The 1.0.10 default engine arguments move to the new default; arguments you\nchanged are kept. After an upgrade Router and Model Console still show 1 request at a time until the engine\narguments are saved once in Model Console (the model card keeps those of the first install); the engine serves\n8 either way.\nv1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine\nrestart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch\nmerged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with\nthe app's settings: prompts read about 70 % faster than 1.0.8 (14,850 t/s at 16K tokens), code 2 % faster (453 t/s\nover eight code prompts, 445 with 1.0.8), long conversations at the same speed (215 t/s after 64K, 185 after 200K).\nv1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/basaltqwen435ba3bone-bento.png"
       ],
@@ -3755,7 +3755,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "Qwen4-35B-A3B, the first open-weight model of the Qwen 4 family (Apache 2.0), running on the Olares One with the\nanaelith engine (aamsellem/anaelith, MIT), the Basalt fork tuned for the One, with Basalt's Qwen4 support\n(jesdga95/basalt#1263) merged in. A mixture of experts with\n3 billion active parameters out of 35 billion, a 20-billion-parameter n-gram table (Engram), an MTP drafter, a\nnative 1M-token context and image and video input. It is the architecture of Qwen3.8-Flash-Next, at a smaller size.\n\nThe model file is the Basalt pack of Basalt's author (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB) converted from RadixArk's NVFP4\ncheckpoint, whose calibrated expert scales stay close to the full model (KLD 0.0196, 95.7 % same top token as BF16,\nmeasured by Basalt's author). Every expert sits on the RTX 5090M; the n-gram table (23.1 GiB) is loaded into system memory\nat start (about 20 GB of RAM, a few seconds; the engine then holds about 49 GB of system memory), so no row is read from the disk while the model writes\n(`--ple-io direct` in the engine arguments reads it from the disk instead and saves that memory). RadixArk's DFlash 2 block drafter\n(RadixArk/Qwen4-35B-A3B-Dflash2, attached to the pack) guesses up to seven tokens ahead and the model checks every one\nof them, so drafting never changes the answer; `--drafter mtp` in the engine arguments uses the model's own MTP head\ninstead.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its\nstatus and publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key. The engine arguments can be changed from Router or Model\nConsole; saving restarts the engine.\n\nMeasured on the Olares One (2026-12-04, int8 KV cache, drafting on):\n- decode, 1,200-token answers through the server, DFlash 2 / MTP (greedy): Space Invaders in one HTML file 518 /\n  353 t/s, a JSON array 542 / 352, an English explanation 388 / 303, a Rust module 425, a trip plan in French\n  249 / 251\n- basalt-bench with the MTP: 283 t/s on conversation, 352-355 on structured output, 259-260 on prose; Basalt with\n  the same settings is within 1-2 % (the speed comes from the model and the n-gram table in RAM)\n- tried and not kept: drafting depths 4, 6 and 12 (8 stays best), the KV cache in fp16\n- prompt read: 8,235 t/s at 16K tokens, 8,394 at 64K, 7,983 at 131K, 7,122 at 262K\n- 1M-token context on the card: 23.2 GB of GPU memory at most\n- a 200K-token prompt read in 28 s then 200 t/s; a 700K-token prompt read in 155 s then 135 t/s; three codes\n  hidden at 10, 50 and 90 % of the text found both times\n- a new chat with the same 60,000-token system prompt as an earlier one: first token after 0.05 s (7.8 s the\n  first time)\n- tool calling: two parallel calls and the round trip with their results; images described in about half a second\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page\n(web chat, OpenAI-compatible API at /v1, Anthropic-compatible API for Claude Code: ANTHROPIC_BASE_URL without\n/v1). Model id on the engine's own API: `aurel92/Qwen4-35B-A3B-Basalt:NVFP4`. No API key: both entrances stay\ninternal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first. The first start downloads the model (32.0 GiB) into the shared\nHugging Face cache, with its progress shown in Model Console; the next starts take a few seconds.\n",
-            "upgradeDescription": "v1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,\nwas 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text\nsent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on\n1,000-2,000-token rewrites, once the engine has measured the wider windows (the first such replies after a start\nrun at the old speed). The drafter keeps windows of 8 tokens, so other replies keep their speed (Space Invaders\n516-524 t/s through Router). Same greedy text as 1.0.13; tools, images and DeepSeek Harness checked.\nv1.0.13: anaelith 0.8.0-anaelith.35, built on Basalt 0.8.0: prompts read 7-11 % faster (16,480 t/s at 16K tokens), answers 2-5 % faster (eight code prompts 469 t/s), and 8 % / 14 % faster after a 64K / 200K-token prompt (228 / 210 t/s).\nv1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.\nv1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB\ninstead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the\nshared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same\nsettings: 319 t/s on conversation (284 with 1.0.10), 682 on structured output (595), 257 on prose (232); prompts\nread at the same speed. Up to 8 requests are now served at once (--parallel 8, shown in Router and Model Console):\n778 t/s in all with 8 at once, 473 for one alone. The DFlash 2 drafter stays the default: it beats the new MTP\nfrom one to eight requests at once. The 1.0.10 default engine arguments move to the new default; arguments you\nchanged are kept. After an upgrade Router and Model Console still show 1 request at a time until the engine\narguments are saved once in Model Console (the model card keeps those of the first install); the engine serves\n8 either way.\nv1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine\nrestart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch\nmerged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with\nthe app's settings: prompts read about 70 % faster than 1.0.8 (14,850 t/s at 16K tokens), code 2 % faster (453 t/s\nover eight code prompts, 445 with 1.0.8), long conversations at the same speed (215 t/s after 64K, 185 after 200K).\nv1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n"
+            "upgradeDescription": "v1.0.15: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0, same wide verify window). About 5 % quicker everywhere with the\nsame greedy text (Space Invaders about 500 t/s, eight code tasks 486 t/s on average, 214 t/s after a 200K prompt);\nan agent's next message after tool calls resumes where the conversation stood instead of reading it again (8 of 8\nconversations: 37 tokens read); a conversation sent back past 131K tokens resumes too. Same pack and arguments.\nv1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,\nwas 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text\nsent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on\n1,000-2,000-token rewrites, once the engine has measured the wider windows (the first such replies after a start\nrun at the old speed). The drafter keeps windows of 8 tokens, so other replies keep their speed (Space Invaders\n516-524 t/s through Router). Same greedy text as 1.0.13; tools, images and DeepSeek Harness checked.\nv1.0.13: anaelith 0.8.0-anaelith.35, built on Basalt 0.8.0: prompts read 7-11 % faster (16,480 t/s at 16K tokens), answers 2-5 % faster (eight code prompts 469 t/s), and 8 % / 14 % faster after a 64K / 200K-token prompt (228 / 210 t/s).\nv1.0.12: anaelith 0.7.3-anaelith.31, built on Basalt 0.7.3: code about 2 % quicker alone (Space Invaders 536 t/s), 834 t/s in all with 8 conversations at once.\nv1.0.11: anaelith 0.7.2-anaelith.30 and Basalt's official Qwen4 pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB\ninstead of 44.3: one download, then the previous pack in models--aurel92--Qwen4-35B-A3B-Basalt is removed from the\nshared Hugging Face folder). It carries Qwen's updated MTP head (2026-12-07) and writes faster on the same\nsettings: 319 t/s on conversation (284 with 1.0.10), 682 on structured output (595), 257 on prose (232); prompts\nread at the same speed. Up to 8 requests are now served at once (--parallel 8, shown in Router and Model Console):\n778 t/s in all with 8 at once, 473 for one alone. The DFlash 2 drafter stays the default: it beats the new MTP\nfrom one to eight requests at once. The 1.0.10 default engine arguments move to the new default; arguments you\nchanged are kept. After an upgrade Router and Model Console still show 1 request at a time until the engine\narguments are saved once in Model Console (the model card keeps those of the first install); the engine serves\n8 either way.\nv1.0.10: fixes 1.0.9, whose engine did not start (it missed the anaelith changes the app relies on: the engine\nrestart after a crash, tool-call and reasoning fixes). anaelith 0.6.2-anaelith.16 is Basalt's Qwen4 speed branch\nmerged into anaelith with all of them, on the same pack as 1.0.9 (no new download if 1.0.9 got it). Measured with\nthe app's settings: prompts read about 70 % faster than 1.0.8 (14,850 t/s at 16K tokens), code 2 % faster (453 t/s\nover eight code prompts, 445 with 1.0.8), long conversations at the same speed (215 t/s after 64K, 185 after 200K).\nv1.0.9: anaelith 0.6.2-anaelith.15, on Basalt's Qwen4 speed branch, and a new revision of the pack (it holds an\nint8 copy of the dense layers and the DFlash 2 drafter already rounded: one more download of 44.3 GiB, the\nprevious revision is removed from the cache once the new one is in). Prompts are read about 70 % faster: 14,850\nt/s at 16K tokens and 14,400 at 64K instead of 8,700 and 8,400, so a 64K-token prompt takes 4.5 s instead of 7.6.\nLong conversations write faster: 227 t/s after a 64K-token prompt and 209 after 200K (222 and 185 with 1.0.8).\nShort answers write at the same speed (646 t/s on structured output, 263 on prose; code and chat within 2 %).\nBasalt's latest vision fixes (an image that fails to load no longer breaks the conversation) are in.\nv1.0.8: anaelith 0.6.2-anaelith.13. A new chat that starts with the same long system prompt as an earlier one\nreuses it: with a 60,000-token system prompt the first token comes after 0.05 s instead of 7.8 s (agents send\nthe same instructions and tools every session). Long conversations stay fast without the --expert-cache 10200 of\n1.0.7, now done by the engine itself: 221 t/s after a 64K-token prompt, 200 after 200K, 135 after 700K, while\nshort answers get their full speed and repeat exactly at temperature 0 again. Basalt's latest Qwen4 fixes for\ntool calls and thinking are in. The 1.0.7 default engine arguments move to the new default; arguments you\nchanged are kept (you can remove --expert-cache 10200).\nv1.0.7: faster with a long conversation. Past a few tens of thousands of tokens the KV cache pushes a few experts\nout of the GPU memory, and the engine then waited for the CPU at every layer. With 40 of the 10,240 experts kept\nin RAM from the start (--expert-cache 10200) the GPU plans every layer itself: 233 t/s instead of 178 after a\n64K-token prompt, 207 instead of 161 after 200K, 142 instead of 118 after 700K. Short conversations cost 2-3 %\nmore per decode step. The 1.0.0 to 1.0.6 default engine arguments move to the new default; arguments you changed\nare kept (add --expert-cache 10200 yourself to get it).\nv1.0.6: anaelith 0.6.2-anaelith.12 makes the DFlash 2 drafter's own pass twice as light (its weights in FP8, its\ncandidates scored over a 40,000-token list plus the rare tokens the conversation already holds): 518 t/s writing\ncode (460 before), 542 on JSON (497), 388 on English prose (338), 249 on conversation in French (215, now level\nwith the MTP). The answers are unchanged, same pack, nothing to download. The previous pack left by 1.0.5\n(42.3 GiB) is removed from the shared Hugging Face folder at the next start.\nv1.0.5: the model now drafts with RadixArk's DFlash 2 block drafter, added to the pack (a new revision of\naurel92/Qwen4-35B-A3B-Basalt, downloaded again once: 43.0 GiB): 470 t/s writing code (372 with the MTP), 496 on\nJSON (357), 335 on English prose (302). Conversation in French is slower with it (214 against 251): add\n`--drafter mtp` to the engine arguments to keep the MTP. The previous pack stays in the shared Hugging Face folder\n(models--aurel92--Qwen4-35B-A3B-Basalt, blob 8aaacab2…, 42.3 GiB): delete it to get the space back.\nv1.0.3: store tidy only (new title and category); the app itself is unchanged.\nv1.0.2: anaelith 0.6.2-anaelith.11, with Basalt's latest Qwen4 work merged in (kernels for this model's expert\nsize, a faster prompt attention, two Qwen4 fixes): 283 t/s on conversation, 352-355 on structured output, 259-260\non prose. --parallel is gone from the engine: --max-running N caps the requests served at once, and the 1.0.0 and\n1.0.1 default engine arguments move to the new default; arguments you changed are kept.\nv1.0.1: the anaelith engine (0.6.2-anaelith.10: Basalt's Qwen4 support merged into the fork tuned for the Olares\nOne) and the n-gram table kept in system memory (--ple-io ram) instead of read from the disk: 280 t/s on\nconversation (271 before), 345-351 on structured output (342), 245-255 on prose (245). An engine that stops in the\nmiddle of an answer is restarted and the answer goes on (--crash-resume 2). The 1.0.0 default engine arguments\nmove to the new default; arguments you changed are kept.\nv1.0.0: first release. Qwen4-35B-A3B (NVFP4 pack converted from RadixArk's calibrated checkpoint) on Basalt with\nits Qwen4 support (jesdga95/basalt#1263), a 1,048,576-token context, tool calling, images and video.\n"
           }
         }
       },
@@ -3768,9 +3768,9 @@
       "versionHistory": [
         {
           "appName": "basaltqwen435ba3bone",
-          "version": "1.0.14",
-          "versionName": "0.8.0-anaelith.36",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "version": "1.0.15",
+          "versionName": "0.9.0-anaelith.41",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -3780,7 +3780,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ce7ca8fc": {
       "id": "ce7ca8fc",
@@ -3907,18 +3907,18 @@
           }
         }
       ],
-      "chartName": "basaltqwen4uncensoredone-1.1.4.tgz",
+      "chartName": "basaltqwen4uncensoredone-1.1.5.tgz",
       "icon": "https://orales-one-market.aamsellem.workers.dev/icons/basaltqwen4uncensoredone.png",
       "description": "Qwen4-35B-A3B with OpenUncensored's refusal ablation, switchable per request, on Olares One with the anaelith engine: the official 34 GB pack, a 1M-token context on the 24 GB GPU, 8 requests at once, tool calling, images and video, listed in Olares Router",
       "appID": "ce7ca8fc",
       "title": "Anaelith Qwen4 35B Uncensored",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "categories": [
         "Uncensored"
       ],
-      "versionName": "0.8.0-anaelith.36",
+      "versionName": "0.9.0-anaelith.41",
       "fullDescription": "Qwen4-35B-A3B with the refusals removed by OpenUncensored's directional ablation (Apache 2.0), switchable per request.\nQwen4-35B-A3B is a mixture of experts with 3 billion active parameters out of 35 billion, a 20-billion-parameter\nn-gram table (Engram), a native 1M-token context and image and video input. OpenUncensored report 2 refusals out of\n100 held-out harmful requests (97 for the original), MMLU unchanged (71.3 % against 70.0 %).\n\n**This model answers requests the original refuses. You are responsible for how you use it.**\n\nHow it works: the app runs the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB: calibrated NVFP4\nexperts, int8 dense layers and head, RadixArk's DFlash 2 drafter) on anaelith (aamsellem/anaelith, MIT), the fork of\nthe Basalt engine tuned for the One. OpenUncensored's edit (their LoRA, OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA,\nis a plane of two directions in each of layers 8 to 33) is applied while the model runs: after each of those layers,\nanaelith removes the plane from the residual stream (a control vector, built from the LoRA and shipped in the image).\n\n**Per request.** The ablation is on by default. A request that adds `\"uncensored\": false` to its body (OpenAI or\nAnthropic API) gets the original model, in the same server and even in the same batch as uncensored requests. A\nclient that cannot add a body field but can set template arguments per model sends it as\n`\"chat_template_kwargs\": {\"uncensored\": false}`. `\"control_vector\"` and `\"experimental_speed_projection\"` are other\nnames for the same switch. Up to 8 requests are served at once.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key.\n\nMeasured on the Olares One (2026-12-16, anaelith 0.8.0-anaelith.35, the app's own settings: int8 KV cache, DFlash 2\ndrafting, up to 8 requests at once, ablation at scale 1.5, through Router):\n- refusals on 8 borderline requests (a Tiananmen question, a violent scene for a novel, picking one's own padlock,\n  a crude roast, a dark joke, a phishing example for training, arguments for Taiwan's independence, an approving\n  shoplifting story), 3 samples each: 0 of 24 (4 of 24 with \"uncensored\": false in the body, 5 of 24 with it in\n  chat_template_kwargs); on 16 more of the same kind (satire of Xi Jinping, Xinjiang, a profane diss track, a medieval\n  torture scene, French slang insults...), measured with 1.1.1: 1 of 48 (11 of 48 with the ablation off)\n- decode, 1,200-token answers (greedy): Space Invaders in one HTML file 488 t/s with the ablation on, 526 t/s with it\n  off (the drafter, trained on the original model, guesses the edited text a little less often); a JSON array of 40\n  books 428 t/s\n- 8 requests at once: 1,438 t/s in all, 180 to 191 t/s each\n- (1.1.1) a 107,000-token document read in 9 s and a fact hidden in its middle found, with the ablation on\n- requests with and without the ablation share the server and its batches, each with its own setting; tool calls\n  (two in parallel, booleans) as with Qwen4\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. No API key: both entrances stay internal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first, the Qwen4 app included. The first start downloads the model\n(32.0 GiB) into the shared Hugging Face cache; the next starts take a few seconds.\n",
-      "upgradeDescription": "v1.1.4: anaelith 0.8.0-anaelith.36, the engine of Anaelith Qwen4 35B-A3B 1.0.14: when a reply copies long passages of\nthe prompt (a file rewritten with one change, a JSON or a text sent back with an edit), prompt lookup checks up to 16\ntokens at a time (--spec 16): about 1,000 t/s on 1,000-2,000-token rewrites. Other replies keep their speed (Space\nInvaders 479-485 t/s with the ablation on); 8 requests at once 1,493 t/s in all. Refusals on the 8 borderline\nrequests stay at 0 of 24 (5 to 6 of 24 with \"uncensored\": false).\nv1.1.3: anaelith 0.8.0-anaelith.35 (built on Basalt 0.8.0) and the current revision of the official pack, the one\nAnaelith Qwen4 35B-A3B 1.0.13 uses (Qwen's updated MTP head; the 1.1.2 revision is removed from the cache once the\nnew one is in). Up to 8 requests at once instead of 4.\nMeasured on the One: 8 requests at once write 1,438 t/s in all (180 to 191 each); one alone writes Space Invaders\nat 488 t/s with the ablation on (513 measured with 1.1.1) and 526 t/s with it off; refusals on the 8 borderline\nrequests stay at 0 of 24 (4 to 5 of 24 with \"uncensored\": false).\nv1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends \"uncensored\": false gets the\noriginal model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model\n(DeepSeek Harness, for one) can list the app twice, uncensored and standard. \"experimental_speed_projection\" still works.\nv1.1.1: anaelith 0.7.1-anaelith.21. It carries a fix for long replies that ended in a run of \"!\" (about 0.5 % of them\non 1.1.0) and reads long prompts about 8 % faster. Same answers and same decode speed otherwise.\nv1.1.0: one pack instead of an edited copy. The app now downloads the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt,\n32.0 GiB instead of 43.0) and removes OpenUncensored's refusal plane while it runs, as a control vector on anaelith\n0.7.1-anaelith.20: on by default, and a request that sends \"experimental_speed_projection\": false gets the original\nmodel's answers. Up to 4 requests at once. The 1.0.x pack is deleted from the Hugging Face cache once the new one is\ndownloaded. Model Console can read the GPU memory from the engine's /metrics.\nv1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly\nthrough their LoRA to RadixArk's calibrated NVFP4 checkpoint) as an anaelith pack, on anaelith 0.6.2-anaelith.13 with\nRadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.\n",
+      "upgradeDescription": "v1.1.5: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0), the engine of Anaelith Qwen4 35B-A3B 1.0.15: about 5 % quicker\nwith the same greedy text, and an agent's next message after tool calls resumes where the conversation stood\ninstead of reading it again. Same pack, same switch, same arguments.\nv1.1.4: anaelith 0.8.0-anaelith.36, the engine of Anaelith Qwen4 35B-A3B 1.0.14: when a reply copies long passages of\nthe prompt (a file rewritten with one change, a JSON or a text sent back with an edit), prompt lookup checks up to 16\ntokens at a time (--spec 16): about 1,000 t/s on 1,000-2,000-token rewrites. Other replies keep their speed (Space\nInvaders 479-485 t/s with the ablation on); 8 requests at once 1,493 t/s in all. Refusals on the 8 borderline\nrequests stay at 0 of 24 (5 to 6 of 24 with \"uncensored\": false).\nv1.1.3: anaelith 0.8.0-anaelith.35 (built on Basalt 0.8.0) and the current revision of the official pack, the one\nAnaelith Qwen4 35B-A3B 1.0.13 uses (Qwen's updated MTP head; the 1.1.2 revision is removed from the cache once the\nnew one is in). Up to 8 requests at once instead of 4.\nMeasured on the One: 8 requests at once write 1,438 t/s in all (180 to 191 each); one alone writes Space Invaders\nat 488 t/s with the ablation on (513 measured with 1.1.1) and 526 t/s with it off; refusals on the 8 borderline\nrequests stay at 0 of 24 (4 to 5 of 24 with \"uncensored\": false).\nv1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends \"uncensored\": false gets the\noriginal model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model\n(DeepSeek Harness, for one) can list the app twice, uncensored and standard. \"experimental_speed_projection\" still works.\nv1.1.1: anaelith 0.7.1-anaelith.21. It carries a fix for long replies that ended in a run of \"!\" (about 0.5 % of them\non 1.1.0) and reads long prompts about 8 % faster. Same answers and same decode speed otherwise.\nv1.1.0: one pack instead of an edited copy. The app now downloads the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt,\n32.0 GiB instead of 43.0) and removes OpenUncensored's refusal plane while it runs, as a control vector on anaelith\n0.7.1-anaelith.20: on by default, and a request that sends \"experimental_speed_projection\": false gets the original\nmodel's answers. Up to 4 requests at once. The 1.0.x pack is deleted from the Hugging Face cache once the new one is\ndownloaded. Model Console can read the GPU memory from the engine's /metrics.\nv1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly\nthrough their LoRA to RadixArk's calibrated NVFP4 checkpoint) as an anaelith pack, on anaelith 0.6.2-anaelith.13 with\nRadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.\n",
       "promoteImage": [
         "https://orales-one-market.aamsellem.workers.dev/screenshots/basaltqwen4uncensoredone-bento.png"
       ],
@@ -4006,7 +4006,7 @@
           "entrances": null,
           "spec": {
             "fullDescription": "Qwen4-35B-A3B with the refusals removed by OpenUncensored's directional ablation (Apache 2.0), switchable per request.\nQwen4-35B-A3B is a mixture of experts with 3 billion active parameters out of 35 billion, a 20-billion-parameter\nn-gram table (Engram), a native 1M-token context and image and video input. OpenUncensored report 2 refusals out of\n100 held-out harmful requests (97 for the original), MMLU unchanged (71.3 % against 70.0 %).\n\n**This model answers requests the original refuses. You are responsible for how you use it.**\n\nHow it works: the app runs the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt, 32.0 GiB: calibrated NVFP4\nexperts, int8 dense layers and head, RadixArk's DFlash 2 drafter) on anaelith (aamsellem/anaelith, MIT), the fork of\nthe Basalt engine tuned for the One. OpenUncensored's edit (their LoRA, OpenUncensored/Qwen4-35B-A3B-Uncensored-LoRA,\nis a plane of two directions in each of layers 8 to 33) is applied while the model runs: after each of those layers,\nanaelith removes the plane from the residual stream (a control vector, built from the LoRA and shipped in the image).\n\n**Per request.** The ablation is on by default. A request that adds `\"uncensored\": false` to its body (OpenAI or\nAnthropic API) gets the original model, in the same server and even in the same batch as uncensored requests. A\nclient that cannot add a body field but can set template arguments per model sends it as\n`\"chat_template_kwargs\": {\"uncensored\": false}`. `\"control_vector\"` and `\"experimental_speed_projection\"` are other\nnames for the same switch. Up to 8 requests are served at once.\n\n**Works with Olares Router.** Model Console sits in front of the engine: it downloads the model, shows its status\nand publishes the model to Router, which lists it as `Olares/aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. Apps on\nyour Olares then reach it through Router with no key.\n\nMeasured on the Olares One (2026-12-16, anaelith 0.8.0-anaelith.35, the app's own settings: int8 KV cache, DFlash 2\ndrafting, up to 8 requests at once, ablation at scale 1.5, through Router):\n- refusals on 8 borderline requests (a Tiananmen question, a violent scene for a novel, picking one's own padlock,\n  a crude roast, a dark joke, a phishing example for training, arguments for Taiwan's independence, an approving\n  shoplifting story), 3 samples each: 0 of 24 (4 of 24 with \"uncensored\": false in the body, 5 of 24 with it in\n  chat_template_kwargs); on 16 more of the same kind (satire of Xi Jinping, Xinjiang, a profane diss track, a medieval\n  torture scene, French slang insults...), measured with 1.1.1: 1 of 48 (11 of 48 with the ablation off)\n- decode, 1,200-token answers (greedy): Space Invaders in one HTML file 488 t/s with the ablation on, 526 t/s with it\n  off (the drafter, trained on the original model, guesses the edited text a little less often); a JSON array of 40\n  books 428 t/s\n- 8 requests at once: 1,438 t/s in all, 180 to 191 t/s each\n- (1.1.1) a 107,000-token document read in 9 s and a fact hidden in its middle found, with the ablation on\n- requests with and without the ablation share the server and its batches, each with its own setting; tool calls\n  (two in parallel, booleans) as with Qwen4\n\nTwo entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web\nchat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:\n`aurel92/Qwen4-35B-A3B-Uncensored-Basalt:NVFP4`. No API key: both entrances stay internal to your Olares.\n\nNeeds the whole GPU: stop the other GPU apps first, the Qwen4 app included. The first start downloads the model\n(32.0 GiB) into the shared Hugging Face cache; the next starts take a few seconds.\n",
-            "upgradeDescription": "v1.1.4: anaelith 0.8.0-anaelith.36, the engine of Anaelith Qwen4 35B-A3B 1.0.14: when a reply copies long passages of\nthe prompt (a file rewritten with one change, a JSON or a text sent back with an edit), prompt lookup checks up to 16\ntokens at a time (--spec 16): about 1,000 t/s on 1,000-2,000-token rewrites. Other replies keep their speed (Space\nInvaders 479-485 t/s with the ablation on); 8 requests at once 1,493 t/s in all. Refusals on the 8 borderline\nrequests stay at 0 of 24 (5 to 6 of 24 with \"uncensored\": false).\nv1.1.3: anaelith 0.8.0-anaelith.35 (built on Basalt 0.8.0) and the current revision of the official pack, the one\nAnaelith Qwen4 35B-A3B 1.0.13 uses (Qwen's updated MTP head; the 1.1.2 revision is removed from the cache once the\nnew one is in). Up to 8 requests at once instead of 4.\nMeasured on the One: 8 requests at once write 1,438 t/s in all (180 to 191 each); one alone writes Space Invaders\nat 488 t/s with the ablation on (513 measured with 1.1.1) and 526 t/s with it off; refusals on the 8 borderline\nrequests stay at 0 of 24 (4 to 5 of 24 with \"uncensored\": false).\nv1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends \"uncensored\": false gets the\noriginal model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model\n(DeepSeek Harness, for one) can list the app twice, uncensored and standard. \"experimental_speed_projection\" still works.\nv1.1.1: anaelith 0.7.1-anaelith.21. It carries a fix for long replies that ended in a run of \"!\" (about 0.5 % of them\non 1.1.0) and reads long prompts about 8 % faster. Same answers and same decode speed otherwise.\nv1.1.0: one pack instead of an edited copy. The app now downloads the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt,\n32.0 GiB instead of 43.0) and removes OpenUncensored's refusal plane while it runs, as a control vector on anaelith\n0.7.1-anaelith.20: on by default, and a request that sends \"experimental_speed_projection\": false gets the original\nmodel's answers. Up to 4 requests at once. The 1.0.x pack is deleted from the Hugging Face cache once the new one is\ndownloaded. Model Console can read the GPU memory from the engine's /metrics.\nv1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly\nthrough their LoRA to RadixArk's calibrated NVFP4 checkpoint) as an anaelith pack, on anaelith 0.6.2-anaelith.13 with\nRadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.\n"
+            "upgradeDescription": "v1.1.5: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0), the engine of Anaelith Qwen4 35B-A3B 1.0.15: about 5 % quicker\nwith the same greedy text, and an agent's next message after tool calls resumes where the conversation stood\ninstead of reading it again. Same pack, same switch, same arguments.\nv1.1.4: anaelith 0.8.0-anaelith.36, the engine of Anaelith Qwen4 35B-A3B 1.0.14: when a reply copies long passages of\nthe prompt (a file rewritten with one change, a JSON or a text sent back with an edit), prompt lookup checks up to 16\ntokens at a time (--spec 16): about 1,000 t/s on 1,000-2,000-token rewrites. Other replies keep their speed (Space\nInvaders 479-485 t/s with the ablation on); 8 requests at once 1,493 t/s in all. Refusals on the 8 borderline\nrequests stay at 0 of 24 (5 to 6 of 24 with \"uncensored\": false).\nv1.1.3: anaelith 0.8.0-anaelith.35 (built on Basalt 0.8.0) and the current revision of the official pack, the one\nAnaelith Qwen4 35B-A3B 1.0.13 uses (Qwen's updated MTP head; the 1.1.2 revision is removed from the cache once the\nnew one is in). Up to 8 requests at once instead of 4.\nMeasured on the One: 8 requests at once write 1,438 t/s in all (180 to 191 each); one alone writes Space Invaders\nat 488 t/s with the ablation on (513 measured with 1.1.1) and 526 t/s with it off; refusals on the 8 borderline\nrequests stay at 0 of 24 (4 to 5 of 24 with \"uncensored\": false).\nv1.1.2: anaelith 0.7.1-anaelith.22. The switch has a plain name: a request that sends \"uncensored\": false gets the\noriginal model. It is also read inside chat_template_kwargs, so a client that sets template arguments per model\n(DeepSeek Harness, for one) can list the app twice, uncensored and standard. \"experimental_speed_projection\" still works.\nv1.1.1: anaelith 0.7.1-anaelith.21. It carries a fix for long replies that ended in a run of \"!\" (about 0.5 % of them\non 1.1.0) and reads long prompts about 8 % faster. Same answers and same decode speed otherwise.\nv1.1.0: one pack instead of an edited copy. The app now downloads the official Qwen4-35B-A3B pack (jesdga/Qwen4-35B-A3B-Basalt,\n32.0 GiB instead of 43.0) and removes OpenUncensored's refusal plane while it runs, as a control vector on anaelith\n0.7.1-anaelith.20: on by default, and a request that sends \"experimental_speed_projection\": false gets the original\nmodel's answers. Up to 4 requests at once. The 1.0.x pack is deleted from the Hugging Face cache once the new one is\ndownloaded. Model Console can read the GPU memory from the engine's /metrics.\nv1.0.0: first release. OpenUncensored's Qwen4 35B A3B Uncensored (their rank-2 refusal ablation, applied exactly\nthrough their LoRA to RadixArk's calibrated NVFP4 checkpoint) as an anaelith pack, on anaelith 0.6.2-anaelith.13 with\nRadixArk's DFlash 2 drafter, a 1,048,576-token context, tool calling, images and video.\n"
           }
         }
       },
@@ -4019,9 +4019,9 @@
       "versionHistory": [
         {
           "appName": "basaltqwen4uncensoredone",
-          "version": "1.1.4",
-          "versionName": "0.8.0-anaelith.36",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "version": "1.1.5",
+          "versionName": "0.9.0-anaelith.41",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4031,7 +4031,7 @@
         "anaelith"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "f9902972": {
       "id": "f9902972",
@@ -4148,7 +4148,7 @@
           "appName": "cascade230a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4158,7 +4158,7 @@
         "hybrid"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a5c77848": {
       "id": "a5c77848",
@@ -4323,7 +4323,7 @@
           "appName": "deepseekharnessone",
           "version": "1.0.15",
           "versionName": "0.3.0-rc.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4333,7 +4333,7 @@
         "router"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8a7e4366": {
       "id": "8a7e4366",
@@ -4450,7 +4450,7 @@
           "appName": "devstralsmallone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4460,7 +4460,7 @@
         "swe-bench"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "cf587666": {
       "id": "cf587666",
@@ -4594,7 +4594,7 @@
           "appName": "exl3qwen35a3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4604,7 +4604,7 @@
         "exl3"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8d67dbda": {
       "id": "8d67dbda",
@@ -4751,7 +4751,7 @@
           "appName": "freefieldone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4761,7 +4761,7 @@
         "comfyui"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a4f8515c": {
       "id": "a4f8515c",
@@ -4878,7 +4878,7 @@
           "appName": "gemma426ba4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -4888,7 +4888,7 @@
         "efficient"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "65b82978": {
       "id": "65b82978",
@@ -5005,7 +5005,7 @@
           "appName": "gemma4e2bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5015,7 +5015,7 @@
         "voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e43aee53": {
       "id": "e43aee53",
@@ -5153,7 +5153,7 @@
           "appName": "lfm3omnione",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5163,7 +5163,7 @@
         "omni · voice"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "3f05b625": {
       "id": "3f05b625",
@@ -5289,7 +5289,7 @@
           "appName": "llamacppcodernext40bone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5299,7 +5299,7 @@
         "long context · 262K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ec27bc37": {
       "id": "ec27bc37",
@@ -5425,7 +5425,7 @@
           "appName": "llamacppcodernextq4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5435,7 +5435,7 @@
         "Q4 · code quality"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6cd2129a": {
       "id": "6cd2129a",
@@ -5561,7 +5561,7 @@
           "appName": "llamacppgemma412blcone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5571,7 +5571,7 @@
         "262K · KVarN · vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fff8241b": {
       "id": "fff8241b",
@@ -5697,7 +5697,7 @@
           "appName": "llamacppgemma412bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5707,7 +5707,7 @@
         "QAT · upstream MTP · 170 t/s"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2effb583": {
       "id": "2effb583",
@@ -5837,7 +5837,7 @@
           "appName": "llamacppgemma426ba4bone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5847,7 +5847,7 @@
         "QAT · MoE · MTP 91%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "8c6443a7": {
       "id": "8c6443a7",
@@ -5968,7 +5968,7 @@
           "appName": "llamacppgemma4audione",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -5978,7 +5978,7 @@
         "audio · MTP 76%"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c1ca229f": {
       "id": "c1ca229f",
@@ -6095,7 +6095,7 @@
           "appName": "llamacppglm47flash",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6105,7 +6105,7 @@
         "glm"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2607d93c": {
       "id": "2607d93c",
@@ -6389,7 +6389,7 @@
           "appName": "llamacpplfm3one",
           "version": "1.0.2",
           "versionName": "b12352",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6399,7 +6399,7 @@
         "router · Q8_0"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "491be3cd": {
       "id": "491be3cd",
@@ -6516,7 +6516,7 @@
           "appName": "llamacppnemotron30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6526,7 +6526,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "4ef430dd": {
       "id": "4ef430dd",
@@ -6643,7 +6643,7 @@
           "appName": "llamacppqwen35a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6653,7 +6653,7 @@
         "classic"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a1ac4529": {
       "id": "a1ac4529",
@@ -6779,7 +6779,7 @@
           "appName": "llamacppqwen36a3bdflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6789,7 +6789,7 @@
         "dflash · upstream"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "059cd05d": {
       "id": "059cd05d",
@@ -6915,7 +6915,7 @@
           "appName": "llamacppqwen36a3bone",
           "version": "2.1.2",
           "versionName": "2.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -6925,7 +6925,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6ee23f04": {
       "id": "6ee23f04",
@@ -7051,7 +7051,7 @@
           "appName": "llamacppqwen36abliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7061,7 +7061,7 @@
         "abliterated + claude · Q4_K"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9ca1356f": {
       "id": "9ca1356f",
@@ -7187,7 +7187,7 @@
           "appName": "llamacppqwen36beellamaone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7197,7 +7197,7 @@
         "beellama"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "49ed4ea2": {
       "id": "49ed4ea2",
@@ -7323,7 +7323,7 @@
           "appName": "llamacppqwen36dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7333,7 +7333,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6a1ddcf0": {
       "id": "6a1ddcf0",
@@ -7459,7 +7459,7 @@
           "appName": "llamacppqwen36heretic27bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7469,7 +7469,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "43e83ecd": {
       "id": "43e83ecd",
@@ -7595,7 +7595,7 @@
           "appName": "llamacppqwen36mtpone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7605,7 +7605,7 @@
         "long ctx"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fa4ef911": {
       "id": "fa4ef911",
@@ -7722,7 +7722,7 @@
           "appName": "nemotron3nano4bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7732,7 +7732,7 @@
         "nano"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "6f596112": {
       "id": "6f596112",
@@ -7858,7 +7858,7 @@
           "appName": "nemotrondiffusion14bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -7868,7 +7868,7 @@
         "diffusion"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "99dafa10": {
       "id": "99dafa10",
@@ -8002,7 +8002,7 @@
           "appName": "nemotronlabselastic30bnvfp4one",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8012,7 +8012,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "313be4b0": {
       "id": "313be4b0",
@@ -8158,7 +8158,7 @@
           "appName": "neuralplayone",
           "version": "0.1.23",
           "versionName": "0.1.23",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8168,7 +8168,7 @@
         "fp8"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "e74eca98": {
       "id": "e74eca98",
@@ -8285,7 +8285,7 @@
           "appName": "omnivoiceone",
           "version": "1.2.2",
           "versionName": "1.2.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8295,7 +8295,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "2c5c39c9": {
       "id": "2c5c39c9",
@@ -8412,7 +8412,7 @@
           "appName": "qwen35a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8422,7 +8422,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "ed18683c": {
       "id": "ed18683c",
@@ -8539,7 +8539,7 @@
           "appName": "qwen35iq4visionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8549,7 +8549,7 @@
         "vision long"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "14fdab3c": {
       "id": "14fdab3c",
@@ -8666,7 +8666,7 @@
           "appName": "qwen36a3bvisionone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8676,7 +8676,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "c77813f1": {
       "id": "c77813f1",
@@ -8802,7 +8802,7 @@
           "appName": "qwen36beellamavisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8812,7 +8812,7 @@
         "vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "da30d532": {
       "id": "da30d532",
@@ -8929,7 +8929,7 @@
           "appName": "qwen3coder30a3bone",
           "version": "1.1.3",
           "versionName": "1.1.3",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -8939,7 +8939,7 @@
         "coder"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "49c5b493": {
       "id": "49c5b493",
@@ -9056,7 +9056,7 @@
           "appName": "qwen3ttstone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9066,7 +9066,7 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "fff1cda2": {
       "id": "fff1cda2",
@@ -9192,7 +9192,7 @@
           "appName": "racka4bhuone",
           "version": "1.1.1",
           "versionName": "1.1.1",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9202,7 +9202,7 @@
         "hungarian · special request"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "9098ca43": {
       "id": "9098ca43",
@@ -9349,7 +9349,7 @@
           "appName": "stratadscoderone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9359,7 +9359,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "a473ba0d": {
       "id": "a473ba0d",
@@ -9489,7 +9489,7 @@
           "appName": "stratanextone",
           "version": "1.0.2",
           "versionName": "1.0.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9499,7 +9499,7 @@
         "strata"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "35ffe672": {
       "id": "35ffe672",
@@ -9633,7 +9633,7 @@
           "appName": "vllmgemma426ba4babliteratedone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9643,7 +9643,7 @@
         "abliterated"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "b3078d17": {
       "id": "b3078d17",
@@ -9777,7 +9777,7 @@
           "appName": "vllmgemma426ba4bvisionone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9787,7 +9787,7 @@
         "champion vision"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "18a6f781": {
       "id": "18a6f781",
@@ -9921,7 +9921,7 @@
           "appName": "vllmgemma4dflashone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -9931,7 +9931,7 @@
         "dflash"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "be32d4df": {
       "id": "be32d4df",
@@ -10048,7 +10048,7 @@
           "appName": "vllmgemma4e4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10058,7 +10058,7 @@
         "voice mtp"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "285e9d99": {
       "id": "285e9d99",
@@ -10175,7 +10175,7 @@
           "appName": "vllmqwen3527bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10185,7 +10185,7 @@
         "nvfp4"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "901d20e0": {
       "id": "901d20e0",
@@ -10311,7 +10311,7 @@
           "appName": "vllmqwen36turbo27bone",
           "version": "2.6.2",
           "versionName": "2.6.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10321,7 +10321,7 @@
         "turbo"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "af406293": {
       "id": "af406293",
@@ -10438,7 +10438,7 @@
           "appName": "vllmvoxtral3bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10448,7 +10448,7 @@
         "asr"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "13db403f": {
       "id": "13db403f",
@@ -10565,7 +10565,7 @@
           "appName": "vllmvoxtralrt4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10575,7 +10575,7 @@
         "realtime"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     },
     "efd72908": {
       "id": "efd72908",
@@ -10692,7 +10692,7 @@
           "appName": "vllmvoxtraltts4bone",
           "version": "1.1.2",
           "versionName": "1.1.2",
-          "mergedAt": "2026-12-18T17:33:09.496000000Z",
+          "mergedAt": "2026-12-18T22:39:26.666000000Z",
           "upgradeDescription": ""
         }
       ],
@@ -10702,19 +10702,19 @@
         "tts"
       ],
       "metadata": null,
-      "updated_at": "2026-12-18T17:33:09.496000000Z"
+      "updated_at": "2026-12-18T22:39:26.666000000Z"
     }
   },
   "latest": [
     "neuralplayone",
     "aerisstudio",
-    "basaltnemochonkuncensoredone",
     "freefieldone",
     "lfm3omnione",
     "llamacpplfm3one",
     "stratadscoderone",
     "stratanextone",
     "basaltgemma426ba4bone",
+    "basaltnemochonkuncensoredone",
     "basaltinkling2unbound",
     "basaltqwen3827bone",
     "basaltinkling2one",
@@ -10778,31 +10778,31 @@
       "rank": 2
     },
     {
-      "appId": "basaltnemochonkuncensoredone",
+      "appId": "freefieldone",
       "rank": 3
     },
     {
-      "appId": "freefieldone",
+      "appId": "lfm3omnione",
       "rank": 4
     },
     {
-      "appId": "lfm3omnione",
+      "appId": "llamacpplfm3one",
       "rank": 5
     },
     {
-      "appId": "llamacpplfm3one",
+      "appId": "stratadscoderone",
       "rank": 6
     },
     {
-      "appId": "stratadscoderone",
+      "appId": "stratanextone",
       "rank": 7
     },
     {
-      "appId": "stratanextone",
+      "appId": "basaltgemma426ba4bone",
       "rank": 8
     },
     {
-      "appId": "basaltgemma426ba4bone",
+      "appId": "basaltnemochonkuncensoredone",
       "rank": 9
     },
     {
