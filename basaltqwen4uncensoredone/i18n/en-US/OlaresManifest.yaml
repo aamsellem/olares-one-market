@@ -4,6 +4,9 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.1.5: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0), the engine of Anaelith Qwen4 35B-A3B 1.0.15: about 5 % quicker
+    with the same greedy text, and an agent's next message after tool calls resumes where the conversation stood
+    instead of reading it again. Same pack, same switch, same arguments.
     v1.1.4: anaelith 0.8.0-anaelith.36, the engine of Anaelith Qwen4 35B-A3B 1.0.14: when a reply copies long passages of
     the prompt (a file rewritten with one change, a JSON or a text sent back with an edit), prompt lookup checks up to 16
     tokens at a time (--spec 16): about 1,000 t/s on 1,000-2,000-token rewrites. Other replies keep their speed (Space

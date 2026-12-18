@@ -92,9 +92,10 @@ data:
     # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
     # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
     # changed are left as they are.
-    NEW_DEFAULT = "--context 262144 --fit-max-tokens --spec 16"
+    NEW_DEFAULT = "--context 262144 --fit-max-tokens --spec 16 --vision dynamic"
     MIGRATED_DEFAULTS = {
         "--context 262144 --fit-max-tokens": NEW_DEFAULT,  # 1.0.0 and 1.0.1
+        "--context 262144 --fit-max-tokens --spec 16": NEW_DEFAULT,  # 1.0.2
     }
 
 

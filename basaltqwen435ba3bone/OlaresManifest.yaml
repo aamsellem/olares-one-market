@@ -12,7 +12,7 @@ metadata:
   description: "Qwen4-35B-A3B on Olares One with the anaelith engine (Basalt fork) — 682 t/s on structured output with DFlash 2 drafting, a 1M-token context on the 24 GB GPU, tool calling, images and video, listed in Olares Router"
   appid: basaltqwen435ba3bone
   title: Anaelith Qwen4 35B-A3B
-  version: '1.0.14'
+  version: '1.0.15'
   categories:
     - Chat & Agents
   tags:
@@ -42,8 +42,12 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.8.0-anaelith.36'
+  versionName: '0.9.0-anaelith.41'
   upgradeDescription: |
+    v1.0.15: anaelith 0.9.0-anaelith.41 (Basalt 0.9.0, same wide verify window). About 5 % quicker everywhere with the
+    same greedy text (Space Invaders about 500 t/s, eight code tasks 486 t/s on average, 214 t/s after a 200K prompt);
+    an agent's next message after tool calls resumes where the conversation stood instead of reading it again (8 of 8
+    conversations: 37 tokens read); a conversation sent back past 131K tokens resumes too. Same pack and arguments.
     v1.0.14: anaelith 0.8.0-anaelith.36 (Basalt main of 2026-12-16), built with a verify window of 16 tokens (--spec 16,
     was 8). When a reply copies long passages of the prompt (an agent rewriting a file with one change, a JSON or a text
     sent back with an edit), prompt lookup now checks up to 16 tokens at a time: about 1,000 t/s instead of about 820 on

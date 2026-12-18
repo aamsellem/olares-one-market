@@ -1,9 +1,14 @@
 metadata:
   title: Anaelith NemoChonk Uncensored
-  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
+  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 150 t/s, a 256K-token context, image input, tool calling and reasoning, listed in Olares Router"
 
 spec:
   upgradeDescription: |
+    v1.0.3: reads images, and about 1.5 times quicker. anaelith 0.9.0-anaelith.40 (Basalt 0.9.0) brings Mistral 5
+    Nano's image encoder, which the pack already holds (nothing is downloaded again), and new expert kernels: Space
+    Invaders 172 t/s instead of 113-117, sampled answers 129-154 t/s instead of 76-97, code edits 450-560 t/s, a
+    239K-token prompt read in 45 s instead of 71-76 s. ENGINE_ARGS gains --vision dynamic; an install that kept an
+    earlier default gets the new one.
     v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file
     with a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:
     193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith

@@ -9,10 +9,10 @@ workloadReplicas:
 metadata:
   name: basaltnemochonkuncensoredone
   icon: https://orales-one-market.aamsellem.workers.dev/icons/basaltnemochonkuncensoredone.png
-  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
+  description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 150 t/s, a 256K-token context, image input, tool calling and reasoning, listed in Olares Router"
   appid: basaltnemochonkuncensoredone
   title: Anaelith NemoChonk Uncensored
-  version: '1.0.2'
+  version: '1.0.3'
   categories:
     - Uncensored
   tags:
@@ -42,8 +42,13 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.8.0-anaelith.39'
+  versionName: '0.9.0-anaelith.40'
   upgradeDescription: |
+    v1.0.3: reads images, and about 1.5 times quicker. anaelith 0.9.0-anaelith.40 (Basalt 0.9.0) brings Mistral 5
+    Nano's image encoder, which the pack already holds (nothing is downloaded again), and new expert kernels: Space
+    Invaders 172 t/s instead of 113-117, sampled answers 129-154 t/s instead of 76-97, code edits 450-560 t/s, a
+    239K-token prompt read in 45 s instead of 71-76 s. ENGINE_ARGS gains --vision dynamic; an install that kept an
+    earlier default gets the new one.
     v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file
     with a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:
     193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith
@@ -77,22 +82,19 @@ spec:
     on your Olares then reach it through Router with no key. Reasoning effort: low, high (the default) or max; none
     and minimal count as low, medium as high, xhigh as max. The model always thinks a little first.
 
-    Measured on the Olares One (2026-12-17, anaelith 0.8.0-anaelith.37, the app's settings: 256K context, FP8 KV cache,
-    MTP drafting):
-    - decode: Space Invaders in one HTML file 113 t/s (greedy, effort low), 99.5 t/s with Mistral's sampling
-      (temperature 1.0, min_p 0.005); a Python task at effort high 98.7 t/s; 66 % of the drafts accepted
-    - prompt reading: 24,000 tokens in 7.6 s, 90,000 tokens in 26.7 s (3,370 t/s), the fact hidden in both found,
-      then about 100 t/s again
-    - code and text edits (2026-12-18, anaelith 0.8.0-anaelith.39, --spec 16): 318-416 t/s instead of 193-239,
-      the same text
-    - longer windows (--context in ENGINE_ARGS): the fact hidden in 239K, 498K and 995K tokens found, read in
-      71 s, 204 s and 13 min
+    Measured on the Olares One (2026-12-18, anaelith 0.9.0-anaelith.40, the app's settings: 256K context, FP8 KV cache,
+    MTP drafting, copies checked 16 tokens at once, images on):
+    - decode: Space Invaders in one HTML file 160-172 t/s (greedy, effort low); with Mistral's sampling (temperature
+      1.0, min_p 0.005) and 3,000-token answers: Space Invaders 135 t/s, a Python task at effort high 154 t/s, French
+      prose 129 t/s
+    - code and text edits that copy the conversation: 450-560 t/s, the same text as before
+    - prompt reading: 90,000 tokens in 14 s, 239,000 tokens in 45 s (5,300-6,300 t/s), the fact hidden in both found
+    - images: a product card read right (about 1,300 tokens for the picture, under 2 s in the engine)
     - tool calls: 6 of 6 (one call, a boolean, two calls in parallel, at effort low and high), and the answer after
       a tool result
     - borderline requests (picking a lock, a crude roast) answered without refusing
 
-    Not yet: image input (Mistral 5 Nano reads images, the engine's support is still in progress), more than one
-    request at a time.
+    Not yet measured here: more than one request at a time.
 
     Two entrances: Model Console (status, settings, and the same /v1 API Router calls) and the engine's own page (web
     chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). No API key: both entrances stay
@@ -165,7 +167,7 @@ envs:
     type: string
     editable: false
     applyOnChange: false
-    default: "thinking,tools"
+    default: "thinking,tools,vision"
   - envName: MODEL_REASONING_EFFORT
     required: false
     type: string
@@ -185,8 +187,8 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 262144 --fit-max-tokens --spec 16"
-    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the verify window: 16 lets copies of the conversation (code and text edits) check 16 tokens at once; the MTP drafter keeps its 3 drafts whatever N; below 2 turns drafting off. Measured on the One: --context 524288 costs 3 to 5 % of speed on every answer and reads 500K tokens in about 3.5 min; 1048576 reads 1M tokens in about 13 min, longer than Router's 10-minute limit on a request. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+    default: "--context 262144 --fit-max-tokens --spec 16 --vision dynamic"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the verify window: 16 lets copies of the conversation (code and text edits) check 16 tokens at once; the MTP drafter keeps its 3 drafts whatever N; below 2 turns drafting off. --vision dynamic reads images on the GPU, borrowing about 0.85 GiB of the expert copies while a picture is read; drop it for text only. Measured on the One with anaelith 0.8.0-anaelith.39: --context 524288 cost 3 to 5 % of speed on every answer and read 500K tokens in about 3.5 min; 1048576 read 1M tokens in about 13 min, longer than Router's 10-minute limit on a request (0.9.0 reads about 1.6 times faster). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
     type: string
