@@ -12,7 +12,7 @@ metadata:
   description: "DeepSeek-V4.1-Flash-1214 on two Olares Ones linked by a Thunderbolt cable: this app is the master (layers 0 to 19, the drafter, the API) and works with Anaelith DeepSeek Duo Worker on the second One. A 223 GB pack with 2-bit experts, about 85 tokens a second when thinking, a 1M-token context, tool calling, pictures, listed in Olares Router."
   appid: anaelithdeepseekmaster
   title: Anaelith DeepSeek Duo Master
-  version: '1.0.13'
+  version: '1.0.14'
   categories:
     - Multi-Device
   tags:
@@ -42,8 +42,9 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.7.3-anaelith.34'
+  versionName: '0.8.0-anaelith.38'
   upgradeDescription: |
+    v1.0.14: anaelith 0.8.0-anaelith.38, built on Basalt 0.8.0. Thinking runs about 3 % quicker (89 tokens a second over ten minutes) and a 100,000-token prompt is read in 37 s instead of 39. Tool calls as before. Update the worker first, then the master.
     v1.0.13: The 1214 pack is now on Hugging Face (aurel92/DeepSeek-V4.1-Flash-1214-Duo-Basalt), so the app installs on any pair of Ones. Same engine and same file: a pack already on the disk is kept, nothing is downloaded again.
     v1.0.12: anaelith 0.7.3-anaelith.34. Two conversations at once (--max-running 2 in the engine arguments, the same in the worker app): a long prompt read beside a conversation that is answering no longer stalls it. That conversation keeps about 35 tokens a second while the other reads 87,000 tokens (2.8 before), and both are done in about the time they take one after the other. One conversation alone runs as before. Update the worker first, then the master.
     v1.0.9: anaelith 0.7.3-anaelith.32. Answers come about 5 % quicker: when a layer needs a few experts that are not on the card, they now cross the PCIe bus instead of waiting for the CPU, and the expert kernels run with more registers (the same results to the bit). Update the master and the worker together.
@@ -75,12 +76,13 @@ spec:
     1017 versions of this app gave it, kept so that the apps that use it go on finding it). Apps on your Olares then
     reach it through Router with no key.
 
-    Measured on two Olares Ones (2026-12-14 and 15, the apps' settings, GPUs in Exclusive mode):
-    - thinking: 83 to 91 tokens a second, about 88 over ten minutes of steady load
-    - code: 94 to 102 tokens a second; French prose: 74 to 82
-    - an agent's turn of 300 tokens starts after about 1 s; a 100,000-token prompt is read in 46 s
-    - tool calls with thinking off, as asked by the request: 93 % right (the app thinks a little for them, see below);
-      with thinking on: 98 %; with tool_choice required: 100 %
+    Measured on two Olares Ones (2026-12-18, the apps' settings, GPUs in Exclusive mode):
+    - thinking: 87 to 92 tokens a second, about 89 over ten minutes of steady load
+    - code: 112 to 116 tokens a second; French prose: 80 to 85
+    - an agent's turn of 300 tokens starts after about 1 s; a 100,000-token prompt is read in 37 s, two of them at
+      once in 120 s
+    - tool calls with thinking off, as asked by the request: 94 % right (the app thinks a little for them, see below);
+      with thinking on: 97 %; with tool_choice required: 100 %
     - a 1,048,576-token context costs 1 GB of VRAM on each One
 
     **Tool calls.** The experts are stored at about 2 bits a weight. With thinking turned off, they write about half
@@ -98,9 +100,9 @@ spec:
     chat, OpenAI-compatible API at /v1, Anthropic-compatible API at the root). Model id on the engine's own API:
     `aurel92/DeepSeek-V4.1-Flash-Duo-Basalt:STQ`. No API key: both entrances stay internal to your Olares.
 
-    One conversation at a time by default (--max-running 1): that is when the master prepares the next window while
-    the worker checks the current one, on copied text. With --max-running 2 or more on both apps, several
-    conversations share the two cards instead. Needs the whole GPU of each One: stop the other GPU apps first.
+    Two conversations at once by default (--max-running 2, the same on both apps): a long prompt read beside a
+    conversation that is answering no longer stalls it. With --max-running 1 on both apps, the master prepares the
+    next window while the worker checks the current one, a little quicker on copied text. Needs the whole GPU of each One: stop the other GPU apps first.
 
   developer: aamsellem
   website: https://github.com/aamsellem/olares-one-market
