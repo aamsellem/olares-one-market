@@ -85,11 +85,12 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 1
           resources:
-            # The routed experts that do not fit on the GPU (about 50 GB) sit in page-locked RAM: 48.8 GiB measured
-            # at the engine's peak with the default 256K context.
+            # Every routed expert has its home in RAM (48.8 GiB measured at the engine's peak with the default 256K
+            # context) and the GPU holds copies, which a long prompt borrows. The engine plans that from this limit: at
+            # 58Gi it homed 179 experts a layer on the GPU instead, and a long prompt found no room (1.0.0).
             limits:
               cpu: "22"
-              memory: 58Gi
+              memory: 74Gi
             requests:
               cpu: 3800m
               memory: 50Gi

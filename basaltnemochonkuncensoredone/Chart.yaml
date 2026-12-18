@@ -3,4 +3,4 @@ appVersion: '0.8.0-anaelith.37'
 description: Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation on Olares One with the anaelith engine, about 100 t/s, 256K-token context, tools and reasoning, listed in Olares Router through Model Console
 name: basaltnemochonkuncensoredone
 type: application
-version: '1.0.0'
+version: '1.0.1'

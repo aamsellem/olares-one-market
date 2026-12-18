@@ -12,7 +12,7 @@ metadata:
   description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
   appid: basaltnemochonkuncensoredone
   title: Anaelith NemoChonk Uncensored
-  version: '1.0.0'
+  version: '1.0.1'
   categories:
     - Uncensored
   tags:
@@ -44,6 +44,9 @@ spec:
   onlyAdmin: true
   versionName: '0.8.0-anaelith.37'
   upgradeDescription: |
+    v1.0.1: fixes long prompts, which stopped with "no room on the card for the prompt path". The app's memory limit now
+    leaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to
+    read a long prompt. Same engine, same pack: nothing is downloaded again.
     v1.0.0: first release. OpenUncensored's NemoChonk Nano 95B-A7B Uncensored (Mistral 5 Nano Preview with its refusals
     removed) as an anaelith pack, on anaelith 0.8.0-anaelith.37 (Basalt's Mistral 5 Nano support, PR #3023): routed
     experts in their released MXFP4, split between the GPU and system memory, the model's own MTP drafter, a 256K
@@ -109,7 +112,7 @@ spec:
       requiredCpu: "4"
       limitedCpu: "23"
       requiredMemory: 52Gi
-      limitedMemory: 60Gi
+      limitedMemory: 76Gi
       requiredDisk: 60Gi
       limitedDisk: 70Gi
       requiredGPUMemory: 20Gi
