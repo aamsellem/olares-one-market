@@ -89,8 +89,22 @@ data:
         return out
 
 
+    # Engine arguments an earlier version of the app wrote as its default, and what replaces them: Model Console keeps
+    # the card of the first install, so an upgrade would otherwise keep the old default for good.  Arguments the user
+    # changed are left as they are.
+    NEW_DEFAULT = "--context 262144 --fit-max-tokens --spec 16"
+    MIGRATED_DEFAULTS = {
+        "--context 262144 --fit-max-tokens": NEW_DEFAULT,  # 1.0.0 and 1.0.1
+    }
+
+
     def engine_args() -> str:
-        return os.environ.get("ENGINE_ARGS", "")
+        raw = os.environ.get("ENGINE_ARGS", "")
+        new = MIGRATED_DEFAULTS.get(" ".join(raw.split()))
+        if new:
+            print(f"[basalt] engine arguments of an earlier default, run as the current one: {new}", flush=True)
+            return new
+        return raw
 
 
     def wanted() -> tuple[str, str]:

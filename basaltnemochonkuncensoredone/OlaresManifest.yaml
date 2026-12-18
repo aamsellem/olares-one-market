@@ -12,7 +12,7 @@ metadata:
   description: "Mistral 5 Nano (NemoChonk Nano 95B-A7B) with OpenUncensored's refusal ablation, on one Olares One with the anaelith engine: about 100 t/s, a 256K-token context, tool calling and reasoning, listed in Olares Router"
   appid: basaltnemochonkuncensoredone
   title: Anaelith NemoChonk Uncensored
-  version: '1.0.1'
+  version: '1.0.2'
   categories:
     - Uncensored
   tags:
@@ -42,8 +42,13 @@ entrances:
     authLevel: internal
 spec:
   onlyAdmin: true
-  versionName: '0.8.0-anaelith.37'
+  versionName: '0.8.0-anaelith.39'
   upgradeDescription: |
+    v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file
+    with a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:
+    193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith
+    0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.
+    Same pack: nothing is downloaded again.
     v1.0.1: fixes long prompts, which stopped with "no room on the card for the prompt path". The app's memory limit now
     leaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to
     read a long prompt. Same engine, same pack: nothing is downloaded again.
@@ -78,6 +83,10 @@ spec:
       (temperature 1.0, min_p 0.005); a Python task at effort high 98.7 t/s; 66 % of the drafts accepted
     - prompt reading: 24,000 tokens in 7.6 s, 90,000 tokens in 26.7 s (3,370 t/s), the fact hidden in both found,
       then about 100 t/s again
+    - code and text edits (2026-12-18, anaelith 0.8.0-anaelith.39, --spec 16): 318-416 t/s instead of 193-239,
+      the same text
+    - longer windows (--context in ENGINE_ARGS): the fact hidden in 239K, 498K and 995K tokens found, read in
+      71 s, 204 s and 13 min
     - tool calls: 6 of 6 (one call, a boolean, two calls in parallel, at effort low and high), and the answer after
       a tool result
     - borderline requests (picking a lock, a crude roast) answered without refusing
@@ -176,8 +185,8 @@ envs:
     type: string
     editable: true
     applyOnChange: true
-    default: "--context 262144 --fit-max-tokens"
-    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the MTP verify window (4 by default: the anchor and three drafts; below 2 turns drafting off). The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
+    default: "--context 262144 --fit-max-tokens --spec 16"
+    description: "Options of basalt serve. --context is the conversation's window (the server's --max-context), up to 1048576, the model's native length; the KV cache takes about 5.3 KB a token on the GPU (1.4 GB at 262144), room the expert cache gives up. --kv fp8 (the default) or int8. --spec N is the verify window: 16 lets copies of the conversation (code and text edits) check 16 tokens at once; the MTP drafter keeps its 3 drafts whatever N; below 2 turns drafting off. Measured on the One: --context 524288 costs 3 to 5 % of speed on every answer and reads 500K tokens in about 3.5 min; 1048576 reads 1M tokens in about 13 min, longer than Router's 10-minute limit on a request. The pack, the model name, the address and the access rules are set by the app. Add --no-grammar to stop holding tool calls and JSON answers to a grammar."
   - envName: LOG_LEVEL
     required: false
     type: string

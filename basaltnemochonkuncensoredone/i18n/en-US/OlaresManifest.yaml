@@ -4,6 +4,11 @@ metadata:
 
 spec:
   upgradeDescription: |
+    v1.0.2: code and text edits about 1.6 times quicker. When the answer copies part of the conversation (a file
+    with a few lines changed, a corrected text), the engine now checks up to 16 copied tokens at once instead of 4:
+    193-239 t/s become 318-416 t/s on our edits, with the same text. Other answers keep their speed. anaelith
+    0.8.0-anaelith.39; ENGINE_ARGS gains --spec 16, and an install that kept the old default gets the new one.
+    Same pack: nothing is downloaded again.
     v1.0.1: fixes long prompts, which stopped with "no room on the card for the prompt path". The app's memory limit now
     leaves room for every routed expert in RAM, so the engine keeps only copies on the GPU and can borrow their room to
     read a long prompt. Same engine, same pack: nothing is downloaded again.
